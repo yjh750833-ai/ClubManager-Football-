@@ -18,6 +18,7 @@ jobs:
           gradle-version: 8.7
       - name: Build Debug APK
         run: |
+          find . -name "index.html" -exec sed -i 's/dayToDateStr(/dayToDate(/g' {} +
           if [ -d "ClubManager_Android" ]; then cd ClubManager_Android; fi
           gradle assembleDebug
       - name: Upload APK
