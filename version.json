@@ -1,24 +1,22 @@
 {
-  "version": "2.1.0",
-  "versionCode": 3,
+  "version": "3.0.0",
+  "versionCode": 4,
   "releasedAt": "2026-12-26",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "重设计启动验证更新界面与存档选择界面，移除冗余文字填充，打造更纯净高级的视觉与流程（验证更新/开始游戏 → 选择存档 → 正式进入游戏）",
-    "新增手机全屏自动锁横屏调试入口与竖屏一键切换横屏提示",
-    "实装完整 2026-27 真实主教练数据库、全球 AI 动态解雇与换帅市场（含瓜迪奥拉/齐达内/孔蒂/哈维等 22 位真实赋闲名帅池）",
-    "新增多维主教练能力与心理值体系（战术/更衣室/青训/应变/纪律 + 心理抗压/信心/倦怠），由上一站战绩评级与冷却期真实限制选队与豪门席位",
-    "新增下课/辞职后的赋闲真空期养成系统（6 大进修与心理重塑行动、每周行动点、帅位危机观察榜与主动邀约）",
-    "全面核验并清理 39 处转会重复球员、补齐全部 150 支真实俱乐部主帅，升级实时四榜（射手/助攻/门将零封/场均评分）与实时奖项追踪",
-    "重新排布左侧四分组导航栏与全部子页面统一顶部栏"
+    "全新重构 2026-27 真实欧冠/欧联/欧协联瑞士轮赛制（36队4档8轮、同国回避、1主1客），严格剔除B队参赛，并按真实官方日程仅在抽签当日开放全新“实体金球+欧足联电子矩阵”混合抽签与一键跳过",
+    "升级欧战淘汰赛（附加赛/16强/8强/4强）与各国国内杯赛（国王杯/意大利杯/联赛杯/葡萄牙杯/韩国杯半决赛）主客场两回合总比分、30分钟加时赛（+1换人）与2D点球大战完整机制",
+    "全面重构2D场边观战引擎：新增犯规、黄牌/两黄变红/直红罚下（真实10v11）、任意球（人墙与弧线）、点球、角球、手抛球、轻伤场边治疗回归、重伤0x时停强制换人；手动换人0.15x极慢速+阵型式替补席界面；支持1x/2x/4x三档节奏与紧凑选项卡右侧栏",
+    "赛程页面重构为左侧7列真实月历（空闲日留白）+ 右侧竖排纯赛程清单；世俱杯调整为四年一届（下届2029年夏，官方32队各大洲名额与4年积分追踪）",
+    "全面优化手机横屏UI：积分榜不透明固定表头、精简40px顶部常驻栏（始终显示转会资金与剩余薪资及文字按钮）、阵容战术单行工具栏与更宽敞球场、赛前确认框防溢出、选队界面完整展示预算与教练名",
+    "升级启动页与存档页高精定制视觉背景，新增全局设置弹窗与自适应防溢出长按说明气泡，老版本存档无缝自动迁移"
   ],
   "changelogEn": [
-    "Redesigned Launch (Verify Update & Start) and Executive Save Selection screens with zero text clutter",
-    "Added Mobile Fullscreen Auto-Landscape lock helper for phone debugging",
-    "Added verified 2026-27 global head coaches, dynamic AI coach carousel & 22 real free-agent managers",
-    "Built multi-dimensional Coach Attributes & Psychology engine with previous-stint & sacking-cooldown club restrictions",
-    "Added Unemployed Vacuum Development Hub with 6 weekly self-improvement & mental recovery activities",
-    "Cleaned 39 duplicate transfer entries, completed all 150 real club coaches & upgraded 4-column real-time player leaderboards",
-    "Re-architected 4-group left navigation rail and unified sub-view top bars"
+    "Rebuilt 2026-27 UEFA Champions/Europa/Conference League Swiss-model (36 teams, 4 pots, 8 matchdays, country protection), strictly excluded B-teams, and unlocked hybrid Ball+UEFA Computer Matrix draws only on real official draw dates",
+    "Added full two-legged ties with Aggregate Score, 30-min Extra Time (+1 sub), and live 2D Penalty Shootouts across UEFA knockouts and two-leg Domestic Cup semifinals",
+    "Evolved 2D Touchline Engine with animated fouls, yellow/red cards (true 10v11), free kicks with walls, penalties, corners, throw-ins, minor injury touchline recovery, major injury 0x freeze mandatory sub, 0.15x Squad-style manual sub overlay, 1x/2x/4x pace, and compact tabbed right panel",
+    "Redesigned Schedule as a 7-column Monthly Calendar + vertical Matches-Only list; moved FIFA Club World Cup to its official 4-year cycle (Summer 2029, 32-team confederation allocation)",
+    "Polished phone-landscape UI: opaque sticky standings header, persistent 40px top bar with transfer budget & wage room + labeled buttons, spacious Squad Tactics pitch, non-overflowing pre-match modal, and full Club Picker details",
+    "Added bespoke HD Launch & Save backgrounds, Settings modal, viewport-clamped Long-Press Tooltips, and automatic v3.0 legacy save migration"
   ]
 }
