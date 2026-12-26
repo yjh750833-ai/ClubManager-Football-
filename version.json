@@ -1,24 +1,24 @@
 {
-  "version": "4.0.0",
-  "versionCode": 5,
+  "version": "5.0.0",
+  "versionCode": 6,
   "releasedAt": "2026-12-27",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "启动页全面去赛季年代化（移除“26-27”标识），适配多赛季长线职业生涯；安卓客户端默认强制初始横屏启动，网页端同步优化全屏横屏体验",
-    "全新 2.5D 场边观战画质与足球模型升级：双色草坪、场边LED广告板、主客替补席、飘动角旗、3D波纹球网、主裁判/边裁执裁动画、带双肩/球衣条纹/跑动球鞋/立体头型的 2.5D 球员小人，以及带 3D 球面高光与旋转黑白拼块纹理的真实足球",
-    "彻底重构实时动态比赛引擎（废除赛前写死剧本）：红黄牌罚下、轻伤场边救治、重伤时停换人、临场心态调整、点球、直接任意球、角球头槌与前场界外球战术均实时改变攻防战力、射门、xG 与最终比分",
-    "新增多赛季闭环定编与「传奇衣钵」系统：老将 34–42 岁自然退役，青训按位置 1:1 补员使全球球队恒定维持 21–24 人（永不膨胀卡顿）；88+ 超巨退役后低概率刷新同模板「传奇衣钵」新星，部分传奇名宿自动转型进入教练市场",
-    "全局 UI 去 AI 表情符号化：全站侧边栏、顶部栏、设施、赛中与抽签替换为统一细线条专业 SVG 图标；精简界面修饰文字，全部 21 个核心模块均支持长按弹出防溢出详解",
-    "队标大补齐（452 家真实官方队徽 + 6 套定制纹章 SVG 生成器）；国家队扩充至 50 支 FIFA 真实国家队并支持点击查看完整大名单与俱乐部详情档案",
-    "主帅辞职升级为「赛季末体面离任（0 惩罚）」与「立即辞职（含声誉冷却预警）」双路径，新增一键打包备份全部存档槽位及赋闲存档导入修复"
+    "FM 广播级 3D 战术圆盘球员模型与真实足球战术 AI：彻底告别呆板小人与机械往复跑位，重构后场出球、边后卫套上、斜长传转移、下底倒三角、高速防反、区域防线压缩与防扎堆算法",
+    "零闪屏 3D 玻璃签缸抽签仪式重做：独立持久化 Canvas 杜绝闪屏，连续逐组自动抽签，右上角精简为「倍速切换 (1x/2x/4x)」+「结束抽签」（一键完整揭晓最终对阵表后再确认）",
+    "128 支 FIFA 真实国家队全生态系统：补齐 123+ 官方足协真队徽、各国氛围主色与世界杯夺冠动态加星（西班牙同步 2026 夺冠 2★）；完整对接 FIFA 国际赛历、欧国联/洲际杯/欧洲杯/世界杯、兼职期间界面自动切国家队氛围底色，及专属 23+10 大名单智能征召（支持重伤赛前递补与超巨轻伤优先策略）",
+    "全球俱乐部队徽 100% 补全（587 家真实官方队徽）并大幅扩充次级与南美联赛：新增中甲、J2、K2、荷乙、葡甲（均含真实升降级）以及巴甲、阿甲联赛",
+    "主帅合同最低任期锁（90 天或 10 场内禁止刚入职立即辞职/跳槽；满任期后赛季中辞职附带 45 天冷却与声望/忠诚度扣分）；彻底修复赛季中跨国跳槽（如切尔西→塞维利亚）导致国王杯显示未抽签的缺陷",
+    "日历与赛程表全面植入 29 项官方赛事标志底纹水印（欧冠/西甲/英超/德甲/意甲/国王杯/世界杯等）并彻底修复抽签日显示英文代码的问题",
+    "转会市场顶部标签与筛选栏永久固定不随滚动消失；启动/首次交互自动强制全屏横屏并全面移除所有多余“全屏”按钮；商业赞助升级为速卖通、比亚迪、红牛、华为、腾讯、安联、Spotify、阿联酋航空等 13 家现实海内外企业"
   ],
   "changelogEn": [
-    "Removed hardcoded 26-27 branding from Launch Screen for multi-season longevity; enforced initial landscape orientation in Android MainActivity",
-    "Upgraded Touchline Match to 2.5D top-down animated player avatars (shoulders, kit stripes, running boots, 3D head/hair), referees, LED boards, dugouts, billowing nets, and a realistic 3D rotating panelled football",
-    "Replaced pre-baked match scripts with a true real-time dynamic simulation engine where red/yellow cards, injuries, substitutions, mentality shifts, penalties, free kicks, corners, and long throw-ins actively govern shots, xG, and goals",
-    "Added closed-loop multi-season turnover (21–24 player equilibrium, position-matched academy promotion, age-based retirement), rare Legendary Heir wonderkids for retired 88+ icons, and retired legends entering the Coach Market",
-    "Replaced generic AI emojis across all modules with crisp thin-stroke SVG icons, stripped redundant helper copy, and enabled screen-clamped long-press tooltips across all 21 game modules",
-    "Expanded real official crests to 452 clubs + 6-style heraldic SVG generator; expanded to 50 FIFA National Teams with interactive National Team & Club Dossier modals",
-    "Upgraded resignation to a two-path flow (Season-End Amicable Departure with zero penalty vs Immediate Resign) and added multi-slot full save backup export & unemployed save import support"
+    "FM Broadcast-Grade 3D Tactical Discs & Authentic Football AI: Replaced clunky avatars and repetitive motion with beveled 3D tactical discs, directional chevrons, buildup/progression/wing-cutback/counter-attack phases, zonal defensive compactness, and anti-clumping separation",
+    "Zero-Flicker 3D Glass Bowl Draw Ceremony: Persistent canvas architecture eliminates screen flicker; continuous one-by-one draw with top-right controls streamlined to Speed (1x/2x/4x) and Finish Draw (instant full bracket reveal)",
+    "128 FIFA National Teams Ecosystem: 123+ real official federation crests, national atmosphere themes (auto-applied to Career UI during active international windows), dynamic World Cup stars (Spain starts at 2★ after 2026), official FIFA calendar & tournaments, and dedicated 23+10 squad selection with smart minor/major injury handling and automatic standby replacement",
+    "100% Real Official Club Crests (587 clubs) + 7 Expansion Leagues: Added China League One, J2, K2, Eerste Divisie, Liga Portugal 2 (all with real promotion/relegation), Brasileirão Série A, and Liga Profesional Argentina",
+    "Minimum Tenure Resign Lock (90 days / 10 matches anti-hopping guard; 45-day mid-season breach penalty) and complete fix for mid-season cross-country domestic cup hydration (e.g. Copa del Rey)",
+    "29 Official Competition Logo Watermarks embedded into Monthly Calendar cells and Schedule cards, with fully localized draw titles (zero raw draw IDs)",
+    "Pinned Transfer Market filter bar, automatic fullscreen landscape on launch/first gesture with all redundant Fullscreen buttons removed, and 13 real-world global & Chinese corporate sponsors"
   ]
 }
