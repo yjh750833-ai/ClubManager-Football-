@@ -1,22 +1,24 @@
 {
-  "version": "3.0.0",
-  "versionCode": 4,
-  "releasedAt": "2026-12-26",
+  "version": "4.0.0",
+  "versionCode": 5,
+  "releasedAt": "2026-12-27",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "全新重构 2026-27 真实欧冠/欧联/欧协联瑞士轮赛制（36队4档8轮、同国回避、1主1客），严格剔除B队参赛，并按真实官方日程仅在抽签当日开放全新“实体金球+欧足联电子矩阵”混合抽签与一键跳过",
-    "升级欧战淘汰赛（附加赛/16强/8强/4强）与各国国内杯赛（国王杯/意大利杯/联赛杯/葡萄牙杯/韩国杯半决赛）主客场两回合总比分、30分钟加时赛（+1换人）与2D点球大战完整机制",
-    "全面重构2D场边观战引擎：新增犯规、黄牌/两黄变红/直红罚下（真实10v11）、任意球（人墙与弧线）、点球、角球、手抛球、轻伤场边治疗回归、重伤0x时停强制换人；手动换人0.15x极慢速+阵型式替补席界面；支持1x/2x/4x三档节奏与紧凑选项卡右侧栏",
-    "赛程页面重构为左侧7列真实月历（空闲日留白）+ 右侧竖排纯赛程清单；世俱杯调整为四年一届（下届2029年夏，官方32队各大洲名额与4年积分追踪）",
-    "全面优化手机横屏UI：积分榜不透明固定表头、精简40px顶部常驻栏（始终显示转会资金与剩余薪资及文字按钮）、阵容战术单行工具栏与更宽敞球场、赛前确认框防溢出、选队界面完整展示预算与教练名",
-    "升级启动页与存档页高精定制视觉背景，新增全局设置弹窗与自适应防溢出长按说明气泡，老版本存档无缝自动迁移"
+    "启动页全面去赛季年代化（移除“26-27”标识），适配多赛季长线职业生涯；安卓客户端默认强制初始横屏启动，网页端同步优化全屏横屏体验",
+    "全新 2.5D 场边观战画质与足球模型升级：双色草坪、场边LED广告板、主客替补席、飘动角旗、3D波纹球网、主裁判/边裁执裁动画、带双肩/球衣条纹/跑动球鞋/立体头型的 2.5D 球员小人，以及带 3D 球面高光与旋转黑白拼块纹理的真实足球",
+    "彻底重构实时动态比赛引擎（废除赛前写死剧本）：红黄牌罚下、轻伤场边救治、重伤时停换人、临场心态调整、点球、直接任意球、角球头槌与前场界外球战术均实时改变攻防战力、射门、xG 与最终比分",
+    "新增多赛季闭环定编与「传奇衣钵」系统：老将 34–42 岁自然退役，青训按位置 1:1 补员使全球球队恒定维持 21–24 人（永不膨胀卡顿）；88+ 超巨退役后低概率刷新同模板「传奇衣钵」新星，部分传奇名宿自动转型进入教练市场",
+    "全局 UI 去 AI 表情符号化：全站侧边栏、顶部栏、设施、赛中与抽签替换为统一细线条专业 SVG 图标；精简界面修饰文字，全部 21 个核心模块均支持长按弹出防溢出详解",
+    "队标大补齐（452 家真实官方队徽 + 6 套定制纹章 SVG 生成器）；国家队扩充至 50 支 FIFA 真实国家队并支持点击查看完整大名单与俱乐部详情档案",
+    "主帅辞职升级为「赛季末体面离任（0 惩罚）」与「立即辞职（含声誉冷却预警）」双路径，新增一键打包备份全部存档槽位及赋闲存档导入修复"
   ],
   "changelogEn": [
-    "Rebuilt 2026-27 UEFA Champions/Europa/Conference League Swiss-model (36 teams, 4 pots, 8 matchdays, country protection), strictly excluded B-teams, and unlocked hybrid Ball+UEFA Computer Matrix draws only on real official draw dates",
-    "Added full two-legged ties with Aggregate Score, 30-min Extra Time (+1 sub), and live 2D Penalty Shootouts across UEFA knockouts and two-leg Domestic Cup semifinals",
-    "Evolved 2D Touchline Engine with animated fouls, yellow/red cards (true 10v11), free kicks with walls, penalties, corners, throw-ins, minor injury touchline recovery, major injury 0x freeze mandatory sub, 0.15x Squad-style manual sub overlay, 1x/2x/4x pace, and compact tabbed right panel",
-    "Redesigned Schedule as a 7-column Monthly Calendar + vertical Matches-Only list; moved FIFA Club World Cup to its official 4-year cycle (Summer 2029, 32-team confederation allocation)",
-    "Polished phone-landscape UI: opaque sticky standings header, persistent 40px top bar with transfer budget & wage room + labeled buttons, spacious Squad Tactics pitch, non-overflowing pre-match modal, and full Club Picker details",
-    "Added bespoke HD Launch & Save backgrounds, Settings modal, viewport-clamped Long-Press Tooltips, and automatic v3.0 legacy save migration"
+    "Removed hardcoded 26-27 branding from Launch Screen for multi-season longevity; enforced initial landscape orientation in Android MainActivity",
+    "Upgraded Touchline Match to 2.5D top-down animated player avatars (shoulders, kit stripes, running boots, 3D head/hair), referees, LED boards, dugouts, billowing nets, and a realistic 3D rotating panelled football",
+    "Replaced pre-baked match scripts with a true real-time dynamic simulation engine where red/yellow cards, injuries, substitutions, mentality shifts, penalties, free kicks, corners, and long throw-ins actively govern shots, xG, and goals",
+    "Added closed-loop multi-season turnover (21–24 player equilibrium, position-matched academy promotion, age-based retirement), rare Legendary Heir wonderkids for retired 88+ icons, and retired legends entering the Coach Market",
+    "Replaced generic AI emojis across all modules with crisp thin-stroke SVG icons, stripped redundant helper copy, and enabled screen-clamped long-press tooltips across all 21 game modules",
+    "Expanded real official crests to 452 clubs + 6-style heraldic SVG generator; expanded to 50 FIFA National Teams with interactive National Team & Club Dossier modals",
+    "Upgraded resignation to a two-path flow (Season-End Amicable Departure with zero penalty vs Immediate Resign) and added multi-slot full save backup export & unemployed save import support"
   ]
 }
