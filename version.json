@@ -1,0 +1,24 @@
+{
+  "version": "2.1.0",
+  "versionCode": 3,
+  "releasedAt": "2026-12-26",
+  "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
+  "changelogZh": [
+    "重设计启动验证更新界面与存档选择界面，移除冗余文字填充，打造更纯净高级的视觉与流程（验证更新/开始游戏 → 选择存档 → 正式进入游戏）",
+    "新增手机全屏自动锁横屏调试入口与竖屏一键切换横屏提示",
+    "实装完整 2026-27 真实主教练数据库、全球 AI 动态解雇与换帅市场（含瓜迪奥拉/齐达内/孔蒂/哈维等 22 位真实赋闲名帅池）",
+    "新增多维主教练能力与心理值体系（战术/更衣室/青训/应变/纪律 + 心理抗压/信心/倦怠），由上一站战绩评级与冷却期真实限制选队与豪门席位",
+    "新增下课/辞职后的赋闲真空期养成系统（6 大进修与心理重塑行动、每周行动点、帅位危机观察榜与主动邀约）",
+    "全面核验并清理 39 处转会重复球员、补齐全部 150 支真实俱乐部主帅，升级实时四榜（射手/助攻/门将零封/场均评分）与实时奖项追踪",
+    "重新排布左侧四分组导航栏与全部子页面统一顶部栏"
+  ],
+  "changelogEn": [
+    "Redesigned Launch (Verify Update & Start) and Executive Save Selection screens with zero text clutter",
+    "Added Mobile Fullscreen Auto-Landscape lock helper for phone debugging",
+    "Added verified 2026-27 global head coaches, dynamic AI coach carousel & 22 real free-agent managers",
+    "Built multi-dimensional Coach Attributes & Psychology engine with previous-stint & sacking-cooldown club restrictions",
+    "Added Unemployed Vacuum Development Hub with 6 weekly self-improvement & mental recovery activities",
+    "Cleaned 39 duplicate transfer entries, completed all 150 real club coaches & upgraded 4-column real-time player leaderboards",
+    "Re-architected 4-group left navigation rail and unified sub-view top bars"
+  ]
+}
