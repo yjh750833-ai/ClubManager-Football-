@@ -1,16 +1,18 @@
 {
-  "version": "6.2.0",
-  "versionCode": 10,
+  "version": "6.3.0",
+  "versionCode": 11,
   "releasedAt": "2026-12-27",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "全俱乐部完全对称化规则 + 动画逻辑再进化：所有 AI 球队与玩家共享同一套犯规、红黄牌停赛、体能/疲劳衰减恢复、14 人替补席与智能轮换机制；实况中对手重伤/换人同样拥有完整播报横幅、哨声、担架离场动画与换人名额限制（名额用尽同样少打一人）；新增无球高速冲刺过劳拉伤、铲抢倒地光环、裁判跑位亮牌、任意球泡沫人墙线与实况双边伤病/换人对比统计",
-    "三段式阵容结构（首发 11 人 / 比赛日替补席 ≤14 人 / 轮换席）+ 多维度智能轮换系统：支持「状态好」「低疲劳」「能力强」自由单选、双选或默认三选综合一键轮换（仅选能力时无视疲劳纯按战力）；一键轮换强制将所有伤停球员移出首发与替补席；新增「建议轮换」可视化换人对比预览弹窗，实时显示均能、均疲劳、均状态与伤病风险变化",
-    "伤停严格拦截 + 康复末期强制带伤出战：首发含停赛或伤病球员时开赛直接拦截警告并附一键替换；若核心球员处于康复末期（剩余 1–3 天伤缺）且未停赛，主帅可在关键战役选择「打封闭强行带伤出战」（战力 -6%，但比赛中有高概率旧伤复发加重导致更长伤缺）；同步新增赛前双边伤停/疲劳球探情报、联赛伤停/红黄牌/疲劳监控榜、4 黄停赛预警、伤愈复出提醒、密集赛程助教前瞻提示与整体 UI 美术质感升级"
+    "全 43 联赛 602 支球队队徽 100% 深度纠错补全：逐图视觉巡检全部 602 支球队，修正马赛、布雷西亚、斯帕尔、苏超多队、帕奥克、帕纳辛奈科斯、中日德兰、东京绿茵等 15 支错配队徽，并从官方来源补齐全部 71 支缺失俱乐部队徽（覆盖率 602/602）",
+    "2D 实况单刀终结优化 + 门将主动出击封堵 + 招牌球星天赋（PlayStyles）：彻底修复单刀回传问题，单刀直插禁区果断射门并触发高亮横幅与门将出击缩角；新增 9 大招牌天赋（极速爆破、圆月弯刀、手术刀直塞、魔术师过人、禁区猎手、重炮远射、制空霸权、铁血滑铲、门线神扑），在 2D 动画中展现专属光环、彩色弧线/激光尾流与浮空特效标签",
+    "跨赛事开赛 Bug 根治 + 异步多日转会谈判 + 自由球员意愿与豪门竞价：新增全赛事按日期排序调度，彻底解决西甲切换欧冠无法直接开赛问题；转会报价与自由球员合同需 1–3 天审核出结果（关窗最后 48 小时自动开启次日必回加急），支持自由球员加盟意愿评估、多队抢人截胡、顶部/侧栏「谈判箱」收件箱、转会窗开关全周期提醒与日历标牌，并放大顶部「下一日 +1天」按钮与修复更新中心弹窗按钮越界",
+    "年轻球员动态成长体系（U23 经验突破 + U22 外租练级 + 老将导师传帮带）+ 第 2 赛季起杯赛/洲际筛选硬化：U23 球员凭比赛评分与训练累计成长经验满 100% 自动突破 +1 OVR；支持 U22 一键外租获取高倍实战成长、30+ 带天赋老将自动指导同位置线 U21 继承招牌天赋；完善第 2 赛季起欧战名额级联、国内杯赛冠军直通欧联、国内超级杯与欧洲超级杯真实对阵及跨赛季资格结算报告弹窗"
   ],
   "changelogEn": [
-    "100% Symmetric Club Rules & Evolved Live Animations: every AI club shares identical fouls, cards, suspensions, stamina/fatigue drain & recovery, 14-man matchday bench, and smart rotation; opponent live injuries & subs now display full broadcast banners, whistles, stretcher exit animation, and sub limits; added off-ball high-fatigue sprint pulls, foul knockdown halos, referee run-up carding, free-kick spray wall lines, and side-by-side live injury/sub stats",
-    "3-Zone Squad Architecture (Starting XI / Matchday Bench ≤14 / Reserves) & Multi-Criteria Smart Rotation: combine Form, Low Fatigue, and Pure Ability (single/dual/triple default one-click rotation; Ability-only ignores fatigue); one-click rotation moves all injured/suspended players outside both XI & Bench; added visual Suggested Rotation diff modal showing OVR, Fatigue, Form & Injury Risk deltas",
-    "Strict Kickoff Guard & Late-Recovery Force-Play: injured/suspended starters block kickoff with 1-click fix; players in final recovery (1–3 days left) can optionally be rushed back for key matches (-6% effectiveness with high aggravated-relapse risk); added symmetric pre-match opponent injury/fatigue scouting, League Injury & Discipline leaderboard, 4-yellow warnings, injury recovery alerts, congested-schedule advisor, and polished broadcast UI aesthetics"
+    "100% Crest Audit Across All 43 Leagues (602/602 Clubs): visually inspected every club crest, fixed 15 mismatched badges (Marseille, Brescia, SPAL, Scottish Premiership, PAOK, Panathinaikos, Midtjylland, Tokyo Verdy, etc.), and added all 71 missing clubs from official sources",
+    "Decisive 1v1 Breakaways, Active GK Rush-Out & Signature PlayStyles in 2D Match: fixed 1v1 attackers passing backward—now drive directly at goal with 1v1 highlight banner and active GK rush-out to cut the angle; added 9 Signature PlayStyles with live 2D colored trails, auras, and floating callouts",
+    "Cross-Competition Matchday Fix + Async 1–3 Day Transfers & Free-Agent Bidding Wars: unified day-sorted fixture resolver fixes La Liga → UCL matchday lock; transfer bids & free-agent offers resolve in 1–3 days (+1 day in 48h deadline rush) with player consent evaluation, rival hijacks, Pending Negotiations Inbox, transfer window open/close alerts & calendar markers, enlarged '+1 Day' topbar button, and fixed Update Center modal overflow",
+    "Dynamic U23 Growth, U22 Loan-Out, Veteran Mentorship & Season 2+ Qualification Engine: U23 players earn live match/training XP to break through +1 OVR in-season; added 1-click U22 loan-out development, 30+ veteran mentorship inheriting PlayStyles, hardened Season 2+ UEFA/Domestic Cup/Supercup/UEFA Super Cup qualification with true slot cascading, and Cross-Season Qualification Summary modal"
   ]
 }
