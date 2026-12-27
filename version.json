@@ -1,16 +1,16 @@
 {
-  "version": "6.1.0",
-  "versionCode": 9,
+  "version": "6.2.0",
+  "versionCode": 10,
   "releasedAt": "2026-12-27",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "中超联赛 16 支球队队徽全面逐一重搜与视觉核验（16/16 全部替换为权威官方矢量队徽）：彻底修复上海海港、成都蓉城、北京国安、浙江队、青岛西海岸、深圳新鹏城、云南玉昆、辽宁铁人此前误植的国旗/排名曲线图/球衣图；同步全库扫描修复川崎前锋、浦和红钻、蔚山HD、FC首尔、浦项铁人、清水鼓动、京都不死鸟、根特、阿伯丁等 18 支亚欧俱乐部队徽",
-    "2D 比赛动画物理引擎全面重写，彻底告别僵硬瞬移：引入真实惯性速度与加减速转向系统（steerPlayer）、攻防转换错峰人类反应延迟（不再全员同帧折返）、韵律感带球触球与变向假动作、草皮摩擦减速传球与长传落草弹跳、真实传球线路拦截抢断、冲刺尾流与门将扑救伸展动作及触球/射门/神扑波纹反馈",
-    "比赛胜负与 xG 算法深度升级：新增阵型中场人数克制与战术心态相克矩阵（高位压迫 vs 防反速度、密集防守 vs 边路高空轰炸）；即时模拟升级为 6 个 15 分钟分段事件耦合引擎（早早吃红牌、重伤、60 分钟后疲劳崩盘、落后反扑/领先控场真实影响后续进球与绝不再出现罚下球员后续进球）；2D 射门引入真实球门夹角几何 xG + 贴身防守干扰，以及 AI 对手主帅临场变阵与主动换人"
+    "全俱乐部完全对称化规则 + 动画逻辑再进化：所有 AI 球队与玩家共享同一套犯规、红黄牌停赛、体能/疲劳衰减恢复、14 人替补席与智能轮换机制；实况中对手重伤/换人同样拥有完整播报横幅、哨声、担架离场动画与换人名额限制（名额用尽同样少打一人）；新增无球高速冲刺过劳拉伤、铲抢倒地光环、裁判跑位亮牌、任意球泡沫人墙线与实况双边伤病/换人对比统计",
+    "三段式阵容结构（首发 11 人 / 比赛日替补席 ≤14 人 / 轮换席）+ 多维度智能轮换系统：支持「状态好」「低疲劳」「能力强」自由单选、双选或默认三选综合一键轮换（仅选能力时无视疲劳纯按战力）；一键轮换强制将所有伤停球员移出首发与替补席；新增「建议轮换」可视化换人对比预览弹窗，实时显示均能、均疲劳、均状态与伤病风险变化",
+    "伤停严格拦截 + 康复末期强制带伤出战：首发含停赛或伤病球员时开赛直接拦截警告并附一键替换；若核心球员处于康复末期（剩余 1–3 天伤缺）且未停赛，主帅可在关键战役选择「打封闭强行带伤出战」（战力 -6%，但比赛中有高概率旧伤复发加重导致更长伤缺）；同步新增赛前双边伤停/疲劳球探情报、联赛伤停/红黄牌/疲劳监控榜、4 黄停赛预警、伤愈复出提醒、密集赛程助教前瞻提示与整体 UI 美术质感升级"
   ],
   "changelogEn": [
-    "Complete Visual Re-Verification of all 16 Chinese Super League (CSL) Club Crests (16/16 official SVG badges): replaced wrong flags/charts/kits on Shanghai Port, Chengdu Rongcheng, Beijing Guoan, Zhejiang FC, Qingdao West Coast, Shenzhen Peng City, Yunnan Yukun, and Liaoning Tieren; plus fixed 18 additional Asian & European club badges (Kawasaki, Urawa, Ulsan, FC Seoul, Pohang, Shimizu, Kyoto, Gent, Aberdeen, etc.)",
-    "Rebuilt 2D Match Physics for Natural Organic Motion: true inertial acceleration & arrival braking (steerPlayer), staggered human reaction delays on turnovers, rhythmic dribble touches with defender feints, grass-friction decelerating passes with lofted bounce arcs, real passing-lane interceptions, sprint motion cues, GK diving stretch, and broadcast pitch impact rings",
-    "Upgraded Match Outcome & Tactical Algorithm: formation midfield superiority & mentality counter-matrix (high-line vs pacey counters, low block vs aerial threat); event-coupled 6-period simulation where early red cards, injuries, post-60' fatigue decay, and score-state tempo directly shape goals; geometric goalpost-angle + defender-pressure shot xG; and proactive live AI opponent tactical shifts & substitutions"
+    "100% Symmetric Club Rules & Evolved Live Animations: every AI club shares identical fouls, cards, suspensions, stamina/fatigue drain & recovery, 14-man matchday bench, and smart rotation; opponent live injuries & subs now display full broadcast banners, whistles, stretcher exit animation, and sub limits; added off-ball high-fatigue sprint pulls, foul knockdown halos, referee run-up carding, free-kick spray wall lines, and side-by-side live injury/sub stats",
+    "3-Zone Squad Architecture (Starting XI / Matchday Bench ≤14 / Reserves) & Multi-Criteria Smart Rotation: combine Form, Low Fatigue, and Pure Ability (single/dual/triple default one-click rotation; Ability-only ignores fatigue); one-click rotation moves all injured/suspended players outside both XI & Bench; added visual Suggested Rotation diff modal showing OVR, Fatigue, Form & Injury Risk deltas",
+    "Strict Kickoff Guard & Late-Recovery Force-Play: injured/suspended starters block kickoff with 1-click fix; players in final recovery (1–3 days left) can optionally be rushed back for key matches (-6% effectiveness with high aggravated-relapse risk); added symmetric pre-match opponent injury/fatigue scouting, League Injury & Discipline leaderboard, 4-yellow warnings, injury recovery alerts, congested-schedule advisor, and polished broadcast UI aesthetics"
   ]
 }

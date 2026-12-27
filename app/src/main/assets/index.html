@@ -60,27 +60,27 @@
     }
 
     .glass {
-      background: linear-gradient(180deg, rgba(16, 24, 42, 0.90), rgba(10, 16, 29, 0.92));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      background: linear-gradient(180deg, rgba(17, 26, 46, 0.92), rgba(9, 15, 29, 0.95));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .glass-card {
-      background: linear-gradient(180deg, rgba(16, 24, 41, 0.78), rgba(11, 17, 31, 0.84));
-      border: 1px solid var(--border-subtle);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      background: linear-gradient(180deg, rgba(18, 27, 46, 0.82), rgba(10, 16, 30, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.095);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     .club-btn {
-      background: linear-gradient(135deg, rgba(var(--club-primary-rgb), 0.96), rgba(var(--club-secondary-rgb), 0.94));
-      border: 1px solid rgba(var(--club-accent-rgb), 0.48);
-      box-shadow: 0 4px 16px rgba(var(--club-primary-rgb), 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: linear-gradient(135deg, rgba(var(--club-primary-rgb), 0.98) 0%, rgba(var(--club-secondary-rgb), 0.96) 100%);
+      border: 1px solid rgba(var(--club-accent-rgb), 0.56);
+      box-shadow: 0 4px 18px rgba(var(--club-primary-rgb), 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.24);
       transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
     }
-    .club-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
-    .club-btn:active { transform: translateY(0px) scale(0.99); }
+    .club-btn:hover { filter: brightness(1.13); transform: translateY(-1px); box-shadow: 0 6px 22px rgba(var(--club-primary-rgb), 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.30); }
+    .club-btn:active { transform: translateY(0px) scale(0.985); }
 
     /* Widescreen Landscape Career Shell */
     .land-shell {
@@ -306,13 +306,14 @@
 
     .pitch-bg {
       background:
-        radial-gradient(ellipse 85% 65% at 50% 50%, rgba(22, 145, 76, 0.25), transparent 72%),
-        repeating-linear-gradient(180deg, rgba(16, 118, 62, 0.96) 0px, rgba(16, 118, 62, 0.96) 28px, rgba(13, 101, 52, 0.96) 28px, rgba(13, 101, 52, 0.96) 56px);
+        radial-gradient(ellipse 80% 55% at 50% 10%, rgba(167, 243, 208, 0.14), transparent 62%),
+        radial-gradient(ellipse 88% 70% at 50% 50%, rgba(22, 152, 80, 0.28), transparent 74%),
+        repeating-linear-gradient(180deg, rgba(16, 122, 64, 0.98) 0px, rgba(16, 122, 64, 0.98) 26px, rgba(12, 99, 51, 0.98) 26px, rgba(12, 99, 51, 0.98) 52px);
       position: relative;
       overflow: hidden;
       user-select: none;
       touch-action: none;
-      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.50);
+      box-shadow: inset 0 0 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .pitch-token {
@@ -321,12 +322,19 @@
       cursor: grab;
       user-select: none;
       z-index: 10;
-      transition: box-shadow 0.14s ease;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .pitch-token:hover {
+      z-index: 22;
+      filter: brightness(1.06);
     }
     .pitch-token.dragging {
       cursor: grabbing;
       z-index: 30;
-      transform: translate(-50%, -50%) scale(1.12);
+      transform: translate(-50%, -50%) scale(1.13);
+    }
+    .squad-tok-circle {
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.52), inset 0 2px 3px rgba(255, 255, 255, 0.28), inset 0 -3px 5px rgba(0, 0, 0, 0.35);
     }
 
     .club-link {
@@ -409,8 +417,8 @@
     // =========================================================================
     // 2. VERSION, OTA MANIFEST & COMPLETE BILINGUAL I18N
     // =========================================================================
-    const APP_VERSION = '6.1.0';
-    const APP_VERSION_CODE = 9;
+    const APP_VERSION = '6.2.0';
+    const APP_VERSION_CODE = 10;
     const OTA_MANIFEST_URL = 'https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/version.json';
     const OTA_FALLBACK_HTML_URL = 'https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html';
 
@@ -1417,7 +1425,7 @@
             wage: Math.max(3, Math.round(wageK || 10)),
             weeklyWage: Math.max(3, Math.round(wageK || 10)),
             contractYears: contractYears || (1 + (idx % 4)),
-            stamina: 96, fatigue: 0, morale: 76, injuredDays: 0, injuryType: '',
+            stamina: 96, fatigue: 0, form: 68, morale: 76, injuredDays: 0, injuryType: '', rushReturn: false,
             yellowCards: 0, redCards: 0, suspendedMatches: 0,
             goals: 0, assists: 0, cleanSheets: 0, apps: 0, ratingSum: 0,
             honours: []
@@ -1458,7 +1466,7 @@
           value: 1.0, prevValue: 1.0,
           wage: Math.max(2, Math.round(Math.max(2, ovr - 52) * (club.tier === 1 ? 1.5 : club.tier === 2 ? 0.7 : 0.35))),
           weeklyWage: Math.max(2, Math.round(Math.max(2, ovr - 52) * (club.tier === 1 ? 1.5 : club.tier === 2 ? 0.7 : 0.35))),
-          contractYears: 1 + (h % 4), stamina: 96, fatigue: 0, morale: 74, injuredDays: 0, injuryType: '',
+          contractYears: 1 + (h % 4), stamina: 96, fatigue: 0, form: 66, morale: 74, injuredDays: 0, injuryType: '', rushReturn: false,
           yellowCards: 0, redCards: 0, suspendedMatches: 0,
           goals: 0, assists: 0, cleanSheets: 0, apps: 0, ratingSum: 0,
           honours: []
@@ -1471,39 +1479,207 @@
       });
     }
 
+    const MAX_BENCH_SIZE = 14;
+
     function isPlayerAvailable(p) {
       return !!p && (p.injuredDays || 0) <= 0 && (p.suspendedMatches || 0) <= 0;
     }
 
-    function computeStrictBestXI(roster, formationKey = '4-3-3') {
+    function isLateRecovery(p) {
+      return !!p && (p.suspendedMatches || 0) <= 0 && (p.injuredDays || 0) >= 1 && (p.injuredDays || 0) <= 3;
+    }
+
+    function canPlayMatch(p) {
+      if (!p) return false;
+      if ((p.suspendedMatches || 0) > 0) return false;
+      if ((p.injuredDays || 0) <= 0) return true;
+      return isLateRecovery(p) && !!p.rushReturn;
+    }
+
+    function getFormInfo(pOrVal) {
+      const raw = (typeof pOrVal === 'object' && pOrVal) ? (pOrVal.form ?? 68) : Number(pOrVal ?? 68);
+      const val = Math.max(20, Math.min(100, Math.round(raw)));
+      if (val >= 82) {
+        return { val, level: 'hot', arrow: '↗↗', zh: '火热', en: 'Hot', ovrMul: 1.055, badgeCls: 'bg-emerald-500/25 text-emerald-200 border-emerald-400/50', textCls: 'text-emerald-300' };
+      }
+      if (val >= 70) {
+        return { val, level: 'good', arrow: '↗', zh: '上佳', en: 'Good', ovrMul: 1.022, badgeCls: 'bg-teal-500/20 text-teal-200 border-teal-400/40', textCls: 'text-teal-300' };
+      }
+      if (val >= 54) {
+        return { val, level: 'steady', arrow: '→', zh: '平稳', en: 'Steady', ovrMul: 1.0, badgeCls: 'bg-slate-500/20 text-slate-200 border-white/15', textCls: 'text-slate-300' };
+      }
+      if (val >= 40) {
+        return { val, level: 'dip', arrow: '↘', zh: '低迷', en: 'Dip', ovrMul: 0.962, badgeCls: 'bg-amber-500/25 text-amber-200 border-amber-400/45', textCls: 'text-amber-300' };
+      }
+      return { val, level: 'cold', arrow: '↘↘', zh: '冰冷', en: 'Cold', ovrMul: 0.925, badgeCls: 'bg-rose-500/25 text-rose-200 border-rose-400/50', textCls: 'text-rose-300' };
+    }
+
+    function normalizeRotationCriteria(criteria) {
+      const c = criteria || { form: true, fresh: true, ability: true };
+      const form = !!c.form, fresh = !!c.fresh, ability = !!c.ability;
+      if (!form && !fresh && !ability) return { form: true, fresh: true, ability: true };
+      return { form, fresh, ability };
+    }
+
+    function scorePlayerForRotation(p, criteria) {
+      const cr = normalizeRotationCriteria(criteria);
+      const abil = Number(p.ovr || 70); // ~52..95
+      const formVal = Number(p.form ?? 68); // 20..100
+      const fat = Math.max(0, Math.min(100, Number(p.fatigue || 0)));
+      const stam = Math.max(20, Math.min(100, Number(p.stamina ?? 94)));
+      const freshVal = (100 - fat) * 0.72 + stam * 0.28; // 0..100
+      const ycWarnPen = ((p.yellowCards || 0) % 5 === 4 && cr.fresh) ? 1.8 : 0;
+
+      // Single-select modes
+      if (cr.ability && !cr.form && !cr.fresh) {
+        // Pure ability: completely ignores fatigue!
+        return abil;
+      }
+      if (cr.fresh && !cr.form && !cr.ability) {
+        // Prioritize low fatigue while keeping a sensible ability tiebreak floor
+        const overworkPen = fat >= 60 ? (fat - 55) * 0.55 : 0;
+        return freshVal * 0.74 + abil * 0.26 - overworkPen - ycWarnPen;
+      }
+      if (cr.form && !cr.fresh && !cr.ability) {
+        // Prioritize hot form with ability floor
+        return formVal * 0.72 + abil * 0.28;
+      }
+      // Dual-select modes
+      if (cr.form && cr.fresh && !cr.ability) {
+        const overworkPen = fat >= 65 ? (fat - 60) * 0.42 : 0;
+        return freshVal * 0.46 + formVal * 0.36 + abil * 0.18 - overworkPen - ycWarnPen;
+      }
+      if (cr.form && cr.ability && !cr.fresh) {
+        // Strongest in-form XI (ignores fatigue)
+        return abil * 0.56 + formVal * 0.44;
+      }
+      if (cr.fresh && cr.ability && !cr.form) {
+        const overworkPen = fat >= 68 ? (fat - 64) * 0.48 : 0;
+        return abil * 0.54 + freshVal * 0.46 - overworkPen - ycWarnPen;
+      }
+      // Triple-select (Default One-Click Holistic Rotation: Form + Low Fatigue + Ability)
+      const overworkPen = fat >= 80 ? 18 : (fat >= 68 ? 9.5 : (fat >= 58 ? 3.5 : 0));
+      return abil * 0.44 + freshVal * 0.34 + formVal * 0.22 - overworkPen - ycWarnPen;
+    }
+
+    function buildBalancedBench(roster, xi, criteria = null, excludeUnavailable = true) {
+      const xiSet = new Set(xi || []);
+      const scoreFn = (p) => scorePlayerForRotation(p, criteria || { form: true, fresh: true, ability: true });
+      const pool = (roster || []).map((p, idx) => ({ p, idx }))
+        .filter(x => x.p && !xiSet.has(x.idx) && (!excludeUnavailable || isPlayerAvailable(x.p)));
+
+      const bench = [];
+      const used = new Set();
+      const takeBest = (pred, count) => {
+        const cands = pool.filter(x => !used.has(x.idx) && pred(x.p)).sort((a, b) => scoreFn(b.p) - scoreFn(a.p));
+        for (let i = 0; i < Math.min(count, cands.length) && bench.length < MAX_BENCH_SIZE; i++) {
+          bench.push(cands[i].idx);
+          used.add(cands[i].idx);
+        }
+      };
+      const isDef = p => ['CB', 'LB', 'RB'].includes(normPos(p.pos));
+      const isMid = p => ['DMF', 'CMF', 'AMF', 'LMF', 'RMF'].includes(normPos(p.pos));
+      const isFwd = p => ['CF', 'LWF', 'RWF'].includes(normPos(p.pos));
+
+      // Balanced matchday bench: 1 GK + 3 DEF + 3 MID + 3 FWD + best remaining up to 14
+      takeBest(p => normPos(p.pos) === 'GK', 1);
+      takeBest(isDef, 3);
+      takeBest(isMid, 3);
+      takeBest(isFwd, 3);
+      takeBest(p => normPos(p.pos) !== 'GK', MAX_BENCH_SIZE);
+      takeBest(() => true, MAX_BENCH_SIZE);
+      return bench.slice(0, MAX_BENCH_SIZE);
+    }
+
+    function normalizeClubSquadSplit(club) {
+      if (!club || !Array.isArray(club.roster)) return { xi: [], bench: [], reserves: [] };
+      const n = club.roster.length;
+      const validIdx = i => Number.isInteger(i) && i >= 0 && i < n && !!club.roster[i];
+      // Normalize XI (unique 11 indices)
+      const xi = [];
+      const xiSet = new Set();
+      (club.xi || []).forEach(i => { if (validIdx(i) && !xiSet.has(i) && xi.length < 11) { xi.push(i); xiSet.add(i); } });
+      if (xi.length < Math.min(11, n)) {
+        const fill = computeStrictBestXI(club.roster, club.formation || '4-3-3');
+        fill.forEach(i => { if (!xiSet.has(i) && xi.length < 11) { xi.push(i); xiSet.add(i); } });
+      }
+      club.xi = xi;
+
+      // Normalize Matchday Bench (max 14, disjoint from XI)
+      if (!Array.isArray(club.bench)) {
+        club.bench = buildBalancedBench(club.roster, xi, null, true);
+      } else {
+        const seenB = new Set();
+        const cleaned = [];
+        club.bench.forEach(i => {
+          if (validIdx(i) && !xiSet.has(i) && !seenB.has(i) && cleaned.length < MAX_BENCH_SIZE) {
+            cleaned.push(i);
+            seenB.add(i);
+          }
+        });
+        // If bench is empty and healthy reserves exist, auto-fill balanced bench
+        if (cleaned.length === 0 && n > xi.length) {
+          club.bench = buildBalancedBench(club.roster, xi, null, true);
+        } else {
+          club.bench = cleaned;
+        }
+      }
+      const benchSet = new Set(club.bench);
+      const reserves = [];
+      for (let i = 0; i < n; i++) {
+        if (!xiSet.has(i) && !benchSet.has(i)) reserves.push(i);
+      }
+      return { xi: club.xi, bench: club.bench, reserves };
+    }
+
+    function computeSmartRotation(club, criteria = { form: true, fresh: true, ability: true }, opts = {}) {
+      const roster = club?.roster || [];
+      const formationKey = opts.formation || club?.formation || '4-3-3';
       const form = FORMATIONS[formationKey] || FORMATIONS['4-3-3'];
-      const indexed = (roster || []).map((p, idx) => ({ p, idx }));
-      const healthy = indexed.filter(x => isPlayerAvailable(x.p));
+      const cr = normalizeRotationCriteria(criteria);
+      const indexed = roster.map((p, idx) => ({ p, idx })).filter(x => !!x.p);
+      // Strict exclusion: injured & suspended players are NEVER picked into XI or Matchday Bench on One-Click Rotation
+      const eligible = indexed.filter(x => opts.allowRush ? canPlayMatch(x.p) : isPlayerAvailable(x.p));
       const picked = new Array(form.length).fill(-1);
       const used = new Set();
-      const score = (p) => (p.ovr || 70) - (100 - (p.stamina || 90)) * 0.14;
+      const score = (p) => scorePlayerForRotation(p, cr);
 
+      // Tier 1: Natural position match
       form.forEach((f, idx) => {
         const slot = normPos(Array.isArray(f) ? f[0] : f.slot);
-        const cands = healthy.filter(x => !used.has(x.idx) && normPos(x.p.pos) === slot).sort((a, b) => score(b.p) - score(a.p));
+        const cands = eligible.filter(x => !used.has(x.idx) && normPos(x.p.pos) === slot)
+          .sort((a, b) => score(b.p) - score(a.p));
         if (cands.length) { picked[idx] = cands[0].idx; used.add(cands[0].idx); }
       });
+      // Tier 2: Secondary position match
       form.forEach((f, idx) => {
         if (picked[idx] !== -1) return;
         const slot = normPos(Array.isArray(f) ? f[0] : f.slot);
-        const cands = healthy.filter(x => !used.has(x.idx) && (x.p.secPos || []).some(sp => normPos(sp) === slot)).sort((a, b) => score(b.p) - score(a.p));
+        const cands = eligible.filter(x => !used.has(x.idx) && (x.p.secPos || []).some(sp => normPos(sp) === slot))
+          .sort((a, b) => score(b.p) - score(a.p));
         if (cands.length) { picked[idx] = cands[0].idx; used.add(cands[0].idx); }
       });
+      // Tier 3: Compatible position (avoiding GK outfield & outfield GK)
       form.forEach((f, idx) => {
         if (picked[idx] !== -1) return;
         const slot = normPos(Array.isArray(f) ? f[0] : f.slot);
         const compat = (POS_COMPAT[slot] || []).map(normPos);
-        const cands = healthy.filter(x => !used.has(x.idx) && compat.includes(normPos(x.p.pos))).sort((a, b) => score(b.p) - score(a.p));
+        const cands = eligible.filter(x => !used.has(x.idx) && compat.includes(normPos(x.p.pos)))
+          .sort((a, b) => score(b.p) - score(a.p));
         if (cands.length) { picked[idx] = cands[0].idx; used.add(cands[0].idx); }
       });
+      // Tier 4: Any remaining eligible outfielder (or GK for GK slot)
       form.forEach((f, idx) => {
         if (picked[idx] !== -1) return;
-        const cands = healthy.filter(x => !used.has(x.idx)).sort((a, b) => score(b.p) - score(a.p));
+        const slot = normPos(Array.isArray(f) ? f[0] : f.slot);
+        const cands = eligible.filter(x => !used.has(x.idx) && (slot === 'GK' || normPos(x.p.pos) !== 'GK'))
+          .sort((a, b) => score(b.p) - score(a.p));
+        if (cands.length) { picked[idx] = cands[0].idx; used.add(cands[0].idx); }
+      });
+      // Tier 5: Absolute emergency fallback if squad has <11 healthy players
+      form.forEach((f, idx) => {
+        if (picked[idx] !== -1) return;
+        const cands = eligible.filter(x => !used.has(x.idx)).sort((a, b) => score(b.p) - score(a.p));
         if (cands.length) { picked[idx] = cands[0].idx; used.add(cands[0].idx); }
       });
       form.forEach((f, idx) => {
@@ -1511,7 +1687,150 @@
         const cands = indexed.filter(x => !used.has(x.idx)).sort((a, b) => score(b.p) - score(a.p));
         if (cands.length) { picked[idx] = cands[0].idx; used.add(cands[0].idx); }
       });
-      return picked.filter(i => i >= 0);
+
+      const xi = picked.filter(i => i >= 0);
+      const bench = buildBalancedBench(roster, xi, cr, !opts.allowRush);
+      const usedAll = new Set([...xi, ...bench]);
+      const reserves = indexed.map(x => x.idx).filter(i => !usedAll.has(i));
+      return { xi, bench, reserves, criteria: cr };
+    }
+
+    function computeSuggestedRotation(club, criteria = { form: true, fresh: true, ability: true }) {
+      normalizeClubSquadSplit(club);
+      const cr = normalizeRotationCriteria(criteria);
+      const roster = club.roster || [];
+      const formCoords = (club.customCoords && club.customCoords.length === 11) ? club.customCoords : (FORMATIONS[club.formation] || FORMATIONS['4-3-3']);
+      const target = computeSmartRotation(club, cr, { allowRush: false });
+      const curXi = [...club.xi];
+      const curSet = new Set(curXi);
+      const tgtSet = new Set(target.xi);
+
+      const calcMetrics = (xiArr) => {
+        const pls = xiArr.map(i => roster[i]).filter(Boolean);
+        if (!pls.length) return { avgOvr: 0, avgFat: 0, avgForm: 68, injRisk: 100 };
+        const avgOvr = Number((pls.reduce((s, p) => s + (p.ovr || 70), 0) / pls.length).toFixed(1));
+        const avgFat = Math.round(pls.reduce((s, p) => s + (p.fatigue || 0), 0) / pls.length);
+        const avgForm = Math.round(pls.reduce((s, p) => s + (p.form ?? 68), 0) / pls.length);
+        const injRisk = Math.round((pls.reduce((s, p) => s + getFatigueInfo(p.fatigue).injMul * (p.rushReturn ? 2.4 : 1), 0) / pls.length) * 100);
+        return { avgOvr, avgFat, avgForm, injRisk };
+      };
+
+      const swaps = [];
+      // Match outgoing players (in curXi but not tgtSet) with incoming players (in target.xi but not curSet)
+      const outgoing = curXi.map((rIdx, slotIdx) => ({ rIdx, slotIdx, slotPos: formCoords[slotIdx]?.[0] || 'CMF', p: roster[rIdx] }))
+        .filter(x => x.p && !tgtSet.has(x.rIdx));
+      const incomingPool = target.xi.map((rIdx, slotIdx) => ({ rIdx, slotIdx, slotPos: formCoords[slotIdx]?.[0] || 'CMF', p: roster[rIdx] }))
+        .filter(x => x.p && !curSet.has(x.rIdx));
+      const usedIn = new Set();
+
+      outgoing.forEach(out => {
+        // Prefer incoming player who fits the same slot or closest position
+        const cands = incomingPool.filter(inc => !usedIn.has(inc.rIdx)).sort((a, b) => {
+          const fitA = normPos(a.p.pos) === normPos(out.slotPos) ? 3 : ((a.p.secPos || []).some(sp => normPos(sp) === normPos(out.slotPos)) ? 2 : (a.slotIdx === out.slotIdx ? 1.5 : 0));
+          const fitB = normPos(b.p.pos) === normPos(out.slotPos) ? 3 : ((b.p.secPos || []).some(sp => normPos(sp) === normPos(out.slotPos)) ? 2 : (b.slotIdx === out.slotIdx ? 1.5 : 0));
+          return fitB - fitA || scorePlayerForRotation(b.p, cr) - scorePlayerForRotation(a.p, cr);
+        });
+        if (!cands.length) return;
+        const inc = cands[0];
+        usedIn.add(inc.rIdx);
+
+        const outP = out.p, inP = inc.p;
+        const reasons = [];
+        if (!isPlayerAvailable(outP)) {
+          reasons.push((outP.suspendedMatches || 0) > 0 ? '停赛必须替换' : '伤病必须替换');
+        } else {
+          if ((outP.fatigue || 0) >= 65 && (inP.fatigue || 0) < (outP.fatigue || 0) - 12) reasons.push(`疲劳过高(${outP.fatigue}%→${inP.fatigue}%)`);
+          if ((inP.form ?? 68) - (outP.form ?? 68) >= 8) reasons.push(`状态更火热(${outP.form ?? 68}→${inP.form ?? 68})`);
+          if ((inP.ovr || 70) > (outP.ovr || 70) + 1) reasons.push(`能力更强(${outP.ovr}→${inP.ovr})`);
+          if ((outP.yellowCards || 0) % 5 === 4) reasons.push('4黄预警建议保护');
+          if (!reasons.length) reasons.push('符合当前轮换偏好');
+        }
+        swaps.push({
+          id: `sw_${out.slotIdx}_${out.rIdx}_${inc.rIdx}`,
+          slotIdx: out.slotIdx,
+          slotPos: out.slotPos,
+          outIdx: out.rIdx,
+          inIdx: inc.rIdx,
+          mandatory: !isPlayerAvailable(outP),
+          selected: true,
+          reasonZh: reasons.join(' · '),
+          ovrDelta: (inP.ovr || 70) - (outP.ovr || 70),
+          fatDelta: (inP.fatigue || 0) - (outP.fatigue || 0),
+          formDelta: (inP.form ?? 68) - (outP.form ?? 68)
+        });
+      });
+
+      return {
+        criteria: cr,
+        swaps,
+        proposedXi: target.xi,
+        proposedBench: target.bench,
+        before: calcMetrics(curXi),
+        after: calcMetrics(target.xi)
+      };
+    }
+
+    function getMatchdayLineupIssues(club) {
+      normalizeClubSquadSplit(club);
+      const roster = club?.roster || [];
+      const xiBlocked = [];
+      const xiRush = [];
+      const xiYellowWarn = [];
+      const benchBlocked = [];
+      (club.xi || []).forEach((rIdx, slotIdx) => {
+        const p = roster[rIdx];
+        if (!p) return;
+        if (!canPlayMatch(p)) xiBlocked.push({ rIdx, slotIdx, p, lateRecovery: isLateRecovery(p) });
+        else if (isLateRecovery(p) && p.rushReturn) xiRush.push({ rIdx, slotIdx, p });
+        if ((p.yellowCards || 0) > 0 && (p.yellowCards % 5) === 4 && (p.suspendedMatches || 0) <= 0) {
+          xiYellowWarn.push({ rIdx, slotIdx, p });
+        }
+      });
+      (club.bench || []).forEach(rIdx => {
+        const p = roster[rIdx];
+        if (!p) return;
+        if (!canPlayMatch(p)) benchBlocked.push({ rIdx, p, lateRecovery: isLateRecovery(p) });
+      });
+      return { xiBlocked, xiRush, xiYellowWarn, benchBlocked };
+    }
+
+    function aiPrepareMatchdaySquad(club, fx = null, career = null) {
+      if (!club || !club.roster || !club.roster.length) return;
+      // Clear stale rushReturn flags on AI players
+      club.roster.forEach(p => { if (p && (!isLateRecovery(p) || !fx)) p.rushReturn = false; });
+      const isBigMatch = !!(fx && (
+        fx.stage === 'FINAL' || fx.stage === 'SF' || fx.knockout ||
+        fx.compType === 'euro' || fx.compType === 'acle' || fx.compType === 'cwc' || fx.compType === 'supercup'
+      ));
+      // Check if this AI club also has another match within 4 days (congested schedule)
+      let congested = false;
+      if (career && fx) {
+        congested = (career.fixtures || []).some(f =>
+          !f.played && f.id !== fx.id && f.day > fx.day && f.day <= fx.day + 4 &&
+          (f.home === club.id || f.away === club.id)
+        );
+      }
+      // In big finals/knockouts, AI may rush back a top late-recovery star (1-2 days left)
+      if (isBigMatch) {
+        const stars = [...club.roster].filter(p => isLateRecovery(p) && (p.injuredDays || 0) <= 2)
+          .sort((a, b) => (b.ovr || 70) - (a.ovr || 70));
+        if (stars.length && stars[0].ovr >= strengthToOvr(club.strength) + 1 && Math.random() < 0.42) {
+          stars[0].rushReturn = true;
+        }
+      }
+      const criteria = isBigMatch
+        ? { form: true, fresh: false, ability: true } // Big match: strongest in-form XI
+        : congested
+          ? { form: true, fresh: true, ability: true } // Congested week: holistic rotation protecting tired stars
+          : { form: true, fresh: true, ability: true };
+      const res = computeSmartRotation(club, criteria, { allowRush: isBigMatch });
+      club.xi = res.xi;
+      club.bench = res.bench;
+    }
+
+    function computeStrictBestXI(roster, formationKey = '4-3-3') {
+      const res = computeSmartRotation({ roster, formation: formationKey }, { form: false, fresh: false, ability: true });
+      return res.xi;
     }
 
     function checkPositionFit(playerOrPos, slotPos, clubRoster = []) {
@@ -1759,8 +2078,10 @@
         const np = normPos(pl.pos);
         const a = pl.attrs || computePlayerAttrs(pl);
         const fat = getFatigueInfo(pl.fatigue);
+        const fm = getFormInfo(pl);
+        const rushMul = (pl.rushReturn && isLateRecovery(pl)) ? 0.935 : 1.0;
         fatSum += fat.val;
-        let eff = (pl.ovr || baseOvr) * fat.ovrMul;
+        let eff = (pl.ovr || baseOvr) * fat.ovrMul * fm.ovrMul * rushMul;
         if (np !== slot && !(pl.secPos || []).some(sp => normPos(sp) === slot)) {
           outOfPos++;
           eff -= (slot === 'GK' || np === 'GK') ? 16 : 4.5;
@@ -2103,10 +2424,40 @@
         }
         const medLv = (cl.id === c.myClubId && c.facilities) ? (c.facilities.medical || 3) : 4;
         const xiPls = (cl.xi || []).map(i => cl.roster[i]).filter(Boolean);
+        // Check late-recovery rush-return players for aggravated relapse (symmetric for user & AI!)
+        xiPls.forEach(rpl => {
+          if (!rpl || sentOff.has(rpl.id) || !(rpl.rushReturn && isLateRecovery(rpl))) return;
+          const fatM = getFatigueInfo(rpl.fatigue).injMul;
+          const relapseProb = Math.min(0.66, (0.24 + (rpl.injuredDays || 1) * 0.085) * Math.sqrt(fatM));
+          if (Math.random() < relapseProb) {
+            const min = Math.max(16, Math.min(82, Math.floor(Math.random() * 64) + 16));
+            const cat = INJURY_CATALOG[Math.floor(Math.random() * INJURY_CATALOG.length)];
+            const baseDays = cat.minDays + Math.floor(Math.random() * (cat.maxDays - cat.minDays + 1));
+            const days = Math.max(16, Math.round(baseDays * 1.65 * (1 - medLv * 0.018)) + 8);
+            injuries.push({
+              min, side, severity: 'major', aggravated: true, playerId: rpl.id,
+              nameZh: rpl.nameZh || rpl.name, nameEn: rpl.nameEn || rpl.name,
+              injuryZh: `${rpl.injuryType || cat.zh}(旧伤复发加重)`, injuryEn: `${cat.en} (Aggravated)`, days
+            });
+            goneAt[side].push({ min, playerId: rpl.id, type: 'injury' });
+            sentOff.add(rpl.id);
+          }
+        });
         const avgFatInjMul = xiPls.length ? (xiPls.reduce((s, p) => s + getFatigueInfo(p.fatigue).injMul, 0) / xiPls.length) : 1.0;
-        const injProb = Math.max(0.018, 0.068 * (1 - medLv * 0.032) * aggMul * avgFatInjMul);
+        const injProb = Math.max(0.022, 0.072 * (1 - medLv * 0.032) * aggMul * avgFatInjMul);
         if (Math.random() < injProb) {
-          const pl = pickDisciplineTarget(cl, sentOff);
+          // Fatigue-weighted injury target selection (tired players are far more likely to pull a muscle!)
+          const avail = xiPls.filter(p => !sentOff.has(p.id));
+          let pl = null;
+          if (avail.length) {
+            const wTot = avail.reduce((s, p) => s + getFatigueInfo(p.fatigue).injMul * (normPos(p.pos) === 'GK' ? 0.35 : 1.0), 0);
+            let rPick = Math.random() * wTot;
+            for (const cand of avail) {
+              rPick -= getFatigueInfo(cand.fatigue).injMul * (normPos(cand.pos) === 'GK' ? 0.35 : 1.0);
+              if (rPick <= 0) { pl = cand; break; }
+            }
+            if (!pl) pl = avail[0];
+          }
           if (pl) {
             const min = Math.max(12, Math.min(84, Math.floor(Math.random() * 72) + 12));
             const cat = INJURY_CATALOG[Math.floor(Math.random() * INJURY_CATALOG.length)];
@@ -2526,7 +2877,9 @@
     function packPlayerForSave(p, baseById = null) {
       const b = baseById ? baseById.get(p.id) : null;
       const fatVal = Math.max(0, Math.min(100, Math.round(p.fatigue || 0)));
-      const hasDisc = (p.yellowCards || 0) > 0 || (p.redCards || 0) > 0 || (p.suspendedMatches || 0) > 0 || !!(p.injuryType) || fatVal > 0;
+      const formVal = Math.max(20, Math.min(100, Math.round(p.form ?? 68)));
+      const rushVal = p.rushReturn ? 1 : 0;
+      const hasDisc = (p.yellowCards || 0) > 0 || (p.redCards || 0) > 0 || (p.suspendedMatches || 0) > 0 || !!(p.injuryType) || fatVal > 0 || formVal !== 68 || rushVal > 0;
       const hasExtra = hasDisc || (p.morale !== undefined && Math.round(p.morale) !== 76 && Math.round(p.morale) !== 74) ||
         p.injuredDays || p.goals || p.assists || p.cleanSheets || p.apps || p.ratingSum ||
         (p.prevValue !== undefined && p.prevValue !== p.value) ||
@@ -2547,7 +2900,7 @@
             p.cleanSheets || 0, p.apps || 0, Number((p.ratingSum || 0).toFixed(2)),
             p.prevValue ?? p.value ?? 1, (p.honours && p.honours.length) ? p.honours : 0
           );
-          if (hasDisc) row.push(p.yellowCards || 0, p.redCards || 0, p.suspendedMatches || 0, p.injuryType || 0, fatVal);
+          if (hasDisc) row.push(p.yellowCards || 0, p.redCards || 0, p.suspendedMatches || 0, p.injuryType || 0, fatVal, formVal, rushVal);
         }
         return row;
       }
@@ -2571,10 +2924,10 @@
           (p.honours && p.honours.length) ? p.honours : 0
         );
         if (hasDisc || p.legacyHeir) {
-          base.push(p.yellowCards || 0, p.redCards || 0, p.suspendedMatches || 0, p.injuryType || 0, p.legacyHeir || 0, fatVal);
+          base.push(p.yellowCards || 0, p.redCards || 0, p.suspendedMatches || 0, p.injuryType || 0, p.legacyHeir || 0, fatVal, formVal, rushVal);
         }
       } else if (p.legacyHeir) {
-        base.push(76, 0, 0, 0, 0, 0, 0, p.value || 1, 0, 0, 0, 0, 0, p.legacyHeir, fatVal);
+        base.push(76, 0, 0, 0, 0, 0, 0, p.value || 1, 0, 0, 0, 0, 0, p.legacyHeir, fatVal, formVal, rushVal);
       }
       return base;
     }
@@ -2588,7 +2941,7 @@
           ca: Math.round(b.ovr * 2 - 14), pa: Math.round(b.pot * 2 - 12),
           nat: b.nat, shirtNum: b.shirtNum, clubId: clubId ?? null,
           value: b.value, prevValue: b.value, wage: b.wage, weeklyWage: b.wage,
-          contractYears: b.contractYears, stamina: b.stamina, fatigue: 0,
+          contractYears: b.contractYears, stamina: b.stamina, fatigue: 0, form: 68, rushReturn: false,
           morale: 76, injuredDays: 0, injuryType: '', yellowCards: 0, redCards: 0, suspendedMatches: 0,
           goals: 0, assists: 0, cleanSheets: 0, apps: 0, ratingSum: 0, honours: []
         };
@@ -2599,6 +2952,8 @@
       if (!Array.isArray(a)) {
         const p = { ...a, clubId: clubId ?? a.clubId };
         if (p.fatigue === undefined) p.fatigue = 0;
+        if (p.form === undefined) p.form = 68;
+        if (p.rushReturn === undefined) p.rushReturn = false;
         if (p.yellowCards === undefined) p.yellowCards = 0;
         if (p.redCards === undefined) p.redCards = 0;
         if (p.suspendedMatches === undefined) p.suspendedMatches = 0;
@@ -2618,6 +2973,8 @@
           value: a[4], prevValue: a.length > 15 ? a[15] : a[4],
           wage: a[5], weeklyWage: a[5], contractYears: a[6],
           stamina: a[7], fatigue: a.length > 21 ? (a[21] || 0) : 0,
+          form: a.length > 22 ? (a[22] || 68) : 68,
+          rushReturn: a.length > 23 ? !!a[23] : false,
           morale: a.length > 8 ? a[8] : 76,
           injuredDays: a.length > 9 ? a[9] : 0,
           goals: a.length > 10 ? a[10] : 0,
@@ -2644,6 +3001,8 @@
         value: a[10], prevValue: a.length > 21 ? a[21] : a[10],
         wage: a[11], weeklyWage: a[11], contractYears: a[12],
         stamina: a[13], fatigue: a.length > 28 ? (a[28] || 0) : 0,
+        form: a.length > 29 ? (a[29] || 68) : 68,
+        rushReturn: a.length > 30 ? !!a[30] : false,
         morale: a.length > 14 ? a[14] : 76,
         injuredDays: a.length > 15 ? a[15] : 0,
         goals: a.length > 16 ? a[16] : 0,
@@ -2694,7 +3053,8 @@
           cl.customCoords || 0,
           cl.xi || [],
           allPristine ? 0 : packedRoster,
-          cl.initStr, cl.initTier, cl.managerId || 0
+          cl.initStr, cl.initTier, cl.managerId || 0,
+          Array.isArray(cl.bench) ? cl.bench.slice(0, MAX_BENCH_SIZE) : 0
         ];
       });
 
@@ -2767,6 +3127,7 @@
             xi: clRaw[19] || [],
             initStr: clRaw[21] ?? clRaw[9], initTier: clRaw[22] ?? clRaw[6],
             managerId: clRaw[23] || null,
+            bench: Array.isArray(clRaw[24]) ? clRaw[24] : null,
             theme: REAL_CLUB_COLORS[clRaw[1]] || ['#38bdf8', '#0f172a', '#f59e0b'],
             meta: REAL_CLUB_META[clRaw[1]] || null
           };
@@ -2888,6 +3249,9 @@
       marketMode: 'clubs',
       facDetailId: null,
       swapIdx: null,
+      rotationCriteria: { form: true, fresh: true, ability: true }, // default triple-select = holistic one-click rotation
+      squadRightTab: 'bench', // bench | reserves
+      suggestedRotation: null,
       marketFilter: { q:'', pos:'ALL', lg:'ALL', age:'ALL', minOvr:0, minPot:0, budgetOnly:false, sort:'ovr_desc' },
       settings: loadAppSettings(),
       activeSlotId: 1,
@@ -3024,7 +3388,10 @@
           if (p.redCards === undefined) p.redCards = 0;
           if (p.suspendedMatches === undefined) p.suspendedMatches = 0;
           if (p.injuryType === undefined) p.injuryType = '';
+          if (p.form === undefined) p.form = 68;
+          if (p.rushReturn === undefined) p.rushReturn = false;
         });
+        normalizeClubSquadSplit(cl);
       });
       if ((!c.managers || !c.playerCoach) && typeof initCareerManagers === 'function') {
         initCareerManagers(c);
@@ -4474,6 +4841,7 @@
         }
         const scoredIds = new Set((events || []).filter(e => e.side === side && e.type === 'goal').map(e => e.scorerId));
         const assistIds = new Set((events || []).filter(e => e.side === side && e.assisterId).map(e => e.assisterId));
+        const xiSet = new Set(cl.xi || []);
         (cl.xi || []).forEach(i => {
           const pl = cl.roster[i];
           if (!pl) return;
@@ -4486,7 +4854,17 @@
           if (assistIds.has(pl.id)) rat += 0.65;
           if (ga === 0 && ['GK','CB','LB','RB','DMF'].includes(normPos(pl.pos))) rat += 0.55;
           if (ga >= 3 && ['GK','CB'].includes(normPos(pl.pos))) rat -= 0.55;
-          pl.ratingSum = Number(((pl.ratingSum || 0) + Math.max(5.5, Math.min(9.8, rat))).toFixed(2));
+          const clampedRat = Math.max(5.5, Math.min(9.8, rat));
+          pl.ratingSum = Number(((pl.ratingSum || 0) + clampedRat).toFixed(2));
+          // Symmetric individual match Form (20..100) update based on match rating & result!
+          const deltaForm = (clampedRat - 6.75) * 9.5 + (res === 'W' ? 2.5 : res === 'L' ? -2.5 : 0);
+          pl.form = Math.max(25, Math.min(99, Math.round((pl.form ?? 68) * 0.72 + Math.max(30, Math.min(98, 66 + deltaForm * 1.4)) * 0.28 + deltaForm * 0.35)));
+        });
+        // Unused players drift gently toward baseline sharpness (64)
+        (cl.roster || []).forEach((pl, idx) => {
+          if (!pl || xiSet.has(idx)) return;
+          const curF = pl.form ?? 68;
+          pl.form = Math.max(35, Math.min(95, Math.round(curF + (64 - curF) * 0.08)));
         });
       };
 
@@ -4505,7 +4883,7 @@
         }
       });
 
-      // 2. Persist Yellow/Red Card Suspensions & Major Injuries across matches!
+      // 2. Persist Yellow/Red Card Suspensions & Major Injuries across matches (100% symmetric for all clubs!)
       if (isCompetitive && Array.isArray(extra.cards)) {
         extra.cards.forEach(cd => {
           const cl = cd.side === 'home' ? hc : ac;
@@ -4514,17 +4892,21 @@
           if (cd.type === 'red') {
             pl.redCards = (pl.redCards || 0) + 1;
             pl.suspendedMatches = (pl.suspendedMatches || 0) + 2;
-            if (cl.id === c.myClubId) toast(`🟥 ${playerName(pl)} 直红停赛 2 场！`, 'rose');
+            pl.form = Math.max(25, (pl.form ?? 68) - 8);
+            if (cl.id === c.myClubId) toast(`🟥 ${playerName(pl)} 直红停赛 2 场！请于阵容页调整首发`, 'rose');
           } else if (cd.type === 'second_yellow') {
             pl.yellowCards = (pl.yellowCards || 0) + 1;
             pl.redCards = (pl.redCards || 0) + 1;
             pl.suspendedMatches = (pl.suspendedMatches || 0) + 1;
+            pl.form = Math.max(25, (pl.form ?? 68) - 5);
             if (cl.id === c.myClubId) toast(`🟨🟥 ${playerName(pl)} 两黄变一红，停赛 1 场`, 'amber');
           } else if (cd.type === 'yellow') {
             pl.yellowCards = (pl.yellowCards || 0) + 1;
             if (pl.yellowCards % 5 === 0) {
               pl.suspendedMatches = (pl.suspendedMatches || 0) + 1;
               if (cl.id === c.myClubId) toast(`🟨×5 ${playerName(pl)} 累计五黄自动停赛 1 场`, 'amber');
+            } else if (pl.yellowCards % 5 === 4 && cl.id === c.myClubId) {
+              toast(`⚠️ ${playerName(pl)} 已累计 ${pl.yellowCards} 张黄牌，再吃 1 黄将停赛！`, 'amber');
             }
           }
         });
@@ -4535,26 +4917,32 @@
           const cl = inj.side === 'home' ? hc : ac;
           const pl = cl?.roster?.find(p => p.id === inj.playerId);
           if (!pl) return;
-          pl.injuredDays = Math.max(pl.injuredDays || 0, inj.days || 10);
+          pl.injuredDays = inj.aggravated ? Math.max((pl.injuredDays || 0) + 12, inj.days || 24) : Math.max(pl.injuredDays || 0, inj.days || 10);
           pl.injuryType = inj.injuryZh || '肌肉拉伤';
-          if (cl.id === c.myClubId) toast(`🏥 ${playerName(pl)} ${pl.injuryType}，预计伤缺 ${pl.injuredDays} 天`, 'rose');
+          pl.rushReturn = false;
+          pl.form = Math.max(25, (pl.form ?? 68) - (inj.aggravated ? 12 : 6));
+          if (cl.id === c.myClubId) {
+            toast(inj.aggravated
+              ? `🚑 旧伤复发加重！${playerName(pl)} ${pl.injuryType}，预计伤缺 ${pl.injuredDays} 天！`
+              : `🏥 ${playerName(pl)} ${pl.injuryType}，预计伤缺 ${pl.injuredDays} 天`, 'rose');
+          }
         });
       }
 
-      // Auto-replace unavailable players in AI lineups (and ensure user XI stays valid if needed)
+      // Clear post-match rushReturn flag for both teams (players who survived playing through pain reset cleanly)
       [hc, ac].forEach(cl => {
-        if (!cl) return;
-        const hasUnavail = (cl.xi || []).some(i => !isPlayerAvailable(cl.roster[i]));
-        if (hasUnavail) cl.xi = computeStrictBestXI(cl.roster, cl.formation);
+        if (!cl || !cl.roster) return;
+        cl.roster.forEach(p => { if (p && p.rushReturn) p.rushReturn = false; });
       });
 
-      // 2.5 Match Fatigue accumulation for both teams' starters & active bench recovery
+      // 2.5 Symmetric Match Fatigue & Stamina accumulation for BOTH teams' starters & bench recovery!
       [hc, ac].forEach(cl => {
         if (!cl || !cl.roster) return;
         const isMe = cl.id === c.myClubId;
         const sciLv = isMe && c.facilities ? (c.facilities.science || 3) : 4;
         const xiSet = new Set(cl.xi || []);
         const baseGain = (extra.wentET ? 25 : 18) - sciLv * 0.45;
+        const stamDrop = Math.max(5, (extra.wentET ? 17 : 13) - sciLv * 0.35);
         cl.roster.forEach((p, idx) => {
           if (!p) return;
           if (xiSet.has(idx)) {
@@ -4562,10 +4950,18 @@
             const gkMul = normPos(p.pos) === 'GK' ? 0.55 : 1.0;
             const gain = Math.max(6, (baseGain + ageAdd) * gkMul + (Math.random() * 3 - 1));
             p.fatigue = Math.min(100, Math.round((p.fatigue || 0) + gain));
+            p.stamina = Math.max(30, Math.round((p.stamina || 90) - stamDrop * gkMul - Math.random() * 4));
           } else {
             p.fatigue = Math.max(0, Math.round((p.fatigue || 0) - 9));
+            p.stamina = Math.min(100, Math.round((p.stamina || 90) + 5));
           }
         });
+      });
+
+      // Auto-rotate ONLY AI clubs after matches (user keeps manual control & gets pre-match warning/one-click rotation!)
+      [hc, ac].forEach(cl => {
+        if (!cl || cl.id === c.myClubId) return;
+        aiPrepareMatchdaySquad(cl, null, c);
       });
 
       // 3. User club post-match effects
@@ -4574,11 +4970,6 @@
         const myG = isHome ? hs : as, oppG = isHome ? as : hs;
         const res = myG > oppG ? 'W' : (myG === oppG ? 'D' : 'L');
         const myClub = c.clubs[c.myClubId];
-        const stamDrop = Math.max(5, (extra.wentET ? 17 : 13) - c.facilities.science * 0.35);
-        myClub.xi.forEach(i => {
-          const p = myClub.roster[i];
-          if (p) p.stamina = Math.max(30, Math.round((p.stamina || 90) - stamDrop - Math.random() * 4));
-        });
         c.morale = Math.max(25, Math.min(99, c.morale + (res === 'W' ? 5 : (res === 'D' ? 0 : -6))));
         if (isCompetitive) {
           c.trust = Math.max(5, Math.min(99, c.trust + (res === 'W' ? 3 : (res === 'D' ? -1 : -5))));
@@ -4651,9 +5042,51 @@
           fa.clubId = buyer.id;
           fa.contractYears = 2 + Math.floor(Math.random() * 2);
           buyer.roster.push(fa);
-          buyer.xi = computeStrictBestXI(buyer.roster, buyer.formation);
+          aiPrepareMatchdaySquad(buyer, null, c);
         }
       }
+    }
+
+    function getUpcomingBigMatchAlert(c) {
+      if (!c || !c.myClubId) return null;
+      const upcoming = (c.fixtures || []).filter(f =>
+        !f.played && f.day >= c.day && f.day <= c.day + 5 &&
+        (f.home === c.myClubId || f.away === c.myClubId)
+      ).sort((a, b) => a.day - b.day);
+      if (!upcoming.length) return null;
+      const myClub = c.clubs[c.myClubId];
+      // Look for an upcoming major match within next 4 days (especially when there's a match today/soon before it!)
+      const bigFx = upcoming.find(f => {
+        const opp = c.clubs[f.home === c.myClubId ? f.away : f.home];
+        const isContinental = ['euro', 'acle', 'cwc', 'supercup'].includes(f.compType);
+        const isLateCup = f.compType === 'cup' && ['QF', 'SF', 'FINAL'].includes(f.stage);
+        const isBigLeagueClash = f.compType === 'league' && opp && (opp.strength >= (myClub?.strength || 75) + 2 || (opp.refRank || 99) <= 3);
+        return isContinental || isLateCup || isBigLeagueClash;
+      });
+      if (!bigFx) return null;
+      const daysUntil = bigFx.day - c.day;
+      const hasMatchBefore = upcoming.some(f => f.id !== bigFx.id && f.day < bigFx.day);
+      const opp = c.clubs[bigFx.home === c.myClubId ? bigFx.away : bigFx.home];
+      if (!hasMatchBefore && daysUntil === 0) {
+        return {
+          level: 'key_today',
+          fx: bigFx,
+          oppName: opp ? clubName(opp) : '',
+          zh: `今日关键硬仗（vs ${opp ? clubName(opp) : '强敌'}）· 建议派主力或酌情启用康复末期核心带伤出战`,
+          en: `Key clash today vs ${opp?.nameEn || 'Rival'} — field top XI`
+        };
+      }
+      if (hasMatchBefore || (daysUntil >= 1 && daysUntil <= 4)) {
+        return {
+          level: 'congested',
+          fx: bigFx,
+          daysUntil,
+          oppName: opp ? clubName(opp) : '',
+          zh: `${daysUntil} 天后迎战 ${opp ? clubName(opp) : '强敌'}（${compDisplayName(bigFx.comp, bigFx.compNameZh)}），助教建议勾选「低疲劳」轮换保留核心体能`,
+          en: `${daysUntil}d until big clash vs ${opp?.nameEn || 'Rival'} — rotate with Low Fatigue`
+        };
+      }
+      return null;
     }
 
     function advanceOneDay() {
@@ -4664,8 +5097,10 @@
         else if (d.day < c.day) resolveDrawSilently(c, d);
       });
 
-      // Simulate all non-user fixtures scheduled today (passing firstLeg if Leg 2 knockout!)
+      // Simulate all non-user fixtures scheduled today — AI clubs symmetrically prepare smart rotation & 14-man bench!
       c.fixtures.filter(f => !f.played && f.day === c.day && (!c.myClubId || (f.home !== c.myClubId && f.away !== c.myClubId))).forEach(fx => {
+        aiPrepareMatchdaySquad(c.clubs[fx.home], fx, c);
+        aiPrepareMatchdaySquad(c.clubs[fx.away], fx, c);
         const firstLeg = fx.firstLegId ? c.fixtures.find(x => x.id === fx.firstLegId) : null;
         const r = computeMatchResult(fx.home, fx.away, { fx, firstLeg });
         commitFixtureResult(fx, r.hs, r.as, r.events, r);
@@ -4674,6 +5109,7 @@
 
       c.day += 1;
       const myClub = c.myClubId ? c.clubs[c.myClubId] : null;
+      const recoveredNames = [];
       if (myClub) {
         const rec = 4.5 + c.facilities.medical * 0.45;
         const fatRec = 5.5 + (c.facilities.science || 3) * 0.55 + (c.facilities.medical || 3) * 0.35;
@@ -4682,18 +5118,25 @@
           p.fatigue = Math.max(0, Math.round((p.fatigue || 0) - fatRec));
           if (p.injuredDays > 0) {
             p.injuredDays -= 1;
-            if (p.injuredDays <= 0) { p.injuredDays = 0; p.injuryType = ''; }
+            if (p.injuredDays <= 0) {
+              p.injuredDays = 0; p.injuryType = ''; p.rushReturn = false;
+              recoveredNames.push(playerName(p));
+            }
           }
         });
+        if (recoveredNames.length) {
+          toast(`✅ 伤愈复出：${recoveredNames.slice(0, 3).join('、')}${recoveredNames.length > 3 ? '等' : ''} 已恢复健康，可调回大名单！`, 'emerald');
+        }
       }
-      // Recover AI clubs' injured players and fatigue daily as well
+      // Symmetric daily stamina, fatigue & injury recovery for ALL AI clubs!
       Object.values(c.clubs).forEach(cl => {
         if (cl.id === c.myClubId) return;
         cl.roster.forEach(p => {
-          if ((p.fatigue || 0) > 0) p.fatigue = Math.max(0, Math.round(p.fatigue - 7));
+          p.stamina = Math.min(100, Math.round((p.stamina || 90) + 6.3));
+          if ((p.fatigue || 0) > 0) p.fatigue = Math.max(0, Math.round(p.fatigue - 7.5));
           if (p.injuredDays > 0) {
             p.injuredDays -= 1;
-            if (p.injuredDays <= 0) { p.injuredDays = 0; p.injuryType = ''; }
+            if (p.injuredDays <= 0) { p.injuredDays = 0; p.injuryType = ''; p.rushReturn = false; }
           }
         });
       });
@@ -7333,11 +7776,51 @@
       return 34;                            // ~2m39s for 90 min at 1x (default slow/realistic)
     }
 
+    function togglePlayerRushReturn(rIdx, reopenFxId = null) {
+      const c = APP.career;
+      const myClub = c?.clubs?.[c?.myClubId];
+      const p = myClub?.roster?.[rIdx];
+      if (!p) return;
+      if (!isLateRecovery(p)) {
+        toast(APP.lang === 'en' ? 'Only players in final recovery (1-3 days left) can be rushed back' : '仅康复末期（剩余 1–3 天伤缺）且未停赛的球员可强制带伤出战', 'amber');
+        return;
+      }
+      p.rushReturn = !p.rushReturn;
+      autoSaveNow();
+      playSfx(p.rushReturn ? 'confirm' : 'click');
+      toast(p.rushReturn
+        ? `🩹 ${playerName(p)} 已开启「打封闭带伤出战」：战力 -6%，比赛中有高概率旧伤复发加重！`
+        : `已取消 ${playerName(p)} 的带伤强行出战`, p.rushReturn ? 'amber' : 'sky');
+      if (reopenFxId) openMatchChoiceModal(reopenFxId);
+      else render();
+    }
+
+    function quickFixMatchdayLineup(reopenFxId = null) {
+      const c = APP.career;
+      const myClub = c?.clubs?.[c?.myClubId];
+      if (!myClub) return;
+      const res = computeSmartRotation(myClub, APP.rotationCriteria || { form: true, fresh: true, ability: true }, { allowRush: false });
+      myClub.xi = res.xi;
+      myClub.bench = res.bench;
+      myClub.roster.forEach(p => { if (p) p.rushReturn = false; });
+      autoSaveNow();
+      playSfx('confirm');
+      toast(APP.lang === 'en' ? 'Replaced injured/suspended players & cleaned 14-man bench' : '已一键替换全部伤停首发，并将所有伤停球员移出替补席！', 'emerald');
+      if (reopenFxId) openMatchChoiceModal(reopenFxId);
+      else render();
+    }
+
     function openMatchChoiceModal(fxId) {
       const fx = APP.career.fixtures.find(f => f.id === fxId);
       if (!fx) return;
       const c = APP.career;
       const hc = c.clubs[fx.home], ac = c.clubs[fx.away];
+      // Prepare AI opponent symmetrically right before pre-match scouting!
+      const oppClub = fx.home === c.myClubId ? ac : hc;
+      const myClub = c.clubs[c.myClubId];
+      if (oppClub && oppClub.id !== c.myClubId) aiPrepareMatchdaySquad(oppClub, fx, c);
+      if (myClub) normalizeClubSquadSplit(myClub);
+
       const kits = getMatchKits(hc, ac);
       const odds = computePreMatchOdds(fx.home, fx.away);
       const myIsHome = fx.home === c.myClubId;
@@ -7345,8 +7828,16 @@
       const myMorale = c.morale;
       const firstLeg = fx.firstLegId ? c.fixtures.find(x => x.id === fx.firstLegId) : null;
       const subRule = getCompSubRules(fx);
-      const myClub = c.clubs[c.myClubId];
-      const unavail = (myClub?.roster || []).filter(p => !isPlayerAvailable(p));
+
+      const myIssues = getMatchdayLineupIssues(myClub);
+      const kickoffBlocked = myIssues.xiBlocked.length > 0;
+      const hUnavail = (hc?.roster || []).filter(p => !isPlayerAvailable(p));
+      const aUnavail = (ac?.roster || []).filter(p => !isPlayerAvailable(p));
+      const hAvgFat = Math.round(odds.h.avgFatigue || 0);
+      const aAvgFat = Math.round(odds.a.avgFatigue || 0);
+      const hRush = (hc?.xi || []).map(i => hc.roster[i]).filter(p => p && p.rushReturn && isLateRecovery(p));
+      const aRush = (ac?.xi || []).map(i => ac.roster[i]).filter(p => p && p.rushReturn && isLateRecovery(p));
+      const bigAlert = typeof getUpcomingBigMatchAlert === 'function' ? getUpcomingBigMatchAlert(c) : null;
 
       showModal(`
         <div class="w-full max-w-2xl max-h-[94dvh] glass rounded-2xl p-3 sm:p-4 border border-white/15 shadow-2xl flex flex-col overflow-hidden">
@@ -7363,7 +7854,7 @@
 
           <!-- Scrollable Middle Body so buttons NEVER overflow on short phone screens -->
           <div class="flex-1 min-h-0 overflow-y-auto scroll-thin space-y-2 pr-0.5">
-            <!-- Matchup Header -->
+            <!-- Matchup Header with Symmetric Fatigue & Morale -->
             <div class="grid grid-cols-11 items-center bg-slate-900/80 rounded-xl p-2.5 border border-white/10 gap-1.5">
               <div class="col-span-4 flex items-center gap-2 min-w-0">
                 ${renderCrest(hc, 36, false)}
@@ -7373,7 +7864,10 @@
                     <span class="w-2 h-2 rounded-full border border-white/40 shrink-0" style="background:${kits.home.main}"></span>
                     <span class="truncate">${t('homeVenue')} · ${hc.formation}</span>
                   </div>
-                  <div class="text-[10px] text-amber-300 font-bold">${t('morale')} ${Math.round(odds.h.morale)}</div>
+                  <div class="flex items-center gap-1.5 text-[9.5px] font-bold mt-0.5">
+                    <span class="text-amber-300">${t('morale')} ${Math.round(odds.h.morale)}</span>
+                    <span class="${hAvgFat >= 60 ? 'text-rose-300' : 'text-emerald-300'}">均疲 ${hAvgFat}%</span>
+                  </div>
                 </div>
               </div>
               <div class="col-span-3 text-center">
@@ -7387,11 +7881,63 @@
                     <span class="truncate">${ac.formation} · ${t('awayVenue')}</span>
                     <span class="w-2 h-2 rounded-full border border-white/40 shrink-0" style="background:${kits.away.main}"></span>
                   </div>
-                  <div class="text-[10px] text-sky-300 font-bold">${t('morale')} ${Math.round(odds.a.morale)}</div>
+                  <div class="flex items-center justify-end gap-1.5 text-[9.5px] font-bold mt-0.5">
+                    <span class="${aAvgFat >= 60 ? 'text-rose-300' : 'text-emerald-300'}">均疲 ${aAvgFat}%</span>
+                    <span class="text-sky-300">${t('morale')} ${Math.round(odds.a.morale)}</span>
+                  </div>
                 </div>
                 ${renderCrest(ac, 36, false)}
               </div>
             </div>
+
+            ${kickoffBlocked ? `
+              <!-- STRICT KICKOFF GUARD: Unavailable Player(s) in Starting XI! -->
+              <div class="rounded-xl p-2.5 bg-rose-950/80 border-2 border-rose-500/75 space-y-2 shadow-lg">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="text-xs font-black text-rose-200">⛔ 首发阵容含停赛/受伤球员，不予参赛！</div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="quickFixMatchdayLineup('${fx.id}')" class="px-2 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] font-black">⚡ 一键轮换替换</button>
+                    <button onclick="closeModal();APP.tab='squad';render()" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold">去阵容页调整</button>
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  ${myIssues.xiBlocked.map(item => `
+                    <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-slate-950/75 border border-rose-500/30 text-[10.5px]">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="px-1 py-0.5 rounded bg-slate-800 text-sky-300 text-[9px] font-black">${item.p.pos}</span>
+                        <span class="font-bold text-white truncate">${playerName(item.p)}</span>
+                        <span class="text-rose-300 font-bold shrink-0">${(item.p.suspendedMatches || 0) > 0 ? `🟥 停赛余 ${item.p.suspendedMatches} 场（不可上场）` : `🏥 ${item.p.injuryType || '伤缺'} 余 ${item.p.injuredDays} 天`}</span>
+                      </div>
+                      ${item.lateRecovery ? `
+                        <button onclick="togglePlayerRushReturn(${item.rIdx}, '${fx.id}')" class="px-2 py-0.5 rounded-md bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/60 text-amber-200 text-[9.5px] font-black shrink-0" title="康复末期强行上场：战力微降且有高概率伤势复发加重！">🩹 强制带伤出战</button>
+                      ` : `<span class="text-[9px] text-rose-400 font-bold shrink-0">禁止登场</span>`}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${myIssues.xiRush.length ? `
+              <div class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-[10px] text-amber-200 flex items-center justify-between gap-2 flex-wrap">
+                <div><b>🩹 带伤强行出战警告：</b>${myIssues.xiRush.map(x => `${playerName(x.p)}(余${x.p.injuredDays}天)`).join('、')} 战力 -6%，比赛中有高概率旧伤复发加重！</div>
+                <div class="flex items-center gap-1">
+                  ${myIssues.xiRush.map(x => `<button onclick="togglePlayerRushReturn(${x.rIdx}, '${fx.id}')" class="px-1.5 py-0.5 rounded bg-slate-900/80 hover:bg-slate-800 text-amber-300 text-[9px] font-bold border border-amber-400/35">撤销 ${playerName(x.p)}</button>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${myIssues.xiYellowWarn.length ? `
+              <div class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/30 text-[10px] text-amber-200 flex items-center gap-1.5 flex-wrap">
+                <span class="font-black">🟨×4 停赛预警：</span>
+                ${myIssues.xiYellowWarn.map(x => `<span class="px-1.5 py-0.5 rounded bg-slate-900/70">${playerName(x.p)} (再吃1黄停赛)</span>`).join('')}
+              </div>
+            ` : ''}
+
+            ${bigAlert && !kickoffBlocked ? `
+              <div class="px-2.5 py-1 rounded-lg bg-indigo-500/12 border border-indigo-400/35 text-[10px] text-indigo-200">
+                💡 <b>助教提示：</b>${APP.lang === 'en' ? bigAlert.en : bigAlert.zh}
+              </div>
+            ` : ''}
 
             <!-- Pre-Match Win / Draw / Loss Probability Bar -->
             <div class="glass-card rounded-xl p-2.5 border border-white/10" data-tip="odds_morale">
@@ -7418,23 +7964,41 @@
               </div>
             </div>
 
-            ${unavail.length ? `
-              <div class="px-2.5 py-1.5 rounded-lg bg-rose-500/12 border border-rose-400/25 text-[10px] text-rose-200 flex items-center gap-1.5 flex-wrap">
-                <span class="font-black">⚠️ ${APP.lang === 'en' ? 'Unavailable:' : '本场缺阵:'}</span>
-                ${unavail.slice(0, 4).map(p => `<span class="px-1.5 py-0.5 rounded bg-slate-900/70">${playerName(p)} ${p.suspendedMatches > 0 ? `🟥停${p.suspendedMatches}场` : `🏥${p.injuredDays}天`}</span>`).join('')}
+            <!-- Symmetric Home & Away Injury / Suspension Scouting Report (A) -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/75 border border-white/10 text-[9.5px]">
+                <div class="font-black text-slate-300 mb-1 flex items-center justify-between">
+                  <span class="truncate">${clubName(hc)} 伤停情报</span>
+                  <span class="${hUnavail.length ? 'text-rose-300' : 'text-emerald-400'}">${hUnavail.length ? `${hUnavail.length}人缺阵` : '全员健康'}</span>
+                </div>
+                ${hUnavail.length ? `<div class="flex flex-wrap gap-1">${hUnavail.slice(0, 4).map(p => `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/25 text-rose-200">${playerName(p)} ${p.suspendedMatches > 0 ? `🟥停${p.suspendedMatches}场` : `🏥${p.injuredDays}天`}${p.rushReturn ? ' 🩹带伤' : ''}</span>`).join('')}</div>`
+                  : `<div class="text-slate-500">无伤病停赛 · 替补席 ${(hc.bench || []).length}/${MAX_BENCH_SIZE}</div>`}
+              </div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/75 border border-white/10 text-[9.5px]">
+                <div class="font-black text-slate-300 mb-1 flex items-center justify-between">
+                  <span class="truncate">${clubName(ac)} 伤停情报</span>
+                  <span class="${aUnavail.length ? 'text-rose-300' : 'text-emerald-400'}">${aUnavail.length ? `${aUnavail.length}人缺阵` : '全员健康'}</span>
+                </div>
+                ${aUnavail.length ? `<div class="flex flex-wrap gap-1">${aUnavail.slice(0, 4).map(p => `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/25 text-rose-200">${playerName(p)} ${p.suspendedMatches > 0 ? `🟥停${p.suspendedMatches}场` : `🏥${p.injuredDays}天`}${p.rushReturn ? ' 🩹带伤' : ''}</span>`).join('')}</div>`
+                  : `<div class="text-slate-500">无伤病停赛 · 替补席 ${(ac.bench || []).length}/${MAX_BENCH_SIZE}</div>`}
+              </div>
+            </div>
+            ${(hRush.length && !myIsHome) || (aRush.length && myIsHome) ? `
+              <div class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/30 text-[9.5px] text-amber-200">
+                🩹 球探快报：对手核心 ${(myIsHome ? aRush : hRush).map(p => playerName(p)).join('、')} 本场选择带伤强行复出！
               </div>
             ` : ''}
           </div>
 
-          <!-- Pinned Bottom Action Buttons (Guaranteed 100% Inside Modal on 915x412!) -->
+          <!-- Pinned Bottom Action Buttons (Blocked if Starting XI contains unavailable players!) -->
           <div class="grid grid-cols-2 gap-2.5 pt-2.5 mt-2 border-t border-white/10 shrink-0">
-            <button onclick="closeModal();runInstantMatch('${fx.id}')" class="px-3 py-2.5 rounded-xl bg-slate-800/95 hover:bg-slate-700 border border-white/15 text-left transition">
+            <button ${kickoffBlocked ? 'disabled' : ''} onclick="closeModal();runInstantMatch('${fx.id}')" class="px-3 py-2.5 rounded-xl ${kickoffBlocked ? 'bg-slate-800/50 border-rose-500/30 opacity-50 cursor-not-allowed' : 'bg-slate-800/95 hover:bg-slate-700 border-white/15'} border text-left transition">
               <div class="font-extrabold text-xs sm:text-sm text-white">⚡ ${t('instantSim')}</div>
-              <div class="text-[10px] text-slate-400 truncate mt-0.5">${APP.lang === 'en' ? 'Instant Dixon-Coles resolution' : '按精准分区算法立即结算赛果'}</div>
+              <div class="text-[10px] text-slate-400 truncate mt-0.5">${kickoffBlocked ? '请先处理首发伤停球员' : (APP.lang === 'en' ? 'Instant Dixon-Coles resolution' : '按精准分区算法立即结算赛果')}</div>
             </button>
-            <button onclick="closeModal();launchLiveMatch('${fx.id}')" class="px-3 py-2.5 rounded-xl club-btn text-left transition">
+            <button ${kickoffBlocked ? 'disabled' : ''} onclick="closeModal();launchLiveMatch('${fx.id}')" class="px-3 py-2.5 rounded-xl ${kickoffBlocked ? 'bg-slate-800/50 border border-rose-500/30 opacity-50 cursor-not-allowed' : 'club-btn'} text-left transition">
               <div class="font-extrabold text-xs sm:text-sm text-white">🏟️ ${t('touchlineWatch')}</div>
-              <div class="text-[10px] text-white/85 truncate mt-0.5">${APP.lang === 'en' ? '2D Live · 1x/2x/4x · 0.15x Subs · Set Pieces' : '2D 观战 · 1x/2x/4x · 定位球/红黄牌/换人'}</div>
+              <div class="text-[10px] text-white/85 truncate mt-0.5">${kickoffBlocked ? '首发含伤停球员 · 不予参赛' : (APP.lang === 'en' ? '2D Live · 1x/2x/4x · 0.15x Subs · Set Pieces' : '2D 观战 · 1x/2x/4x · 定位球/红黄牌/换人')}</div>
             </button>
           </div>
         </div>
@@ -7445,7 +8009,21 @@
       const c = APP.career;
       const fx = c.fixtures.find(f => f.id === fxId);
       if (!fx) return;
+      const myClub = c.clubs[c.myClubId];
+      if (myClub && (fx.home === c.myClubId || fx.away === c.myClubId)) {
+        const issues = getMatchdayLineupIssues(myClub);
+        if (issues.xiBlocked.length > 0) {
+          toast(`⛔ 首发含伤停球员（${issues.xiBlocked.map(x => playerName(x.p)).join('、')}），不予参赛！`, 'rose');
+          openMatchChoiceModal(fxId);
+          return;
+        }
+      }
+      // Symmetrically prepare AI clubs for all matches today!
+      const oppClub = c.clubs[fx.home === c.myClubId ? fx.away : fx.home];
+      if (oppClub && oppClub.id !== c.myClubId) aiPrepareMatchdaySquad(oppClub, fx, c);
       c.fixtures.filter(f => !f.played && f.day === fx.day && f.id !== fx.id).forEach(of => {
+        aiPrepareMatchdaySquad(c.clubs[of.home], of, c);
+        aiPrepareMatchdaySquad(c.clubs[of.away], of, c);
         const fl = of.firstLegId ? c.fixtures.find(x => x.id === of.firstLegId) : null;
         const r = computeMatchResult(of.home, of.away, { fx: of, firstLeg: fl });
         commitFixtureResult(of, r.hs, r.as, r.events, r);
@@ -7520,7 +8098,9 @@
         const ovr = p.pl?.ovr || 72;
         const stamFactor = 0.84 + Math.min(1, (p.stamina || 75) / 100) * 0.16;
         const yelCaution = (p.yellows > 0) ? 0.97 : 1.0;
-        const eff = ovr * stamFactor * yelCaution * fatMul;
+        const formMul = (typeof getFormInfo === 'function') ? getFormInfo(p.pl).ovrMul : 1.0;
+        const rushMul = (p.pl?.rushReturn && isLateRecovery(p.pl)) ? 0.935 : 1.0;
+        const eff = ovr * stamFactor * yelCaution * fatMul * formMul * rushMul;
         stamSum += (p.stamina || 75);
         if (p.yellows > 0) yelCount++;
         const r = normPos(p.role);
@@ -7556,12 +8136,21 @@
       const fx = c.fixtures.find(f => f.id === fxId);
       if (!fx) return;
       const hc = c.clubs[fx.home], ac = c.clubs[fx.away];
-      const firstLeg = fx.firstLegId ? c.fixtures.find(x => x.id === fx.firstLegId) : null;
-      const kits = getMatchKits(hc, ac);
-      const hPlayers = buildPitchPlayers(hc, true).map(p => ({ ...p, stridePhase: Math.random() * 6.28 }));
-      const aPlayers = buildPitchPlayers(ac, false).map(p => ({ ...p, stridePhase: Math.random() * 6.28 }));
       const myClub = c.clubs[c.myClubId];
       const oppClub = fx.home === c.myClubId ? ac : hc;
+      if (myClub && (fx.home === c.myClubId || fx.away === c.myClubId)) {
+        const issues = getMatchdayLineupIssues(myClub);
+        if (issues.xiBlocked.length > 0) {
+          toast(`⛔ 首发含伤停球员（${issues.xiBlocked.map(x => playerName(x.p)).join('、')}），不予参赛！`, 'rose');
+          openMatchChoiceModal(fxId);
+          return;
+        }
+      }
+      if (oppClub && oppClub.id !== c.myClubId) aiPrepareMatchdaySquad(oppClub, fx, c);
+      const firstLeg = fx.firstLegId ? c.fixtures.find(x => x.id === fx.firstLegId) : null;
+      const kits = getMatchKits(hc, ac);
+      const hPlayers = buildPitchPlayers(hc, true).map(p => ({ ...p, stridePhase: Math.random() * 6.28, knockdownTimer: 0 }));
+      const aPlayers = buildPitchPlayers(ac, false).map(p => ({ ...p, stridePhase: Math.random() * 6.28, knockdownTimer: 0 }));
       const subRule = getCompSubRules(fx);
       const isDecider = !!(fx.knockout && (!fx.leg || fx.leg === 2));
 
@@ -7590,10 +8179,13 @@
         penaltyState: null,
         yellowH: 0, yellowA: 0, redH: 0, redA: 0,
         foulsH: 0, foulsA: 0, cornersH: 0, cornersA: 0,
+        injuriesH: 0, injuriesA: 0,
         offsidesH: 0, offsidesA: 0,
         offsideVisual: null,
         arFlag: null,
         offsideCooldown: 7,
+        offBallInjCooldown: 10,
+        stretcherAnim: null,
         shotsH: 0, shotsA: 0, onTargetH: 0, onTargetA: 0,
         xgH: 0, xgA: 0, possH: 50,
         subsUsed: 0, maxSubs: subRule.maxSubs,
@@ -7605,7 +8197,7 @@
         subOutIdx: null,
         subInBenchIdx: null,
         hPlayers, aPlayers,
-        referee: { x: 50, y: 42, vx: 0, vy: 0, facing: Math.PI / 2, cardTimer: 0, cardType: null },
+        referee: { x: 50, y: 42, vx: 0, vy: 0, facing: Math.PI / 2, cardTimer: 0, cardType: null, targetX: null, targetY: null, runTimer: 0 },
         ball: { x: 50, y: 50, z: 0, vz: 0, spin: 0 },
         ballTrail: [],
         impactRings: [],
@@ -7717,6 +8309,7 @@
       if (!offender || !offender.pl || offender.sentOff) return;
       const curMin = Math.floor(lm.clockSec / 60);
       const pl = offender.pl;
+      const club = side === 'home' ? lm.hc : lm.ac;
       let cardType = 'yellow';
       if (isDogso && Math.random() < 0.35) cardType = 'red';
       else if (offender.yellows >= 1) cardType = 'second_yellow';
@@ -7724,7 +8317,14 @@
 
       const cardRec = { min: curMin, side, type: cardType, playerId: pl.id, nameZh: playerName(pl), nameEn: pl.nameEn || 'Player' };
       lm.appliedCards.push(cardRec);
-      if (lm.referee) { lm.referee.cardTimer = 2.4; lm.referee.cardType = cardType === 'yellow' ? 'yellow' : 'red'; }
+      // Referee actively runs over to the offender before holding up the card!
+      if (lm.referee) {
+        lm.referee.targetX = Math.max(8, Math.min(92, offender.x + (offender.x > 50 ? -4 : 4)));
+        lm.referee.targetY = Math.max(10, Math.min(90, offender.y + (offender.y > 50 ? -4 : 4)));
+        lm.referee.runTimer = 1.6;
+        lm.referee.cardTimer = 2.8;
+        lm.referee.cardType = cardType === 'yellow' ? 'yellow' : 'red';
+      }
       playSfx('card');
 
       if (cardType === 'yellow') {
@@ -7732,8 +8332,8 @@
         offender.yellows = (offender.yellows || 0) + 1;
         offender.cardFlash = { type: 'yellow', expires: performance.now() + 2600 };
         lm.shownEvents.unshift({ min: curMin, side, type: 'yellow', scorerZh: cardRec.nameZh, scorerEn: cardRec.nameEn });
-        pushLiveCommentary(lm, curMin, `黄牌警告 · ${cardRec.nameZh} 战术犯规染黄（防守动作受限）`, `Yellow Card · ${cardRec.nameEn} booked`, 'amber');
-        showLiveEventBanner(lm, 'YC', '黄牌警告', 'YELLOW CARD', `${cardRec.nameZh} (${curMin}')`, `${cardRec.nameEn} (${curMin}')`, 'amber');
+        pushLiveCommentary(lm, curMin, `黄牌警告 · ${clubName(club)} ${cardRec.nameZh} 战术犯规染黄（防守动作受限）`, `Yellow Card · ${clubName(club)} ${cardRec.nameEn} booked`, 'amber');
+        showLiveEventBanner(lm, 'YC', '黄牌警告', 'YELLOW CARD', `${clubName(club)} · ${cardRec.nameZh} (${curMin}')`, `${cardRec.nameEn} (${curMin}')`, 'amber');
       } else {
         if (cardType === 'second_yellow') { if (side === 'home') lm.yellowH++; else lm.yellowA++; }
         if (side === 'home') lm.redH++; else lm.redA++;
@@ -7742,31 +8342,51 @@
         offender.x = 50; offender.y = 98.5;
         lm.shownEvents.unshift({ min: curMin, side, type: 'red', scorerZh: cardRec.nameZh, scorerEn: cardRec.nameEn });
         const reasonZh = cardType === 'second_yellow' ? '两黄变一红被罚下' : (isDogso ? '禁区破坏必进球直红罚下' : '危险铲抢直红罚下');
-        pushLiveCommentary(lm, curMin, `红牌罚下！${cardRec.nameZh} ${reasonZh}，球队即刻少打一人（攻防战力显著下滑）！`, `RED CARD! ${cardRec.nameEn} sent off — down to 10 men!`, 'rose');
-        showLiveEventBanner(lm, 'RC', cardType === 'second_yellow' ? '两黄变一红！' : '直接红牌罚下！', 'RED CARD · SENT OFF', `${cardRec.nameZh} 离场 · 战力受损`, `${cardRec.nameEn} walks off`, 'rose');
+        pushLiveCommentary(lm, curMin, `红牌罚下！${clubName(club)} ${cardRec.nameZh} ${reasonZh}，即刻少打一人！`, `RED CARD! ${clubName(club)} ${cardRec.nameEn} sent off — down to 10 men!`, 'rose');
+        showLiveEventBanner(lm, 'RC', cardType === 'second_yellow' ? '两黄变一红！' : '直接红牌罚下！', 'RED CARD · SENT OFF', `${clubName(club)} · ${cardRec.nameZh} 离场`, `${cardRec.nameEn} walks off`, 'rose');
       }
     }
 
-    function triggerLiveInjury(lm, side, victim) {
+    function triggerLiveInjury(lm, side, victim, opts = {}) {
       if (!victim || !victim.pl || victim.sentOff || victim.majorInjured || victim.minorInjTimer > 0) return false;
       const curMin = Math.floor(lm.clockSec / 60);
       const mySide = lm.fx.home === APP.career.myClubId ? 'home' : 'away';
+      const victimClub = side === 'home' ? lm.hc : lm.ac;
       const medLv = (side === mySide && APP.career.facilities) ? (APP.career.facilities.medical || 3) : 4;
       const fatInjMul = (typeof getFatigueInfo === 'function') ? getFatigueInfo(victim.pl.fatigue).injMul : 1.0;
-      const isMajor = Math.random() < Math.min(0.68, Math.max(0.18, (0.34 - medLv * 0.012) * Math.sqrt(fatInjMul)));
+      const isAggravated = !!opts.aggravated;
+      const isNonContact = !!opts.nonContact;
+      const isMajor = isAggravated || (Math.random() < Math.min(0.68, Math.max(0.20, (0.34 - medLv * 0.012) * Math.sqrt(fatInjMul))));
+
+      victim.knockdownTimer = 1.6;
+      spawnPitchRing(lm, victim.x, victim.y, 'rgba(244,63,94,0.85)', 16);
+
       if (!isMajor) {
+        if (side === 'home') lm.injuriesH = (lm.injuriesH || 0) + 1; else lm.injuriesA = (lm.injuriesA || 0) + 1;
         victim.minorInjTimer = 6.5;
         victim.stamina = Math.max(35, victim.stamina - 12);
-        pushLiveCommentary(lm, curMin, `轻伤处理 · ${playerName(victim.pl)} 碰撞倒地，离场接受队医治疗（球队短暂 10 人应战）`, `Minor Knock · ${victim.pl.nameEn} off for touchline treatment`, 'amber');
-        showLiveEventBanner(lm, 'INJ', '轻伤 · 场边治疗', 'MINOR INJURY', `${playerName(victim.pl)} 暂离场边`, `${victim.pl.nameEn} receiving physio`, 'amber');
+        const causeZh = isNonContact ? '无球高速冲刺拉伤倒地' : '激烈对抗碰撞倒地';
+        pushLiveCommentary(lm, curMin, `轻伤处理 · ${clubName(victimClub)} ${playerName(victim.pl)} ${causeZh}，离场接受队医治疗（暂少打一人）`, `Minor Knock · ${clubName(victimClub)} ${victim.pl.nameEn} off for touchline physio`, 'amber');
+        showLiveEventBanner(lm, 'INJ', '轻伤 · 场边治疗', 'MINOR INJURY', `${clubName(victimClub)} · ${playerName(victim.pl)}`, `${victim.pl.nameEn} receiving physio`, 'amber');
         return false;
       }
+
+      if (side === 'home') lm.injuriesH = (lm.injuriesH || 0) + 1; else lm.injuriesA = (lm.injuriesA || 0) + 1;
       const cat = INJURY_CATALOG[Math.floor(Math.random() * INJURY_CATALOG.length)];
-      const days = Math.max(5, Math.round((cat.minDays + Math.random() * (cat.maxDays - cat.minDays)) * (1 - medLv * 0.024)));
-      const injRec = { min: curMin, side, severity: 'major', playerId: victim.pl.id, nameZh: playerName(victim.pl), nameEn: victim.pl.nameEn || 'Player', injuryZh: cat.zh, injuryEn: cat.en, days };
+      const rawDays = cat.minDays + Math.random() * (cat.maxDays - cat.minDays);
+      const days = isAggravated
+        ? Math.max(18, Math.round(rawDays * 1.65 * (1 - medLv * 0.018)) + 8)
+        : Math.max(5, Math.round(rawDays * (1 - medLv * 0.024)));
+      const injZh = isAggravated ? `${victim.pl.injuryType || cat.zh}(旧伤复发加重)` : (isNonContact ? `${cat.zh}(过劳拉伤)` : cat.zh);
+      const injEn = isAggravated ? `${cat.en} (Aggravated)` : cat.en;
+      const injRec = { min: curMin, side, severity: 'major', aggravated: isAggravated, playerId: victim.pl.id, nameZh: playerName(victim.pl), nameEn: victim.pl.nameEn || 'Player', injuryZh: injZh, injuryEn: injEn, days };
       lm.appliedInjuries.push(injRec);
+      // Visual stretcher exit animation from incident spot to touchline (BOTH teams!)
+      lm.stretcherAnim = { x: victim.x, y: victim.y, side, nameZh: injRec.nameZh, expires: performance.now() + 2800 };
       victim.majorInjured = true; victim.x = 50; victim.y = 98.5;
-      lm.shownEvents.unshift({ min: curMin, side, type: 'injury', scorerZh: `${injRec.nameZh} (${cat.zh})`, scorerEn: `${injRec.nameEn} (${cat.en})` });
+      lm.shownEvents.unshift({ min: curMin, side, type: 'injury', scorerZh: `${injRec.nameZh} (${injZh})`, scorerEn: `${injRec.nameEn} (${injEn})` });
+      playSfx('whistle_foul');
+
       if (side === mySide) {
         lm.paused = true;
         lm.pauseReason = 'major_injury';
@@ -7775,19 +8395,34 @@
         lm.forcedInjuredIdx = victim.idx;
         lm.subOutIdx = victim.idx;
         lm.subInBenchIdx = null;
-        playSfx('whistle_foul');
-        pushLiveCommentary(lm, curMin, `重伤离场！${injRec.nameZh} 遭遇${cat.zh}（预计缺阵${days}天），比赛已 0x 时停等待主帅换人！`, `MAJOR INJURY! ${injRec.nameEn} (${cat.en}) — frozen for mandatory sub!`, 'rose');
-        showLiveEventBanner(lm, 'MED', '重伤 · 强制换人', 'MAJOR INJURY', `${injRec.nameZh} (${cat.zh})`, `${injRec.nameEn} stretchered off`, 'rose');
+        pushLiveCommentary(lm, curMin, `${isAggravated ? '🚑 旧伤复发加重！' : '重伤离场！'}${injRec.nameZh} 遭遇${injZh}（预计缺阵${days}天），比赛已 0x 时停等待主帅换人！`, `MAJOR INJURY! ${injRec.nameEn} (${injEn}) — frozen for mandatory sub!`, 'rose');
+        showLiveEventBanner(lm, 'MED', isAggravated ? '旧伤复发 · 强制换人' : '重伤 · 强制换人', 'MAJOR INJURY', `${clubName(victimClub)} · ${injRec.nameZh} (${injZh})`, `${injRec.nameEn} stretchered off`, 'rose');
         render();
         return true;
       } else {
-        const aiClub = side === 'home' ? lm.hc : lm.ac;
-        const benchIdx = aiClub.roster.findIndex((bp, bi) => !aiClub.xi.includes(bi) && isPlayerAvailable(bp));
-        if (benchIdx >= 0) {
+        // 100% Symmetric AI Opponent Major Injury: banner + stretcher + 14-man bench sub + sub limit!
+        const aiClub = victimClub;
+        normalizeClubSquadSplit(aiClub);
+        const canSub = (lm.aiSubsUsed || 0) < lm.maxSubs;
+        const benchPool = (aiClub.bench || []).filter(bi => canPlayMatch(aiClub.roster[bi]) && (victim.idx === 0 ? normPos(aiClub.roster[bi].pos) === 'GK' : normPos(aiClub.roster[bi].pos) !== 'GK'));
+        const fallbackPool = (aiClub.bench || []).filter(bi => canPlayMatch(aiClub.roster[bi]));
+        const pickList = benchPool.length ? benchPool : fallbackPool;
+        if (canSub && pickList.length) {
+          const benchIdx = pickList.sort((a, b) => (aiClub.roster[b].ovr || 70) - (aiClub.roster[a].ovr || 70))[0];
+          const oldXiIdx = aiClub.xi[victim.idx];
           aiClub.xi[victim.idx] = benchIdx;
+          aiClub.bench = aiClub.bench.filter(bi => bi !== benchIdx);
+          if (oldXiIdx !== undefined) aiClub.bench.push(oldXiIdx);
           const subPl = aiClub.roster[benchIdx];
-          victim.pl = subPl; victim.num = subPl.shirtNum || (victim.idx + 1); victim.majorInjured = false; victim.stamina = 96; victim.x = victim.baseX; victim.y = victim.baseY;
-          pushLiveCommentary(lm, curMin, `对手伤退 · ${injRec.nameZh} 重伤离场，由 ${playerName(subPl)} 紧急替补`, `Opponent Injury · ${injRec.nameEn} replaced by ${subPl.nameEn}`, 'rose');
+          victim.pl = subPl; victim.num = subPl.shirtNum || (victim.idx + 1); victim.majorInjured = false; victim.minorInjTimer = 0; victim.yellows = 0;
+          victim.stamina = Math.max(92, subPl.stamina ?? 96); victim.x = victim.baseX; victim.y = victim.baseY;
+          lm.aiSubsUsed = (lm.aiSubsUsed || 0) + 1;
+          pushLiveCommentary(lm, curMin, `${isAggravated ? '🚑 对手旧伤复发！' : '对手重伤退场 · '}${clubName(aiClub)} ${injRec.nameZh} ${injZh}被担架抬离（预计缺阵${days}天），被迫换上 ${playerName(subPl)}（已用 ${lm.aiSubsUsed}/${lm.maxSubs} 换人）`, `Opponent Injury · ${injRec.nameEn} stretchered off (${injEn}), replaced by ${subPl.nameEn}`, 'rose');
+          showLiveEventBanner(lm, 'MED', isAggravated ? '对手旧伤复发！' : '对手重伤 · 被迫换人', 'OPPONENT INJURY', `${clubName(aiClub)} · ${injRec.nameZh} 离场 → ${playerName(subPl)}`, `${injRec.nameEn} off, ${subPl.nameEn} on`, 'rose');
+        } else {
+          // AI exhausted subs or no eligible bench player -> genuinely plays down a man just like user!
+          pushLiveCommentary(lm, curMin, `对手重伤且无换人名额！${clubName(aiClub)} ${injRec.nameZh} 担架退场，对手被迫少打一人！`, `Opponent down a man! ${injRec.nameEn} injured with no subs left!`, 'rose');
+          showLiveEventBanner(lm, 'MED', '对手重伤 · 少打一人！', 'OPPONENT DOWN A MAN', `${clubName(aiClub)} · ${injRec.nameZh} 伤退`, `${injRec.nameEn} off (0 subs left)`, 'rose');
         }
         return false;
       }
@@ -7840,7 +8475,7 @@
       if (lm.impactRings.length > 12) lm.impactRings.shift();
     }
 
-    // Dynamic AI Opponent Manager: tactical mentality shifts & proactive fresh substitutions!
+    // Dynamic AI Opponent Manager: tactical mentality shifts & proactive 14-man bench substitutions!
     function processLiveAiCoach(lm, curMin) {
       if (!lm || curMin < (lm.aiNextEvalMin || 56)) return;
       lm.aiNextEvalMin = curMin + 9;
@@ -7851,6 +8486,7 @@
       const aiScore = aiSide === 'home' ? lm.hs : lm.as;
       const myScore = aiSide === 'home' ? lm.as : lm.hs;
       const diff = aiScore - myScore;
+      normalizeClubSquadSplit(aiClub);
 
       // 1. Score-state mentality adaptation
       let targetMent = lm.aiMentality || 'balanced';
@@ -7862,15 +8498,15 @@
         pushLiveCommentary(lm, curMin, `对手临场变阵 · ${clubName(aiClub)} 切换为「${mObj ? mObj.zh : targetMent}」应对当前比分`, `AI Tactical Shift · ${clubName(aiClub)} -> ${mObj ? mObj.en : targetMent}`, 'slate');
       }
 
-      // 2. Proactive AI Substitution for tired (<64 stamina) or yellow-carded players
+      // 2. Proactive AI Substitution strictly from AI's 14-man Matchday Bench!
       if ((lm.aiSubsUsed || 0) < lm.maxSubs && curMin >= 58) {
         const tiredSlot = aiArr
-          .filter(p => p.idx > 0 && !p.sentOff && !p.majorInjured && (p.stamina < 65 || (p.yellows > 0 && curMin >= 66)))
-          .sort((a, b) => (a.stamina - (a.yellows * 14)) - (b.stamina - (b.yellows * 14)))[0];
+          .filter(p => p.idx > 0 && !p.sentOff && !p.majorInjured && (p.stamina < 65 || (p.yellows > 0 && curMin >= 66) || (p.pl?.rushReturn && curMin >= 60)))
+          .sort((a, b) => (a.stamina - (a.yellows * 14) - (a.pl?.rushReturn ? 18 : 0)) - (b.stamina - (b.yellows * 14) - (b.pl?.rushReturn ? 18 : 0)))[0];
         if (tiredSlot) {
-          const benchCands = aiClub.roster
-            .map((bp, bi) => ({ bp, bi }))
-            .filter(({ bp, bi }) => !aiClub.xi.includes(bi) && isPlayerAvailable(bp) && normPos(bp.pos) !== 'GK')
+          const benchCands = (aiClub.bench || [])
+            .map(bi => ({ bp: aiClub.roster[bi], bi }))
+            .filter(({ bp }) => bp && canPlayMatch(bp) && normPos(bp.pos) !== 'GK')
             .sort((a, b) => {
               const fitA = normPos(a.bp.pos) === normPos(tiredSlot.role) ? 10 : 0;
               const fitB = normPos(b.bp.pos) === normPos(tiredSlot.role) ? 10 : 0;
@@ -7879,14 +8515,18 @@
           if (benchCands[0]) {
             const outPl = tiredSlot.pl;
             const { bp: inPl, bi: benchIdx } = benchCands[0];
+            const oldXiIdx = aiClub.xi[tiredSlot.idx];
             aiClub.xi[tiredSlot.idx] = benchIdx;
+            aiClub.bench = aiClub.bench.filter(bi => bi !== benchIdx);
+            if (oldXiIdx !== undefined) aiClub.bench.push(oldXiIdx);
             tiredSlot.pl = inPl;
             tiredSlot.num = inPl.shirtNum || (tiredSlot.idx + 1);
             tiredSlot.stamina = Math.max(92, inPl.stamina ?? 96);
             tiredSlot.yellows = 0;
             tiredSlot.minorInjTimer = 0;
             lm.aiSubsUsed = (lm.aiSubsUsed || 0) + 1;
-            pushLiveCommentary(lm, curMin, `对手换人 · ${clubName(aiClub)} 换上体能充沛的 ${playerName(inPl)} 替换 ${playerName(outPl)}`, `AI Sub · ${clubName(aiClub)}: ${inPl.nameEn || playerName(inPl)} on for ${outPl?.nameEn || ''}`, 'slate');
+            pushLiveCommentary(lm, curMin, `🔄 对手换人 · ${clubName(aiClub)} 换上 ${playerName(inPl)} 替换 ${playerName(outPl)}（${lm.aiSubsUsed}/${lm.maxSubs}）`, `AI Sub · ${clubName(aiClub)}: ${inPl.nameEn || playerName(inPl)} on for ${outPl?.nameEn || ''}`, 'slate');
+            showLiveEventBanner(lm, 'SUB', '对手临场换人', 'OPPONENT SUB', `${clubName(aiClub)} · ${playerName(inPl)} ↑ ${playerName(outPl)} ↓`, `${inPl.nameEn || ''} on`, 'amber');
           }
         }
       }
@@ -8252,13 +8892,23 @@
             if (lm.setPieceCooldown <= 0 && Math.random() < foulProb) {
               lm.setPieceCooldown = 11;
               if (oppSide === 'home') lm.foulsH++; else lm.foulsA++;
+              carrier.knockdownTimer = 1.45;
+              if (lm.referee) {
+                lm.referee.targetX = Math.max(8, Math.min(92, carrier.x + (carrier.x > 50 ? -5 : 5)));
+                lm.referee.targetY = Math.max(10, Math.min(90, carrier.y + (carrier.y > 50 ? -5 : 5)));
+                lm.referee.runTimer = 1.4;
+              }
               spawnPitchRing(lm, carrier.x, carrier.y, 'rgba(244,63,94,0.75)', 14);
               if (inPenBox || Math.random() < 0.42 * (oppStr.aggMul || 1.0)) {
                 triggerLiveCard(lm, oppSide, nearDef, inPenBox);
               }
+              const isRushed = !!(carrier.pl?.rushReturn && isLateRecovery(carrier.pl));
               const fatInjMul = (typeof getFatigueInfo === 'function') ? getFatigueInfo(carrier.pl?.fatigue).injMul : 1.0;
-              if (lm.injuryCooldown <= 0 && Math.random() < Math.min(0.35, 0.11 * fatInjMul)) {
+              if (isRushed && Math.random() < 0.36) {
                 lm.injuryCooldown = 36;
+                if (triggerLiveInjury(lm, side, carrier, { aggravated: true })) return;
+              } else if (lm.injuryCooldown <= 0 && Math.random() < Math.min(0.35, 0.12 * fatInjMul)) {
+                lm.injuryCooldown = 34;
                 if (triggerLiveInjury(lm, side, carrier)) return;
               }
               if (inPenBox) {
@@ -8475,11 +9125,21 @@
       if (lm.ballTrail.length > 14) lm.ballTrail.shift();
 
       if (lm.referee) {
-        const refTx = Math.max(16, Math.min(84, lm.ball.x + (lm.ball.x > 50 ? -12 : 12)));
-        const refTy = Math.max(14, Math.min(86, lm.ball.y + (lm.ball.y > 50 ? -14 : 14)));
-        steerPlayer(lm.referee, refTx, refTy, 10.5, 22, stepDt);
-        lm.referee.facing = lerpAngle(lm.referee.facing || 0, Math.atan2(lm.ball.y - lm.referee.y, lm.ball.x - lm.referee.x), dt * 7);
+        if ((lm.referee.runTimer || 0) > 0 && lm.referee.targetX != null) {
+          lm.referee.runTimer = Math.max(0, lm.referee.runTimer - stepDt);
+          steerPlayer(lm.referee, lm.referee.targetX, lm.referee.targetY, 15.5, 36, stepDt);
+          lm.referee.facing = lerpAngle(lm.referee.facing || 0, Math.atan2(lm.ball.y - lm.referee.y, lm.ball.x - lm.referee.x), dt * 9);
+        } else {
+          const refTx = Math.max(16, Math.min(84, lm.ball.x + (lm.ball.x > 50 ? -12 : 12)));
+          const refTy = Math.max(14, Math.min(86, lm.ball.y + (lm.ball.y > 50 ? -14 : 14)));
+          steerPlayer(lm.referee, refTx, refTy, 10.5, 22, stepDt);
+          lm.referee.facing = lerpAngle(lm.referee.facing || 0, Math.atan2(lm.ball.y - lm.referee.y, lm.ball.x - lm.referee.x), dt * 7);
+        }
       }
+
+      // Symmetric off-ball sprint fatigue pull & rush-return aggravation ticker (BOTH teams!)
+      if ((lm.offBallInjCooldown || 0) > 0) lm.offBallInjCooldown -= dt * Math.min(2.0, lm.speed);
+      let offBallTriggered = false;
 
       // Authentic Organic Inertial Off-Ball Movement (Staggered Turnover Reactions + Individual Micro-Drift + Anti-Clumping!)
       const ballX = lm.ball.x, ballY = lm.ball.y;
@@ -8509,6 +9169,10 @@
 
         arr.forEach((p, idx) => {
           if (p.sentOff || p.majorInjured) return;
+          if ((p.knockdownTimer || 0) > 0) {
+            p.knockdownTimer = Math.max(0, p.knockdownTimer - stepDt);
+            p.vx = (p.vx || 0) * 0.85; p.vy = (p.vy || 0) * 0.85;
+          }
           if (p.minorInjTimer > 0) {
             p.minorInjTimer -= stepDt;
             steerPlayer(p, 50, 97.5, 9, 20, stepDt);
@@ -8519,7 +9183,26 @@
             return;
           }
           const fatDrain = (typeof getFatigueInfo === 'function') ? getFatigueInfo(p.pl?.fatigue).stamDrainMul : 1.0;
-          p.stamina = Math.max(25, p.stamina - dt * stamBurn * fatDrain * simSpeed);
+          const rushDrain = (p.pl?.rushReturn && isLateRecovery(p.pl)) ? 1.32 : 1.0;
+          p.stamina = Math.max(25, p.stamina - dt * stamBurn * fatDrain * rushDrain * simSpeed);
+
+          // Off-ball high-fatigue sprint pull & rush-return aggravation (100% symmetric for Home & Away!)
+          if (!offBallTriggered && idx > 0 && (lm.offBallInjCooldown || 0) <= 0 && (p.speedNorm || 0) > 0.58 && curMin >= 14) {
+            const isRushed = !!(p.pl?.rushReturn && isLateRecovery(p.pl));
+            const fatVal = p.pl?.fatigue || 0;
+            if (isRushed && Math.random() < dt * 0.045 * Math.min(2, lm.speed)) {
+              lm.offBallInjCooldown = 28;
+              offBallTriggered = true;
+              triggerLiveInjury(lm, side, p, { aggravated: true, nonContact: true });
+              return;
+            } else if ((fatVal >= 68 || p.stamina < 44) && lm.injuryCooldown <= 0 && Math.random() < dt * 0.009 * getFatigueInfo(fatVal).injMul * Math.min(2, lm.speed)) {
+              lm.offBallInjCooldown = 36;
+              lm.injuryCooldown = 34;
+              offBallTriggered = true;
+              triggerLiveInjury(lm, side, p, { nonContact: true });
+              return;
+            }
+          }
           if (lm.ballState === 'dribble' && lm.owner.side === side && lm.owner.idx === idx) return;
           if (lm.ballState === 'pass' && lm.passTarget && lm.passTarget.side === side && lm.passTarget.idx === idx) return;
 
@@ -9067,17 +9750,31 @@
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(String(p.num), cx, cy + 0.6);
 
+        // Knockdown impact halo when fouled or pulled up injured
+        if ((p.knockdownTimer || 0) > 0) {
+          ctx.beginPath(); ctx.arc(cx, cy, tokR + 5.5, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(244,63,94,0.85)'; ctx.lineWidth = 2.2; ctx.setLineDash([2.5, 2.5]); ctx.stroke(); ctx.setLineDash([]);
+        }
         // Yellow card micro-indicator on player disc
         if (p.yellows > 0 && !p.sentOff) {
           ctx.fillStyle = '#facc15';
           ctx.fillRect(cx + tokR * 0.62, cy - tokR * 0.98, 4.4, 6.2);
           ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 0.7; ctx.strokeRect(cx + tokR * 0.62, cy - tokR * 0.98, 4.4, 6.2);
         }
+        // Amber medical tape dot for late-recovery rush-return players playing through pain
+        if (p.pl?.rushReturn && isLateRecovery(p.pl)) {
+          ctx.beginPath(); ctx.arc(cx - tokR * 0.72, cy - tokR * 0.72, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#f59e0b'; ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 0.8; ctx.stroke();
+        }
         // Physio cross badge when receiving minor injury treatment
         if (p.minorInjTimer > 0) {
-          ctx.fillStyle = '#fef08a';
-          ctx.font = 'bold 10px Inter, sans-serif';
-          ctx.fillText('+', cx, cy - tokR - 6);
+          ctx.beginPath(); ctx.arc(cx, cy - tokR - 7, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(22,163,74,0.92)'; ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 0.9; ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 9px Inter, sans-serif';
+          ctx.fillText('+', cx, cy - tokR - 6.5);
         }
         // Card popup flash above booked/sent-off player
         if (p.cardFlash && now < p.cardFlash.expires) {
@@ -9108,8 +9805,37 @@
           ctx.fillText(nm, lx + tw / 2, ly + 6.8);
         }
       };
+      // Vanishing-spray wall guideline during direct free kicks
+      if (lm.ballState === 'setpiece' && lm.setPiece?.wall?.length >= 2) {
+        const wFirst = lm.setPiece.wall[0], wLast = lm.setPiece.wall[lm.setPiece.wall.length - 1];
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(px(wFirst.tx), py(wFirst.ty));
+        ctx.lineTo(px(wLast.tx), py(wLast.ty));
+        ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([4, 3]);
+        ctx.stroke();
+        ctx.restore();
+      }
       lm.hPlayers.forEach((p, idx) => drawPlayerFM(p, idx, lm.kits.home, 'home'));
       lm.aPlayers.forEach((p, idx) => drawPlayerFM(p, idx, lm.kits.away, 'away'));
+      // Stretcher exit visual for major injuries (symmetric for BOTH teams!)
+      if (lm.stretcherAnim && now < lm.stretcherAnim.expires) {
+        const frac = 1 - (lm.stretcherAnim.expires - now) / 2800;
+        const sx = px(lm.stretcherAnim.x + (50 - lm.stretcherAnim.x) * frac * 0.4);
+        const sy = py(lm.stretcherAnim.y + (98.5 - lm.stretcherAnim.y) * frac);
+        ctx.save();
+        ctx.fillStyle = 'rgba(244,63,94,0.92)';
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(sx - 10, sy - 5, 20, 10, 3);
+        else ctx.fillRect(sx - 10, sy - 5, 20, 10);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.1; ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 8px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('+', sx, sy + 0.5);
+        ctx.restore();
+      }
 
       // 9. Realistic 3D Spherical Rotating Panelled Football (Telstar/UCL Style!)
       const bScale = 1 + bz * 0.085;
@@ -9212,14 +9938,19 @@
         } else penHud.innerHTML = '';
       }
       if (st) {
+        const myIsHome = lm.fx.home === APP.career.myClubId;
+        const subsH = myIsHome ? lm.subsUsed : (lm.aiSubsUsed || 0);
+        const subsA = myIsHome ? (lm.aiSubsUsed || 0) : lm.subsUsed;
         st.innerHTML = `
-          <div class="grid grid-cols-3 text-center text-[10.5px] gap-y-1">
+          <div class="grid grid-cols-3 text-center text-[10px] gap-y-1">
             <div class="font-bold text-white">${Math.round(lm.possH)}%</div><div class="text-slate-400">${t('possession')}</div><div class="font-bold text-white">${100 - Math.round(lm.possH)}%</div>
             <div class="font-bold text-white">${lm.shotsH} (${lm.onTargetH})</div><div class="text-slate-400">${t('shots')}</div><div class="font-bold text-white">${lm.shotsA} (${lm.onTargetA})</div>
             <div class="font-bold text-emerald-400">${lm.xgH.toFixed(2)}</div><div class="text-slate-400">${t('xg')}</div><div class="font-bold text-emerald-400">${lm.xgA.toFixed(2)}</div>
             <div class="font-bold text-slate-200">${lm.cornersH}</div><div class="text-slate-400">${APP.lang === 'en' ? 'Corners' : '角球'}</div><div class="font-bold text-slate-200">${lm.cornersA}</div>
             <div class="font-bold text-amber-300">${lm.foulsH}</div><div class="text-slate-400">${APP.lang === 'en' ? 'Fouls' : '犯规'}</div><div class="font-bold text-amber-300">${lm.foulsA}</div>
-            <div class="font-bold text-rose-300">${lm.offsidesH || 0}</div><div class="text-slate-400">${APP.lang === 'en' ? 'Offsides' : '越位'}</div><div class="font-bold text-rose-300">${lm.offsidesA || 0}</div>
+            <div class="font-bold text-rose-300">${lm.injuriesH || 0}</div><div class="text-slate-400">${APP.lang === 'en' ? 'Injuries' : '伤病'}</div><div class="font-bold text-rose-300">${lm.injuriesA || 0}</div>
+            <div class="font-bold text-sky-300">${subsH}/${lm.maxSubs}</div><div class="text-slate-400">${APP.lang === 'en' ? 'Subs' : '换人'}</div><div class="font-bold text-sky-300">${subsA}/${lm.maxSubs}</div>
+            <div class="font-bold text-slate-300">${lm.offsidesH || 0}</div><div class="text-slate-400">${APP.lang === 'en' ? 'Offsides' : '越位'}</div><div class="font-bold text-slate-300">${lm.offsidesA || 0}</div>
           </div>`;
       }
       if (evs) {
@@ -9464,14 +10195,20 @@
         return;
       }
       const myClub = APP.career.clubs[APP.career.myClubId];
+      normalizeClubSquadSplit(myClub);
       const outIdx = lm.subOutIdx, benchIdx = lm.subInBenchIdx;
-      const outP = myClub.roster[myClub.xi[outIdx]];
+      const oldXiRosterIdx = myClub.xi[outIdx];
+      const outP = myClub.roster[oldXiRosterIdx];
       const inP = myClub.roster[benchIdx];
-      if (!inP || !isPlayerAvailable(inP)) {
+      if (!inP || !canPlayMatch(inP)) {
         toast(APP.lang === 'en' ? 'Player unavailable' : '该替补球员停赛或受伤无法登场', 'rose');
         return;
       }
       myClub.xi[outIdx] = benchIdx;
+      if (Array.isArray(myClub.bench)) {
+        const bPos = myClub.bench.indexOf(benchIdx);
+        if (bPos >= 0) myClub.bench[bPos] = oldXiRosterIdx;
+      }
       lm.subsUsed += 1;
       if (!isBreak && !lm.activeSubWindowOpen) {
         lm.subWindowsUsed += 1;
@@ -9594,6 +10331,8 @@
       if (liveRaf) cancelAnimationFrame(liveRaf);
       const c = APP.career;
       c.fixtures.filter(f => !f.played && f.day === lm.fx.day && f.id !== lm.fx.id).forEach(of => {
+        aiPrepareMatchdaySquad(c.clubs[of.home], of, c);
+        aiPrepareMatchdaySquad(c.clubs[of.away], of, c);
         const fl = of.firstLegId ? c.fixtures.find(x => x.id === of.firstLegId) : null;
         const r = computeMatchResult(of.home, of.away, { fx: of, firstLeg: fl });
         commitFixtureResult(of, r.hs, r.as, r.events, r);
@@ -10241,9 +10980,12 @@
 
     function handlePlayerSwapClick(zone, idx) {
       const myClub = APP.career.clubs[APP.career.myClubId];
+      normalizeClubSquadSplit(myClub);
       if (!APP.swapIdx) { APP.swapIdx = { zone, idx }; render(); return; }
       const prev = APP.swapIdx; APP.swapIdx = null;
       if (prev.zone === zone && prev.idx === idx) { render(); return; }
+
+      // Case 1: XI <-> XI
       if (prev.zone === 'xi' && zone === 'xi') {
         const tmp = myClub.xi[prev.idx];
         myClub.xi[prev.idx] = myClub.xi[idx];
@@ -10251,29 +10993,284 @@
         autoSaveNow();
         playSfx('swap');
         toast(t('swappedOk'), 'emerald');
-      } else {
-        const xiPos = prev.zone === 'xi' ? prev.idx : idx;
-        const benchRosterIdx = prev.zone === 'bench' ? prev.idx : idx;
-        const coords = myClub.customCoords || FORMATIONS[myClub.formation] || FORMATIONS['4-3-3'];
-        const slotRole = coords[xiPos][0];
-        const cand = myClub.roster[benchRosterIdx];
-        if (!isPlayerAvailable(cand)) {
-          const why = (cand?.suspendedMatches || 0) > 0
-            ? `🟥 ${playerName(cand)} 停赛中（余 ${cand.suspendedMatches} 场），无法进入首发`
-            : `🏥 ${playerName(cand)} ${cand?.injuryType || '伤缺'}（余 ${cand?.injuredDays || 1} 天），无法进入首发`;
-          playSfx('error');
-          toast(why, 'rose');
-          render();
-          return;
-        }
-        const fit = checkPositionFit(cand, slotRole, myClub.roster);
-        if (!fit.ok) { playSfx('error'); toast(t('posMismatchErr'), 'rose'); render(); return; }
-        myClub.xi[xiPos] = benchRosterIdx;
+        render();
+        return;
+      }
+
+      // Case 2: Bench <-> Reserves (keeps Bench <= 14 cleanly!)
+      if ((prev.zone === 'bench' && zone === 'reserves') || (prev.zone === 'reserves' && zone === 'bench')) {
+        const benchRIdx = prev.zone === 'bench' ? prev.idx : idx;
+        const resRIdx = prev.zone === 'reserves' ? prev.idx : idx;
+        const bPos = myClub.bench.indexOf(benchRIdx);
+        if (bPos >= 0) myClub.bench[bPos] = resRIdx;
         autoSaveNow();
         playSfx('swap');
-        toast(t('swappedOk'), 'emerald');
+        toast(`⇄ ${playerName(myClub.roster[resRIdx])} 进入替补席 ↔ ${playerName(myClub.roster[benchRIdx])} 移入轮换席`, 'emerald');
+        render();
+        return;
       }
+
+      // Case 3: Bench <-> Bench or Reserves <-> Reserves (reorder)
+      if (prev.zone === 'bench' && zone === 'bench') {
+        const a = myClub.bench.indexOf(prev.idx), b = myClub.bench.indexOf(idx);
+        if (a >= 0 && b >= 0) { const tmp = myClub.bench[a]; myClub.bench[a] = myClub.bench[b]; myClub.bench[b] = tmp; }
+        autoSaveNow(); playSfx('swap'); render(); return;
+      }
+      if (prev.zone === 'reserves' && zone === 'reserves') { render(); return; }
+
+      // Case 4: XI <-> Bench or XI <-> Reserves
+      const xiPos = prev.zone === 'xi' ? prev.idx : idx;
+      const otherZone = prev.zone === 'xi' ? zone : prev.zone;
+      const otherRosterIdx = prev.zone === 'xi' ? idx : prev.idx;
+      const coords = myClub.customCoords || FORMATIONS[myClub.formation] || FORMATIONS['4-3-3'];
+      const slotRole = coords[xiPos][0];
+      const cand = myClub.roster[otherRosterIdx];
+      if (!canPlayMatch(cand)) {
+        const why = (cand?.suspendedMatches || 0) > 0
+          ? `🟥 ${playerName(cand)} 停赛中（余 ${cand.suspendedMatches} 场），无法进入首发`
+          : isLateRecovery(cand)
+            ? `🩹 ${playerName(cand)} 处于康复末期（余 ${cand.injuredDays} 天），请先点击其「带伤出战」按钮后再放入首发`
+            : `🏥 ${playerName(cand)} ${cand?.injuryType || '伤缺'}（余 ${cand?.injuredDays || 1} 天），无法进入首发`;
+        playSfx('error');
+        toast(why, 'rose');
+        render();
+        return;
+      }
+      const fit = checkPositionFit(cand, slotRole, myClub.roster);
+      if (!fit.ok) { playSfx('error'); toast(t('posMismatchErr'), 'rose'); render(); return; }
+      const oldXiRosterIdx = myClub.xi[xiPos];
+      myClub.xi[xiPos] = otherRosterIdx;
+      if (otherZone === 'bench') {
+        const bPos = myClub.bench.indexOf(otherRosterIdx);
+        if (bPos >= 0) myClub.bench[bPos] = oldXiRosterIdx;
+      }
+      normalizeClubSquadSplit(myClub);
+      autoSaveNow();
+      playSfx('swap');
+      toast(t('swappedOk'), 'emerald');
       render();
+    }
+
+    function movePlayerBenchReserve(rIdx, toZone) {
+      const myClub = APP.career?.clubs?.[APP.career?.myClubId];
+      if (!myClub) return;
+      normalizeClubSquadSplit(myClub);
+      const p = myClub.roster[rIdx];
+      if (!p || myClub.xi.includes(rIdx)) return;
+      if (toZone === 'reserves') {
+        myClub.bench = myClub.bench.filter(i => i !== rIdx);
+        autoSaveNow();
+        playSfx('click');
+        toast(`${playerName(p)} 已移至轮换席`, 'sky');
+      } else if (toZone === 'bench') {
+        if (myClub.bench.includes(rIdx)) return;
+        if (myClub.bench.length >= MAX_BENCH_SIZE) {
+          playSfx('error');
+          toast(`替补席已达 ${MAX_BENCH_SIZE} 人上限！请先移出一名替补或点击两人直接互换`, 'amber');
+          return;
+        }
+        myClub.bench.push(rIdx);
+        autoSaveNow();
+        playSfx('confirm');
+        toast(`${playerName(p)} 已编入比赛日替补席 (${myClub.bench.length}/${MAX_BENCH_SIZE})`, 'emerald');
+      }
+      APP.swapIdx = null;
+      render();
+    }
+
+    function toggleRotationCriterion(key) {
+      if (!APP.rotationCriteria) APP.rotationCriteria = { form: true, fresh: true, ability: true };
+      const next = { ...APP.rotationCriteria, [key]: !APP.rotationCriteria[key] };
+      if (!next.form && !next.fresh && !next.ability) {
+        playSfx('error');
+        toast(APP.lang === 'en' ? 'Keep at least 1 rotation criterion selected' : '请至少保留 1 项轮换维度', 'amber');
+        return;
+      }
+      APP.rotationCriteria = next;
+      playSfx('click');
+      render();
+    }
+
+    function getRotationCriteriaLabel(cr) {
+      const c = normalizeRotationCriteria(cr);
+      const tags = [];
+      if (c.form) tags.push('状态');
+      if (c.fresh) tags.push('低疲劳');
+      if (c.ability) tags.push('强能力');
+      if (tags.length === 3) return '三项综合一键轮换';
+      if (c.ability && !c.form && !c.fresh) return '纯能力最强（无视疲劳）';
+      return tags.join(' + ') + ' 轮换';
+    }
+
+    function applySmartRotationNow(overrideCriteria = null) {
+      const myClub = APP.career?.clubs?.[APP.career?.myClubId];
+      if (!myClub) return;
+      const cr = normalizeRotationCriteria(overrideCriteria || APP.rotationCriteria);
+      if (overrideCriteria) APP.rotationCriteria = { ...cr };
+      // Strict rule: One-click rotation clears rushReturn and pushes ALL injured & suspended players OUTSIDE XI and 14-man Bench!
+      myClub.roster.forEach(p => { if (p) p.rushReturn = false; });
+      const res = computeSmartRotation(myClub, cr, { allowRush: false });
+      myClub.xi = res.xi;
+      myClub.bench = res.bench;
+      APP.swapIdx = null;
+      autoSaveNow();
+      playSfx('confirm');
+      const unavailCnt = myClub.roster.filter(p => !isPlayerAvailable(p)).length;
+      toast(`⚡ ${getRotationCriteriaLabel(cr)}完成！替补席 ${myClub.bench.length}/${MAX_BENCH_SIZE}${unavailCnt ? ` · ${unavailCnt}名伤停已移出替补席` : ''}`, 'emerald');
+      render();
+    }
+
+    function openSuggestedRotationModal(overrideCriteria = null) {
+      const myClub = APP.career?.clubs?.[APP.career?.myClubId];
+      if (!myClub) return;
+      const cr = normalizeRotationCriteria(overrideCriteria || APP.rotationCriteria);
+      const plan = computeSuggestedRotation(myClub, cr);
+      APP.suggestedRotation = plan;
+      renderSuggestedRotationModal();
+    }
+
+    function toggleSuggestedSwap(swapId) {
+      const plan = APP.suggestedRotation;
+      if (!plan) return;
+      const sw = plan.swaps.find(s => s.id === swapId);
+      if (!sw || sw.mandatory) return;
+      sw.selected = !sw.selected;
+      playSfx('click');
+      renderSuggestedRotationModal();
+    }
+
+    function applySelectedSuggestedRotation() {
+      const myClub = APP.career?.clubs?.[APP.career?.myClubId];
+      const plan = APP.suggestedRotation;
+      if (!myClub || !plan) return;
+      normalizeClubSquadSplit(myClub);
+      const chosen = plan.swaps.filter(s => s.selected || s.mandatory);
+      // Apply selected swaps cleanly to XI
+      const nextXi = [...myClub.xi];
+      chosen.forEach(sw => {
+        // Ensure incoming player isn't duplicated
+        const existingPos = nextXi.indexOf(sw.inIdx);
+        if (existingPos >= 0) nextXi[existingPos] = nextXi[sw.slotIdx];
+        nextXi[sw.slotIdx] = sw.inIdx;
+      });
+      myClub.xi = nextXi;
+      // Rebuild balanced 14-man bench excluding all injured & suspended players
+      myClub.roster.forEach(p => { if (p && !myClub.xi.includes(myClub.roster.indexOf(p))) p.rushReturn = false; });
+      myClub.bench = buildBalancedBench(myClub.roster, myClub.xi, plan.criteria, true);
+      APP.suggestedRotation = null;
+      APP.swapIdx = null;
+      closeModal();
+      autoSaveNow();
+      playSfx('confirm');
+      toast(`✅ 已应用 ${chosen.length} 处建议轮换并重整 ${myClub.bench.length}/${MAX_BENCH_SIZE} 替补席！`, 'emerald');
+      render();
+    }
+
+    function renderSuggestedRotationModal() {
+      const myClub = APP.career?.clubs?.[APP.career?.myClubId];
+      const plan = APP.suggestedRotation;
+      if (!myClub || !plan) return;
+      const roster = myClub.roster;
+      const cr = plan.criteria;
+      // Recompute live projected metrics based on currently checked swaps!
+      const projXi = [...myClub.xi];
+      plan.swaps.filter(s => s.selected || s.mandatory).forEach(sw => {
+        const dup = projXi.indexOf(sw.inIdx);
+        if (dup >= 0) projXi[dup] = projXi[sw.slotIdx];
+        projXi[sw.slotIdx] = sw.inIdx;
+      });
+      const projPls = projXi.map(i => roster[i]).filter(Boolean);
+      const projOvr = projPls.length ? Number((projPls.reduce((s, p) => s + (p.ovr || 70), 0) / projPls.length).toFixed(1)) : 0;
+      const projFat = projPls.length ? Math.round(projPls.reduce((s, p) => s + (p.fatigue || 0), 0) / projPls.length) : 0;
+      const projForm = projPls.length ? Math.round(projPls.reduce((s, p) => s + (p.form ?? 68), 0) / projPls.length) : 68;
+      const projRisk = projPls.length ? Math.round((projPls.reduce((s, p) => s + getFatigueInfo(p.fatigue).injMul, 0) / projPls.length) * 100) : 100;
+      const ovrD = Number((projOvr - plan.before.avgOvr).toFixed(1));
+      const fatD = projFat - plan.before.avgFat;
+      const formD = projForm - plan.before.avgForm;
+      const riskD = plan.before.injRisk > 0 ? Math.round(((projRisk - plan.before.injRisk) / plan.before.injRisk) * 100) : 0;
+      const selCnt = plan.swaps.filter(s => s.selected || s.mandatory).length;
+      const benchUnavail = (myClub.bench || []).filter(i => !isPlayerAvailable(roster[i])).length;
+
+      showModal(`
+        <div class="w-full max-w-2xl max-h-[92dvh] glass rounded-2xl p-3.5 border border-white/15 shadow-2xl flex flex-col overflow-hidden">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10 shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">${uiIcon('tactics', 'w-4 h-4')}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-black text-white truncate">助教建议轮换对比 · ${getRotationCriteriaLabel(cr)}</div>
+                <div class="text-[10px] text-slate-400">确认应用后将同步清理替补席伤停并重排 14 人大名单</div>
+              </div>
+            </div>
+            <button onclick="APP.suggestedRotation=null;closeModal()" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs shrink-0">✕</button>
+          </div>
+
+          <!-- Before vs After Summary KPI Strip -->
+          <div class="grid grid-cols-4 gap-1.5 my-2 shrink-0">
+            <div class="rounded-xl bg-slate-900/80 border border-white/10 p-2 text-center">
+              <div class="text-[9px] text-slate-400">首发均能</div>
+              <div class="text-xs font-black text-white mt-0.5">${plan.before.avgOvr} → <span class="${ovrD >= 0 ? 'text-emerald-300' : 'text-amber-300'}">${projOvr}</span></div>
+              <div class="text-[9px] font-bold ${ovrD >= 0 ? 'text-emerald-400' : 'text-amber-400'}">${ovrD >= 0 ? '+' : ''}${ovrD}</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-white/10 p-2 text-center">
+              <div class="text-[9px] text-slate-400">首发均疲劳</div>
+              <div class="text-xs font-black text-white mt-0.5">${plan.before.avgFat}% → <span class="${fatD <= 0 ? 'text-emerald-300' : 'text-rose-300'}">${projFat}%</span></div>
+              <div class="text-[9px] font-bold ${fatD <= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fatD > 0 ? '+' : ''}${fatD}%</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-white/10 p-2 text-center">
+              <div class="text-[9px] text-slate-400">首发均状态</div>
+              <div class="text-xs font-black text-white mt-0.5">${plan.before.avgForm} → <span class="${formD >= 0 ? 'text-emerald-300' : 'text-amber-300'}">${projForm}</span></div>
+              <div class="text-[9px] font-bold ${formD >= 0 ? 'text-emerald-400' : 'text-amber-400'}">${formD >= 0 ? '+' : ''}${formD}</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/80 border border-white/10 p-2 text-center">
+              <div class="text-[9px] text-slate-400">伤病风险变化</div>
+              <div class="text-xs font-black mt-0.5 ${riskD <= 0 ? 'text-emerald-300' : 'text-rose-300'}">${riskD <= 0 ? `${riskD}%` : `+${riskD}%`}</div>
+              <div class="text-[9px] text-slate-400">${riskD <= -12 ? '显著降低' : (riskD <= 0 ? '稳健可控' : '风险上升')}</div>
+            </div>
+          </div>
+
+          <!-- Proposed Swaps List -->
+          <div class="flex-1 min-h-0 overflow-y-auto scroll-thin space-y-1.5 pr-0.5">
+            ${plan.swaps.length ? plan.swaps.map(sw => {
+              const outP = roster[sw.outIdx], inP = roster[sw.inIdx];
+              const outFat = getFatigueInfo(outP.fatigue), inFat = getFatigueInfo(inP.fatigue);
+              const outFm = getFormInfo(outP), inFm = getFormInfo(inP);
+              const checked = sw.selected || sw.mandatory;
+              return `
+                <div onclick="toggleSuggestedSwap('${sw.id}')" class="rounded-xl p-2 border cursor-pointer transition flex items-center gap-2 ${checked ? 'bg-emerald-500/10 border-emerald-400/45' : 'bg-white/5 border-white/10 opacity-60'}">
+                  <div class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 text-[10px] font-black border ${checked ? 'bg-emerald-500 text-slate-950 border-emerald-300' : 'bg-slate-900 text-slate-400 border-white/20'}">${checked ? '✓' : ''}</div>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 text-[9.5px] font-black w-9 text-center shrink-0">${sw.slotPos}</span>
+                  <div class="flex-1 min-w-0 grid grid-cols-11 items-center gap-1">
+                    <div class="col-span-5 min-w-0">
+                      <div class="text-[11px] font-bold text-rose-200 truncate">↓ ${playerName(outP)} <span class="text-amber-300">${outP.ovr}</span></div>
+                      <div class="text-[9px] text-slate-400 truncate">疲${outFat.val}% · 状态${outFm.val}${outFm.arrow}</div>
+                    </div>
+                    <div class="col-span-1 text-center text-emerald-400 font-black text-xs">➔</div>
+                    <div class="col-span-5 min-w-0">
+                      <div class="text-[11px] font-bold text-emerald-200 truncate">↑ ${playerName(inP)} <span class="text-amber-300">${inP.ovr}</span></div>
+                      <div class="text-[9px] text-slate-300 truncate">疲${inFat.val}% · 状态${inFm.val}${inFm.arrow}</div>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0 max-w-[120px]">
+                    <span class="px-1.5 py-0.5 rounded text-[8.5px] font-black ${sw.mandatory ? 'bg-rose-500/30 text-rose-200' : 'bg-slate-800 text-amber-200'} inline-block truncate max-w-full">${sw.reasonZh}</span>
+                  </div>
+                </div>`;
+            }).join('') : `
+              <div class="rounded-xl p-5 bg-emerald-500/10 border border-emerald-400/30 text-center">
+                <div class="text-xs font-black text-emerald-300">✅ 当前首发已是「${getRotationCriteriaLabel(cr)}」下的最优组合！</div>
+                <div class="text-[10px] text-slate-400 mt-1">${benchUnavail ? `检测到替补席有 ${benchUnavail} 名伤停球员，点击下方按钮可一键整理替补席。` : '无需更换首发，可直接备战下一场比赛。'}</div>
+              </div>
+            `}
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2.5 mt-2 border-t border-white/10 shrink-0">
+            <div class="text-[10px] text-slate-400">已勾选 <b class="text-emerald-300">${selCnt}</b> / ${plan.swaps.length} 处首发轮换${benchUnavail ? ` · 同步移出 ${benchUnavail} 名伤停替补` : ''}</div>
+            <div class="flex items-center gap-2">
+              <button onclick="APP.suggestedRotation=null;closeModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white">取消</button>
+              <button onclick="applySelectedSuggestedRotation()" class="px-3.5 py-1.5 rounded-xl club-btn text-xs font-black text-white shadow-lg">✓ 确认应用轮换</button>
+            </div>
+          </div>
+        </div>
+      `);
     }
 
     function showModal(html) {
@@ -11260,39 +12257,125 @@
     function renderSquadTab() {
       const c = APP.career;
       const myClub = c.clubs[c.myClubId];
+      const split = normalizeClubSquadSplit(myClub);
       const coords = (myClub.customCoords && myClub.customCoords.length === 11) ? myClub.customCoords : (FORMATIONS[myClub.formation] || FORMATIONS['4-3-3']);
-      const benchIndices = myClub.roster.map((_, i) => i).filter(i => !myClub.xi.includes(i));
+      const benchIndices = split.bench;
+      const reserveIndices = split.reserves;
       const kits = getMatchKits(myClub, myClub);
       const xiPls = myClub.xi.map(i => myClub.roster[i]).filter(Boolean);
       const avgFat = xiPls.length ? Math.round(xiPls.reduce((s, p) => s + (p.fatigue || 0), 0) / xiPls.length) : 0;
+      const avgForm = xiPls.length ? Math.round(xiPls.reduce((s, p) => s + (p.form ?? 68), 0) / xiPls.length) : 68;
       const tiredCnt = xiPls.filter(p => (p.fatigue || 0) >= 60).length;
       const avgFatInfo = getFatigueInfo(avgFat);
+      const avgFormInfo = getFormInfo(avgForm);
+      const issues = getMatchdayLineupIssues(myClub);
+      const cr = normalizeRotationCriteria(APP.rotationCriteria);
+      const bigAlert = typeof getUpcomingBigMatchAlert === 'function' ? getUpcomingBigMatchAlert(c) : null;
+      const rightTab = APP.squadRightTab === 'reserves' ? 'reserves' : 'bench';
+      const unavailReserveCnt = reserveIndices.filter(i => !isPlayerAvailable(myClub.roster[i])).length;
+      const unavailBenchCnt = benchIndices.filter(i => !isPlayerAvailable(myClub.roster[i])).length;
+
+      const renderRosterCard = (rIdx, zone) => {
+        const p = myClub.roster[rIdx];
+        if (!p) return '';
+        const isSel = APP.swapIdx && APP.swapIdx.zone === zone && APP.swapIdx.idx === rIdx;
+        const susp = p.suspendedMatches || 0;
+        const inj = p.injuredDays || 0;
+        const ycs = p.yellowCards || 0;
+        const ycWarn = !susp && ycs > 0 && (ycs % 5 === 4);
+        const fat = getFatigueInfo(p.fatigue);
+        const fm = getFormInfo(p);
+        const lateRec = isLateRecovery(p);
+        const rushed = lateRec && !!p.rushReturn;
+        return `
+          <div onclick="handlePlayerSwapClick('${zone}', ${rIdx})" class="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-xl cursor-pointer transition border ${isSel ? 'bg-amber-500/20 border-amber-400 shadow-md' : rushed ? 'bg-amber-500/12 border-amber-400/55' : (susp || inj) ? 'bg-rose-500/10 border-rose-500/30 opacity-85' : 'bg-slate-900/55 hover:bg-white/10 border-white/8'}">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <span class="px-1.5 py-0.5 rounded-md bg-slate-800/95 border border-white/10 text-sky-300 font-black text-[9px] w-8 text-center shrink-0">${p.pos}</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1 flex-wrap">
+                  <button onclick="event.stopPropagation();openPlayerModal('${myClub.id}','${p.id}')" class="text-[11px] font-extrabold text-white hover:text-amber-300 hover:underline truncate max-w-[88px] text-left">${playerName(p)}</button>
+                  <span class="px-1 rounded border text-[8px] font-black shrink-0 ${fm.badgeCls}">态${fm.val}${fm.arrow}</span>
+                  <span class="px-1 rounded border text-[8px] font-black shrink-0 ${fat.badgeCls}">疲${fat.val}%</span>
+                  ${ycWarn ? `<span class="px-1 rounded bg-amber-400/25 border border-amber-400/55 text-amber-200 text-[8px] font-black shrink-0">🟨4预警</span>` : (!susp && ycs > 0 ? `<span class="px-1 rounded bg-amber-400/15 text-amber-300 text-[8px] font-bold shrink-0">黄${ycs}</span>` : '')}
+                  ${susp ? `<span class="px-1 rounded bg-rose-500/30 text-rose-200 text-[8.5px] font-black shrink-0">停${susp}场</span>` : ''}
+                  ${inj ? `<span class="px-1 rounded ${rushed ? 'bg-amber-500/30 text-amber-200' : 'bg-rose-500/30 text-rose-200'} text-[8.5px] font-black shrink-0">${rushed ? `🩹带伤(${inj}天)` : `伤${inj}天`}</span>` : ''}
+                  ${p.legacyHeir ? `<span class="px-1 rounded bg-amber-400/20 text-amber-300 text-[8px] font-black shrink-0">衣钵</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1.5 mt-0.5 text-[9px] text-slate-400">
+                  <span>${p.age}岁 · 体${p.stamina || 90}%</span>
+                  <span class="text-emerald-400 font-semibold">${p.goals || 0}G ${p.assists || 0}A</span>
+                  ${lateRec ? `<button onclick="event.stopPropagation();togglePlayerRushReturn(${rIdx})" class="px-1.5 py-0 rounded border text-[8.5px] font-black transition ${rushed ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-amber-500/15 hover:bg-amber-500/30 text-amber-200 border-amber-400/50'}" title="康复末期强行上场：战力-6%，高概率复发加重！">${rushed ? '🩹取消带伤' : '🩹带伤出战'}</button>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="text-right">
+                <div class="text-xs font-black text-amber-300 leading-none">${p.ovr}<span class="text-[9px] text-slate-400 font-normal">/${p.pot}</span></div>
+                <div class="text-[8.5px] text-slate-400 mt-0.5">€${p.value}M</div>
+              </div>
+              ${zone === 'bench'
+                ? `<button onclick="event.stopPropagation();movePlayerBenchReserve(${rIdx},'reserves')" class="px-1.5 py-1 rounded-lg bg-slate-800/90 hover:bg-rose-500/25 border border-white/10 text-[8.5px] font-bold text-slate-300 hover:text-rose-200 whitespace-nowrap" title="移出比赛日替补席至轮换席">↓轮换</button>`
+                : `<button onclick="event.stopPropagation();movePlayerBenchReserve(${rIdx},'bench')" class="px-1.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-[8.5px] font-black text-sky-200 whitespace-nowrap" title="编入比赛日替补席（上限14人）">↑替补</button>`
+              }
+            </div>
+          </div>`;
+      };
+
+      const healthyReserves = reserveIndices.filter(i => isPlayerAvailable(myClub.roster[i]));
+      const unavailReserves = reserveIndices.filter(i => !isPlayerAvailable(myClub.roster[i]));
 
       return `
         <div class="h-full grid grid-cols-12 gap-2.5 overflow-hidden">
-          <!-- Left 7 cols: Single-Row Slim Toolbar + Spacious Tactical Pitch -->
+          <!-- Left 7 cols: Tactical Deck + Smart Multi-Select Rotation + Stadium Pitch -->
           <div class="col-span-7 h-full flex flex-col gap-1.5 overflow-hidden" data-tip="squad">
-            <div class="glass-card rounded-xl px-1.5 py-1 flex items-center justify-between gap-1 shrink-0 overflow-x-auto scroll-thin flex-nowrap" data-tip="discipline">
+            <!-- Compact Row 1: Formation, Mentality, Metrics & Heal -->
+            <div class="glass-card rounded-xl px-2 py-1 flex items-center justify-between gap-1 shrink-0 overflow-x-auto scroll-thin flex-nowrap border border-white/12" data-tip="discipline">
               <div class="flex items-center gap-1 shrink-0 flex-nowrap">
-                <select onchange="const cl=APP.career.clubs[APP.career.myClubId];cl.formation=this.value;cl.customCoords=null;cl.xi=computeStrictBestXI(cl.roster,cl.formation);autoSaveNow();playSfx('confirm');render()" class="h-6 bg-slate-900 border border-white/15 rounded-lg px-1 text-[10px] font-bold text-white">
+                <select onchange="const cl=APP.career.clubs[APP.career.myClubId];cl.formation=this.value;cl.customCoords=null;const r=computeSmartRotation(cl,APP.rotationCriteria||{form:true,fresh:true,ability:true});cl.xi=r.xi;cl.bench=r.bench;autoSaveNow();playSfx('confirm');render()" class="h-6 bg-slate-900 border border-white/15 rounded-lg px-1 text-[10px] font-black text-white">
                   ${Object.keys(FORMATIONS).map(f => `<option value="${f}" ${myClub.formation === f ? 'selected' : ''}>${f}</option>`).join('')}
                 </select>
                 <select onchange="APP.career.clubs[APP.career.myClubId].mentality=this.value;autoSaveNow();render()" class="h-6 bg-slate-900 border border-white/15 rounded-lg px-1 text-[10px] font-bold text-amber-300">
                   ${MENTALITIES.map(m => `<option value="${m.id}" ${(myClub.mentality || 'balanced') === m.id ? 'selected' : ''}>${APP.lang === 'en' ? m.en : m.zh}</option>`).join('')}
                 </select>
-                <button onclick="const cl=APP.career.clubs[APP.career.myClubId];cl.xi=computeStrictBestXI(cl.roster,cl.formation);autoSaveNow();playSfx('confirm');toast(t('autoXiOk'),'emerald');render()" class="h-6 px-1.5 rounded-lg club-btn text-[10px] font-bold text-white whitespace-nowrap inline-flex items-center gap-0.5">${uiIcon('bolt', 'w-3 h-3')}<span>${t('autoBestXI')}</span></button>
-                <button onclick="APP.career.clubs[APP.career.myClubId].customCoords=null;autoSaveNow();render()" class="h-6 px-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-bold whitespace-nowrap">${t('resetForm')}</button>
+                <button onclick="APP.career.clubs[APP.career.myClubId].customCoords=null;autoSaveNow();render()" class="h-6 px-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[9.5px] font-bold whitespace-nowrap">${t('resetForm')}</button>
               </div>
               <div class="flex items-center gap-1 shrink-0 flex-nowrap">
-                <span class="h-6 px-1.5 rounded-lg border text-[9.5px] font-black inline-flex items-center gap-1 whitespace-nowrap ${avgFatInfo.badgeCls}">
-                  <span>疲劳均值 ${avgFat}%</span>
-                  ${tiredCnt > 0 ? `<span class="px-1 rounded bg-rose-500/40 text-white">过劳${tiredCnt}</span>` : ''}
+                <span class="h-6 px-1.5 rounded-lg border text-[9px] font-black inline-flex items-center gap-0.5 whitespace-nowrap ${avgFormInfo.badgeCls}">均态 ${avgForm}${avgFormInfo.arrow}</span>
+                <span class="h-6 px-1.5 rounded-lg border text-[9px] font-black inline-flex items-center gap-1 whitespace-nowrap ${avgFatInfo.badgeCls}">
+                  <span>均疲 ${avgFat}%</span>
+                  ${tiredCnt > 0 ? `<span class="px-1 rounded bg-rose-500/45 text-white">过劳${tiredCnt}</span>` : ''}
                 </span>
-                <button onclick="APP.career.clubs[APP.career.myClubId].roster.forEach(p=>{p.injuredDays=0;p.injuryType='';p.stamina=100;p.fatigue=0;});autoSaveNow();playSfx('confirm');render()" class="h-6 px-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-[9.5px] font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-0.5">${uiIcon('medical', 'w-3 h-3')}<span>${APP.lang === 'en' ? 'Heal' : '康复'}</span></button>
+                <button onclick="APP.career.clubs[APP.career.myClubId].roster.forEach(p=>{p.injuredDays=0;p.injuryType='';p.rushReturn=false;p.stamina=100;p.fatigue=0;});autoSaveNow();playSfx('confirm');render()" class="h-6 px-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-300 text-[9px] font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-0.5">${uiIcon('medical', 'w-3 h-3')}<span>${APP.lang === 'en' ? 'Heal' : '康复'}</span></button>
               </div>
             </div>
 
-            <div id="tactics-pitch" class="pitch-bg flex-1 min-h-0 rounded-2xl border border-white/15 relative">
+            <!-- Compact Row 2: Multi-Select Smart Rotation Bar (1/2/3 Toggles + One-Click + Suggested Diff!) -->
+            <div class="glass-card rounded-xl px-2 py-1 flex items-center justify-between gap-1.5 shrink-0 overflow-x-auto scroll-thin flex-nowrap border border-amber-400/20 bg-slate-950/65">
+              <div class="flex items-center gap-1 shrink-0 flex-nowrap" title="可单选/双选/三选组合：仅选能力=无视疲劳最强阵；三选全开=默认综合一键轮换">
+                <span class="text-[9px] font-black text-slate-400 whitespace-nowrap mr-0.5">轮换维度:</span>
+                <button onclick="toggleRotationCriterion('form')" class="h-6 px-2 rounded-lg text-[9.5px] font-black border transition whitespace-nowrap ${cr.form ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200 shadow-sm' : 'bg-slate-900/70 border-white/10 text-slate-400 hover:text-white'}">${cr.form ? '✓ ' : ''}状态好</button>
+                <button onclick="toggleRotationCriterion('fresh')" class="h-6 px-2 rounded-lg text-[9.5px] font-black border transition whitespace-nowrap ${cr.fresh ? 'bg-sky-500/25 border-sky-400 text-sky-200 shadow-sm' : 'bg-slate-900/70 border-white/10 text-slate-400 hover:text-white'}">${cr.fresh ? '✓ ' : ''}低疲劳</button>
+                <button onclick="toggleRotationCriterion('ability')" class="h-6 px-2 rounded-lg text-[9.5px] font-black border transition whitespace-nowrap ${cr.ability ? 'bg-amber-500/25 border-amber-400 text-amber-200 shadow-sm' : 'bg-slate-900/70 border-white/10 text-slate-400 hover:text-white'}">${cr.ability ? '✓ ' : ''}能力强</button>
+              </div>
+              <div class="flex items-center gap-1 shrink-0 flex-nowrap">
+                <button onclick="openSuggestedRotationModal()" class="h-6 px-2 rounded-lg bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-400/50 text-indigo-200 text-[9.5px] font-black whitespace-nowrap inline-flex items-center gap-1">${uiIcon('tactics', 'w-3 h-3')}<span>建议轮换</span></button>
+                <button onclick="applySmartRotationNow()" class="h-6 px-2.5 rounded-lg club-btn text-[9.5px] font-black text-white whitespace-nowrap inline-flex items-center gap-1 shadow">${uiIcon('bolt', 'w-3 h-3')}<span>一键轮换</span></button>
+              </div>
+            </div>
+
+            ${issues.xiBlocked.length ? `
+              <div class="px-2.5 py-1 rounded-xl bg-rose-950/85 border border-rose-500/70 flex items-center justify-between gap-2 shrink-0 text-[9.5px]">
+                <span class="font-black text-rose-200 truncate">⛔ 首发含 ${issues.xiBlocked.length} 名伤停球员（${issues.xiBlocked.map(x => playerName(x.p)).join('、')}），将禁止开赛！</span>
+                <button onclick="applySmartRotationNow()" class="px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 font-black shrink-0">一键替换伤停</button>
+              </div>
+            ` : (bigAlert ? `
+              <div class="px-2.5 py-1 rounded-xl bg-indigo-950/70 border border-indigo-400/35 flex items-center justify-between gap-2 shrink-0 text-[9.5px]">
+                <span class="text-indigo-200 truncate">💡 <b>助教前瞻：</b>${APP.lang === 'en' ? bigAlert.en : bigAlert.zh}</span>
+                ${bigAlert.level === 'congested' ? `<button onclick="openSuggestedRotationModal({form:true,fresh:true,ability:false})" class="px-2 py-0.5 rounded-md bg-sky-500/30 hover:bg-sky-500/45 border border-sky-400/50 text-sky-200 font-black shrink-0">低疲劳建议</button>` : ''}
+              </div>
+            ` : '')}
+
+            <div id="tactics-pitch" class="pitch-bg flex-1 min-h-0 rounded-2xl border border-emerald-400/25 relative shadow-inner">
               <div class="absolute inset-2 border border-white/40 rounded-lg pointer-events-none"></div>
               <div class="absolute left-2 right-2 top-1/2 border-t border-white/40 pointer-events-none"></div>
               <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full border border-white/40 pointer-events-none"></div>
@@ -11305,64 +12388,73 @@
                 const isSel = APP.swapIdx && APP.swapIdx.zone === 'xi' && APP.swapIdx.idx === idx;
                 const bgCol = pt[0] === 'GK' ? '#10b981' : kits.home.main;
                 const fgCol = hexDist(bgCol, '#ffffff') < 140 ? '#0f172a' : '#ffffff';
-                const unavail = !isPlayerAvailable(pl);
+                const blocked = !canPlayMatch(pl);
+                const rushed = isLateRecovery(pl) && !!pl.rushReturn;
                 const fat = getFatigueInfo(pl.fatigue);
+                const fm = getFormInfo(pl);
+                const ycWarn = (pl.suspendedMatches || 0) <= 0 && (pl.yellowCards || 0) > 0 && (pl.yellowCards % 5 === 4);
                 const statusBadge = (pl.suspendedMatches || 0) > 0
-                  ? '<span class="absolute -top-1 -right-1 w-2.5 h-3 rounded-[1px] bg-rose-500 border border-white/70"></span>'
-                  : (pl.injuredDays || 0) > 0
-                    ? `<span class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-rose-600 text-white flex items-center justify-center border border-white/70">${uiIcon('medical', 'w-2.5 h-2.5')}</span>`
-                    : (pl.yellowCards >= 4 ? '<span class="absolute -top-1 -right-1 w-2.5 h-3 rounded-[1px] bg-amber-400 border border-slate-900"></span>' : '');
+                  ? '<span class="absolute -top-1 -right-1 px-0.5 rounded-[2px] bg-rose-600 text-[7px] font-black text-white border border-white/80 leading-tight">停</span>'
+                  : rushed
+                    ? '<span class="absolute -top-1 -right-1 px-0.5 rounded-full bg-amber-400 text-[7px] font-black text-slate-950 border border-white leading-tight">🩹</span>'
+                    : (pl.injuredDays || 0) > 0
+                      ? `<span class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-rose-600 text-white flex items-center justify-center border border-white/80">${uiIcon('medical', 'w-2.5 h-2.5')}</span>`
+                      : (ycWarn ? '<span class="absolute -top-1 -right-1 px-0.5 rounded-[2px] bg-amber-400 text-[7px] font-black text-slate-950 border border-slate-900 leading-tight">4</span>' : '');
                 const fatTextCls = fat.val >= 80 ? 'text-rose-300' : (fat.val >= 60 ? 'text-amber-300' : (fat.val >= 35 ? 'text-sky-300' : 'text-emerald-300'));
                 return `
                   <div id="pitch-tok-${idx}" onpointerdown="startPitchDrag(event, ${idx})" style="left:${pt[1]}%;top:${Math.min(89, Math.max(11, pt[2]))}%" class="pitch-token flex flex-col items-center">
-                    <div class="squad-tok-circle relative w-8 h-8 lg:w-9 lg:h-9 rounded-full flex flex-col items-center justify-center shadow-lg border-2 ${isSel ? 'ring-4 ring-amber-400 scale-110' : ''} ${unavail ? 'opacity-65 ring-2 ring-rose-500' : fat.ringCls}" style="background:${bgCol};border-color:${pt[0] === 'GK' ? '#fff' : kits.home.trim}">
+                    <div class="squad-tok-circle relative w-8 h-8 lg:w-9 lg:h-9 rounded-full flex flex-col items-center justify-center shadow-lg border-2 ${isSel ? 'ring-4 ring-amber-400 scale-110' : ''} ${blocked ? 'opacity-65 ring-2 ring-rose-500 animate-pulse' : rushed ? 'ring-2 ring-amber-400' : fat.ringCls}" style="background:${bgCol};border-color:${pt[0] === 'GK' ? '#fff' : kits.home.trim}">
                       <span class="squad-tok-pos text-[7.5px] font-black leading-none" style="color:${fgCol}">${pt[0]}</span>
                       <span class="squad-tok-ovr text-[10.5px] font-black leading-tight" style="color:${fgCol}">${pl.ovr}</span>
                       ${statusBadge}
+                      <span class="absolute -bottom-1 -left-1 px-0.5 rounded bg-slate-950/90 text-[7px] font-black leading-none border border-white/15 ${fm.textCls}">${fm.arrow}</span>
                     </div>
-                    <button onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();openPlayerModal('${myClub.id}','${pl.id}')" class="squad-tok-name mt-0.5 px-1.5 py-0.5 rounded bg-slate-950/92 hover:bg-amber-400 hover:text-slate-950 text-[8.5px] font-bold text-white whitespace-nowrap border border-white/15 leading-none inline-flex items-center gap-1"><span class="max-w-[56px] truncate">${playerName(pl)}</span><span class="font-black ${fatTextCls}">疲${fat.val}%</span></button>
+                    <button onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();openPlayerModal('${myClub.id}','${pl.id}')" class="squad-tok-name mt-0.5 px-1.5 py-0.5 rounded bg-slate-950/92 hover:bg-amber-400 hover:text-slate-950 text-[8.5px] font-bold text-white whitespace-nowrap border border-white/15 leading-none inline-flex items-center gap-1"><span class="max-w-[54px] truncate">${playerName(pl)}</span><span class="font-black ${fatTextCls}">疲${fat.val}%</span></button>
                     <div class="squad-tok-stam w-9 h-1 bg-slate-900 rounded-full overflow-hidden mt-0.5"><div class="h-full ${(pl.stamina || 90) > 70 ? 'bg-emerald-400' : 'bg-amber-400'}" style="width:${pl.stamina || 90}%"></div></div>
                   </div>`;
               }).join('')}
             </div>
           </div>
 
-          <!-- Right 5 cols: Scrollable Bench & Discipline/Injury/Fatigue Status -->
-          <div class="col-span-5 h-full glass-card rounded-2xl flex flex-col overflow-hidden" data-tip="squad">
-            <div class="px-2.5 py-1.5 border-b border-white/10 flex items-center justify-between shrink-0 bg-slate-900/70">
-              <div class="font-extrabold text-xs text-white">${t('bench')} (${benchIndices.length})</div>
-              <span class="text-[9.5px] text-slate-400">${APP.lang === 'en' ? 'Tap 2 to swap · Fatigue tracked' : '点选互换 · 绿充沛/黄过劳/红透支'}</span>
+          <!-- Right 5 cols: Split Matchday Bench (Max 14) vs Rotation / Reserves Pool -->
+          <div class="col-span-5 h-full glass-card rounded-2xl flex flex-col overflow-hidden border border-white/12" data-tip="squad">
+            <!-- Segmented Bench / Reserves Header -->
+            <div class="p-1.5 border-b border-white/10 bg-slate-950/75 shrink-0 space-y-1">
+              <div class="grid grid-cols-2 gap-1 bg-slate-900/90 p-0.5 rounded-xl border border-white/10">
+                <button onclick="APP.squadRightTab='bench';render()" class="py-1 px-2 rounded-lg text-[10.5px] font-black transition flex items-center justify-center gap-1 ${rightTab === 'bench' ? 'club-btn text-white shadow' : 'text-slate-400 hover:text-white'}">
+                  <span>替补席</span>
+                  <span class="px-1 rounded text-[9px] ${benchIndices.length >= MAX_BENCH_SIZE ? 'bg-amber-400/25 text-amber-200' : 'bg-white/15 text-white'}">${benchIndices.length}/${MAX_BENCH_SIZE}</span>
+                  ${unavailBenchCnt > 0 ? `<span class="w-2 h-2 rounded-full bg-rose-500"></span>` : ''}
+                </button>
+                <button onclick="APP.squadRightTab='reserves';render()" class="py-1 px-2 rounded-lg text-[10.5px] font-black transition flex items-center justify-center gap-1 ${rightTab === 'reserves' ? 'club-btn text-white shadow' : 'text-slate-400 hover:text-white'}">
+                  <span>轮换席</span>
+                  <span class="px-1 rounded text-[9px] bg-white/15">${reserveIndices.length}</span>
+                  ${unavailReserveCnt > 0 ? `<span class="px-1 rounded text-[8.5px] bg-rose-500/35 text-rose-200">伤停${unavailReserveCnt}</span>` : ''}
+                </button>
+              </div>
+              <div class="flex items-center justify-between px-1 text-[9px] text-slate-400">
+                <span>${rightTab === 'bench' ? '比赛日可换人名单（最多14人）· 点选可与首发/轮换互换' : '未进比赛日大名单 · 康复末期(1-3天)可开启带伤出战'}</span>
+                ${rightTab === 'bench' && unavailBenchCnt > 0 ? `<button onclick="applySmartRotationNow()" class="text-rose-300 hover:text-rose-200 font-black underline shrink-0 ml-1">移出伤停</button>` : ''}
+              </div>
             </div>
+
+            <!-- Scrollable List Body -->
             <div class="flex-1 min-h-0 overflow-y-auto scroll-thin p-1.5 space-y-1">
-              ${benchIndices.map(rIdx => {
-                const p = myClub.roster[rIdx];
-                const isSel = APP.swapIdx && APP.swapIdx.zone === 'bench' && APP.swapIdx.idx === rIdx;
-                const susp = p.suspendedMatches || 0;
-                const inj = p.injuredDays || 0;
-                const ycs = p.yellowCards || 0;
-                const fat = getFatigueInfo(p.fatigue);
-                return `
-                  <div onclick="handlePlayerSwapClick('bench', ${rIdx})" class="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-xl cursor-pointer transition border ${isSel ? 'bg-amber-500/20 border-amber-400' : (susp || inj) ? 'bg-rose-500/8 border-rose-500/25 opacity-80' : 'bg-white/5 hover:bg-white/10 border-white/5'}">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 font-bold text-[9.5px] w-8 text-center shrink-0">${p.pos}</span>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-1">
-                          <button onclick="event.stopPropagation();openPlayerModal('${myClub.id}','${p.id}')" class="text-[11.5px] font-bold text-white hover:text-amber-300 hover:underline truncate max-w-[100px] text-left">${playerName(p)}</button>
-                          <span class="px-1 rounded border text-[8.5px] font-black shrink-0 ${fat.badgeCls}">疲${fat.val}% ${fat.zh}</span>
-                          ${p.legacyHeir ? `<span class="px-1 rounded bg-amber-400/20 text-amber-300 text-[8.5px] font-black shrink-0">衣钵</span>` : ''}
-                          ${susp ? `<span class="px-1 rounded bg-rose-500/25 text-rose-300 text-[9px] font-black shrink-0">停${susp}场</span>` : ''}
-                          ${inj ? `<span class="px-1 rounded bg-rose-500/25 text-rose-200 text-[9px] font-black shrink-0">伤${inj}天</span>` : ''}
-                          ${!susp && ycs > 0 ? `<span class="px-1 rounded bg-amber-400/20 text-amber-300 text-[8.5px] font-bold shrink-0">黄×${ycs}</span>` : ''}
-                        </div>
-                        <div class="text-[9.5px] text-slate-400 truncate">${p.age}岁 · 体能 ${p.stamina || 90}% · €${p.value}M</div>
-                      </div>
-                    </div>
-                    <div class="text-right shrink-0">
-                      <div class="text-xs font-black text-amber-300">${p.ovr}<span class="text-[9.5px] text-slate-400 font-normal">/${p.pot}</span></div>
-                      <div class="text-[9.5px] text-emerald-400">${p.goals || 0}G ${p.assists || 0}A</div>
-                    </div>
-                  </div>`;
-              }).join('')}
+              ${rightTab === 'bench' ? (
+                benchIndices.length
+                  ? benchIndices.map(rIdx => renderRosterCard(rIdx, 'bench')).join('')
+                  : `<div class="text-center py-6 text-xs text-slate-400">替补席暂无球员，请从「轮换席」点击 ↑替补 编入或点击「一键轮换」</div>`
+              ) : `
+                ${healthyReserves.length ? `
+                  <div class="px-1 pt-0.5 text-[9px] font-black text-sky-300 uppercase tracking-wider">健康轮换球员 (${healthyReserves.length})</div>
+                  ${healthyReserves.map(rIdx => renderRosterCard(rIdx, 'reserves')).join('')}
+                ` : ''}
+                ${unavailReserves.length ? `
+                  <div class="px-1 pt-2 text-[9px] font-black text-rose-300 uppercase tracking-wider">伤停 / 停赛区 (${unavailReserves.length}) · 禁止参赛（康复末期可强制带伤）</div>
+                  ${unavailReserves.map(rIdx => renderRosterCard(rIdx, 'reserves')).join('')}
+                ` : ''}
+                ${!reserveIndices.length ? `<div class="text-center py-6 text-xs text-slate-400">全部非首发球员均已编入 14 人替补席</div>` : ''}
+              `}
             </div>
           </div>
         </div>
@@ -11507,6 +12599,92 @@
           ${renderCol('🧤 ' + t('cleanSheets') + ' (GK)', 'text-emerald-300', cs, 'cleanSheets')}
           ${renderCol('⭐ ' + (APP.lang === 'en' ? 'Avg Rating' : '场均评分'), 'text-violet-300', rt, 'avgRating')}
         </div>`;
+      }
+      if (innerTab === 'discipline') {
+        const compClubs = Object.values(c.clubs).filter(cl => {
+          if (['UCL', 'UEL', 'UECL'].includes(compId)) return cl.euroComp === compId;
+          if (compId === 'ACLE') return (c.aclePool || []).includes(cl.id);
+          if (compId === 'CWC') return (c.cwcPool || []).includes(cl.id);
+          return cl.leagueId === compId;
+        });
+        const allEntries = [];
+        compClubs.forEach(cl => (cl.roster || []).forEach(p => allEntries.push({ club: cl, p })));
+        const injuredList = allEntries.filter(x => (x.p.injuredDays || 0) > 0)
+          .sort((a, b) => (b.p.injuredDays || 0) - (a.p.injuredDays || 0) || (b.p.ovr || 70) - (a.p.ovr || 70)).slice(0, 30);
+        const cardList = allEntries.filter(x => (x.p.redCards || 0) > 0 || (x.p.yellowCards || 0) > 0 || (x.p.suspendedMatches || 0) > 0)
+          .sort((a, b) => ((b.p.suspendedMatches || 0) * 6 + (b.p.redCards || 0) * 4 + (b.p.yellowCards || 0)) - ((a.p.suspendedMatches || 0) * 6 + (a.p.redCards || 0) * 4 + (a.p.yellowCards || 0))).slice(0, 30);
+        const clubAttr = compClubs.map(cl => {
+          const xiPls = (cl.xi || []).map(i => cl.roster[i]).filter(Boolean);
+          const avgFat = xiPls.length ? Math.round(xiPls.reduce((s, p) => s + (p.fatigue || 0), 0) / xiPls.length) : 0;
+          const injCnt = (cl.roster || []).filter(p => (p.injuredDays || 0) > 0).length;
+          const suspCnt = (cl.roster || []).filter(p => (p.suspendedMatches || 0) > 0).length;
+          const cardsTot = (cl.roster || []).reduce((s, p) => s + (p.yellowCards || 0) + (p.redCards || 0) * 2, 0);
+          return { club: cl, avgFat, injCnt, suspCnt, cardsTot };
+        }).sort((a, b) => (b.injCnt + b.suspCnt) - (a.injCnt + a.suspCnt) || b.avgFat - a.avgFat || b.cardsTot - a.cardsTot);
+
+        return `
+          <div class="h-full grid grid-cols-3 gap-2 overflow-hidden">
+            <div class="glass-card rounded-xl p-2 flex flex-col overflow-hidden">
+              <div class="text-[11px] font-black text-rose-300 mb-1.5 shrink-0 flex items-center justify-between">
+                <span>🏥 联赛伤病报告</span>
+                <span class="text-[9px] text-slate-400">共 ${injuredList.length} 人伤缺</span>
+              </div>
+              <div class="overflow-y-auto scroll-thin flex-1 space-y-1">
+                ${injuredList.length ? injuredList.map(({ club, p }) => `
+                  <div onclick="openPlayerModal('${club.id}','${p.id}')" class="cursor-pointer hover:bg-white/10 flex items-center gap-1.5 text-[10px] px-1.5 py-1 rounded-lg bg-rose-500/8 border border-rose-500/20">
+                    ${renderCrest(club, 15, false)}
+                    <div class="flex-1 min-w-0">
+                      <div class="font-bold text-white truncate">${playerName(p)} <span class="text-amber-300 text-[9px]">${p.ovr}</span></div>
+                      <div class="text-[8.5px] text-slate-400 truncate">${clubName(club)} · ${p.injuryType || '拉伤'}</div>
+                    </div>
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-black shrink-0 ${p.injuredDays <= 3 ? 'bg-amber-500/25 text-amber-200' : 'bg-rose-500/25 text-rose-200'}">${p.injuredDays}天${p.injuredDays <= 3 ? '·末期' : ''}</span>
+                  </div>`).join('') : `<div class="text-[10.5px] text-slate-500 text-center py-8">本赛事目前无在伤球员（比赛推进后实时更新）</div>`}
+              </div>
+            </div>
+
+            <div class="glass-card rounded-xl p-2 flex flex-col overflow-hidden">
+              <div class="text-[11px] font-black text-amber-300 mb-1.5 shrink-0 flex items-center justify-between">
+                <span>🟨🟥 红黄牌与停赛榜</span>
+                <span class="text-[9px] text-slate-400">全队同规则实时统计</span>
+              </div>
+              <div class="overflow-y-auto scroll-thin flex-1 space-y-1">
+                ${cardList.length ? cardList.map(({ club, p }) => `
+                  <div onclick="openPlayerModal('${club.id}','${p.id}')" class="cursor-pointer hover:bg-white/10 flex items-center gap-1.5 text-[10px] px-1.5 py-1 rounded-lg bg-white/5 border border-white/8">
+                    ${renderCrest(club, 15, false)}
+                    <div class="flex-1 min-w-0">
+                      <div class="font-bold text-white truncate">${playerName(p)}</div>
+                      <div class="text-[8.5px] text-slate-400 truncate">${clubName(club)} · ${p.pos}</div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0 text-[9px] font-black">
+                      ${(p.suspendedMatches || 0) > 0 ? `<span class="px-1 rounded bg-rose-600/80 text-white">停${p.suspendedMatches}场</span>` : ''}
+                      ${(p.yellowCards || 0) > 0 ? `<span class="px-1 rounded bg-amber-400/25 text-amber-200">黄${p.yellowCards}</span>` : ''}
+                      ${(p.redCards || 0) > 0 ? `<span class="px-1 rounded bg-rose-500/30 text-rose-200">红${p.redCards}</span>` : ''}
+                    </div>
+                  </div>`).join('') : `<div class="text-[10.5px] text-slate-500 text-center py-8">开赛后实时记录各队红黄牌与停赛</div>`}
+              </div>
+            </div>
+
+            <div class="glass-card rounded-xl p-2 flex flex-col overflow-hidden">
+              <div class="text-[11px] font-black text-sky-300 mb-1.5 shrink-0 flex items-center justify-between">
+                <span>⚡ 各队伤停与疲劳监控</span>
+                <span class="text-[9px] text-slate-400">${clubAttr.length} 支球队</span>
+              </div>
+              <div class="overflow-y-auto scroll-thin flex-1 space-y-1">
+                ${clubAttr.map(row => {
+                  const fat = getFatigueInfo(row.avgFat);
+                  const isMe = row.club.id === c.myClubId;
+                  return `
+                    <div onclick="openClubModal('${row.club.id}')" class="cursor-pointer hover:bg-white/10 flex items-center gap-1.5 text-[10px] px-1.5 py-1 rounded-lg ${isMe ? 'bg-amber-500/15 border border-amber-400/40' : 'bg-white/5 border border-white/5'}">
+                      ${renderCrest(row.club, 15, false)}
+                      <span class="flex-1 font-bold ${isMe ? 'text-amber-200' : 'text-white'} truncate">${clubName(row.club)}</span>
+                      <span class="px-1 rounded border text-[8.5px] font-black ${fat.badgeCls}">疲${row.avgFat}%</span>
+                      <span class="text-[9px] font-bold ${row.injCnt ? 'text-rose-300' : 'text-slate-500'}">伤${row.injCnt}</span>
+                      <span class="text-[9px] font-bold ${row.suspCnt ? 'text-amber-300' : 'text-slate-500'}">停${row.suspCnt}</span>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>`;
       }
 
       const tbl = computeStandings(compId);
@@ -11881,6 +13059,7 @@
                   <button onclick="APP.myCompInner='table';render()" class="px-2 py-0.5 rounded text-[10.5px] font-bold ${APP.myCompInner === 'table' ? 'bg-white/15 text-white' : 'text-slate-400'}">${t('leagueTable')}</button>
                   <button onclick="APP.myCompInner='rounds';render()" class="px-2 py-0.5 rounded text-[10.5px] font-bold ${APP.myCompInner === 'rounds' ? 'bg-white/15 text-white' : 'text-slate-400'}">${t('matchRounds')}</button>
                   <button onclick="APP.myCompInner='scorers';render()" class="px-2 py-0.5 rounded text-[10.5px] font-bold ${APP.myCompInner === 'scorers' ? 'bg-white/15 text-white' : 'text-slate-400'}">${APP.lang === 'en' ? 'Stats' : '球员榜'}</button>
+                  <button onclick="APP.myCompInner='discipline';render()" class="px-2 py-0.5 rounded text-[10.5px] font-bold ${APP.myCompInner === 'discipline' ? 'bg-rose-500/25 text-rose-200' : 'text-slate-400'}">${APP.lang === 'en' ? 'Inj/Cards' : '伤停/纪律'}</button>
                 </div>` : ''}
               ${todayDraw ? `<button onclick="launchDrawCeremony('${todayDraw.id}')" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10.5px] font-black animate-pulse">🎱 ${t('enterDraw')}</button>` : ''}
             </div>
@@ -11922,6 +13101,7 @@
                 <button onclick="APP.otherCompInner='table';render()" class="px-2 py-0.5 rounded text-[10.5px] font-bold ${APP.otherCompInner === 'table' ? 'bg-white/15 text-white' : 'text-slate-400'}">${t('leagueTable')}</button>
                 <button onclick="APP.otherCompInner='rounds';render()" class="px-2 py-0.5 rounded text-[10.5px] font-bold ${APP.otherCompInner === 'rounds' ? 'bg-white/15 text-white' : 'text-slate-400'}">${t('matchRounds')}</button>
                 <button onclick="APP.otherCompInner='scorers';render()" class="px-2 py-0.5 rounded text-[10.5px] font-bold ${APP.otherCompInner === 'scorers' ? 'bg-white/15 text-white' : 'text-slate-400'}">${APP.lang === 'en' ? 'Stats' : '球员榜'}</button>
+                <button onclick="APP.otherCompInner='discipline';render()" class="px-2 py-0.5 rounded text-[10.5px] font-bold ${APP.otherCompInner === 'discipline' ? 'bg-rose-500/25 text-rose-200' : 'text-slate-400'}">${APP.lang === 'en' ? 'Inj/Cards' : '伤停/纪律'}</button>
                 <button onclick="APP.otherCompInner='awards';render()" class="px-2 py-0.5 rounded text-[10.5px] font-bold ${APP.otherCompInner === 'awards' ? 'bg-emerald-500/25 text-emerald-300' : 'text-slate-400'}">🏅 奖项</button>
                 <button onclick="APP.otherCompInner='order';render()" class="px-2 py-0.5 rounded text-[10.5px] font-bold ${APP.otherCompInner === 'order' ? 'bg-amber-500/25 text-amber-300' : 'text-slate-400'}">📊 秩序榜</button>
               </div>
@@ -12370,8 +13550,10 @@
       const myPitchArr = myIsHome ? lm.hPlayers : lm.aPlayers;
       const coords = (myClub.customCoords && myClub.customCoords.length === 11) ? myClub.customCoords : (FORMATIONS[myClub.formation] || FORMATIONS['4-3-3']);
       const mm = Math.floor(lm.clockSec / 60), ss = Math.floor(lm.clockSec % 60);
-      const benchIndices = myClub.roster.map((_, i) => i).filter(i => !myClub.xi.includes(i));
+      const split = normalizeClubSquadSplit(myClub);
+      const benchIndices = split.bench;
       const remSubs = Math.max(0, lm.maxSubs - lm.subsUsed);
+      const aiRemSubs = Math.max(0, lm.maxSubs - (lm.aiSubsUsed || 0));
       const remWins = Math.max(0, lm.maxWindows - lm.subWindowsUsed);
       const aggH = lm.firstLeg ? lm.hs + (lm.firstLeg.as || 0) : null;
       const aggA = lm.firstLeg ? lm.as + (lm.firstLeg.hs || 0) : null;
@@ -12379,7 +13561,7 @@
 
       return `
         <div class="w-full h-full flex flex-col p-2 gap-1.5 overflow-hidden bg-[#050912]">
-          <!-- Compact Broadcast Scoreboard with Cards, Aggregate Score & Sub Quotas -->
+          <!-- Compact Broadcast Scoreboard with Cards, Aggregate Score & Symmetric Sub Quotas -->
           <div class="glass rounded-xl px-3 py-1.5 shrink-0" data-tip="discipline">
             <div class="flex items-center justify-between gap-2">
               <!-- Home Side -->
@@ -12393,7 +13575,9 @@
                   <div class="flex items-center gap-1.5 text-[9.5px] text-slate-400">
                     <span class="w-2 h-2 rounded-full shrink-0" style="background:${lm.kits.home.main}"></span>
                     <span>${lm.hc.formation}</span>
-                    ${myIsHome ? `<span class="text-sky-300 font-bold" data-tip="live_subs">换人 ${remSubs}/${lm.maxSubs} · 窗 ${remWins}/${lm.maxWindows}</span>` : ''}
+                    ${myIsHome
+                      ? `<span class="text-sky-300 font-bold" data-tip="live_subs">换人 ${remSubs}/${lm.maxSubs} · 窗 ${remWins}/${lm.maxWindows}</span>`
+                      : `<span class="text-slate-400 font-bold">余换 ${aiRemSubs}/${lm.maxSubs}</span>`}
                   </div>
                 </div>
               </div>
@@ -12416,7 +13600,9 @@
                     <span class="font-black text-xs lg:text-sm text-white truncate">${clubName(lm.ac)}</span>
                   </div>
                   <div class="flex items-center justify-end gap-1.5 text-[9.5px] text-slate-400">
-                    ${!myIsHome ? `<span class="text-sky-300 font-bold" data-tip="live_subs">换人 ${remSubs}/${lm.maxSubs} · 窗 ${remWins}/${lm.maxWindows}</span>` : ''}
+                    ${!myIsHome
+                      ? `<span class="text-sky-300 font-bold" data-tip="live_subs">换人 ${remSubs}/${lm.maxSubs} · 窗 ${remWins}/${lm.maxWindows}</span>`
+                      : `<span class="text-slate-400 font-bold">余换 ${aiRemSubs}/${lm.maxSubs}</span>`}
                     <span>${lm.ac.formation}</span>
                     <span class="w-2 h-2 rounded-full shrink-0" style="background:${lm.kits.away.main}"></span>
                   </div>
@@ -12494,16 +13680,20 @@
                       }).join('')}
                     </div>
                     <div class="col-span-5 glass-card rounded-xl p-1.5 flex flex-col overflow-hidden">
-                      <div class="text-[10px] font-extrabold text-sky-300 px-1 pb-1 shrink-0">替补席 (${benchIndices.length})</div>
+                      <div class="text-[10px] font-extrabold text-sky-300 px-1 pb-1 shrink-0">比赛日替补席 (${benchIndices.length}/${MAX_BENCH_SIZE})</div>
                       <div class="flex-1 min-h-0 overflow-y-auto scroll-thin space-y-1">
                         ${benchIndices.map(rIdx => {
                           const p = myClub.roster[rIdx];
-                          const avail = isPlayerAvailable(p);
+                          if (!p) return '';
+                          const avail = canPlayMatch(p);
+                          const rushed = isLateRecovery(p) && !!p.rushReturn;
                           const isIn = lm.subInBenchIdx === rIdx;
                           const fat = getFatigueInfo(p.fatigue);
-                          return `<button onclick="selectLiveSubIn(${rIdx})" ${!avail ? 'disabled' : ''} class="w-full flex items-center justify-between gap-1 px-2 py-1 rounded-lg text-left text-[10px] border transition ${isIn ? 'bg-emerald-500/25 border-emerald-400 text-white' : !avail ? 'opacity-40 bg-rose-500/10 border-rose-500/20' : 'bg-white/5 hover:bg-white/12 border-white/5 text-slate-200'}">
+                          const fm = getFormInfo(p);
+                          return `<button onclick="selectLiveSubIn(${rIdx})" ${!avail ? 'disabled' : ''} class="w-full flex items-center justify-between gap-1 px-2 py-1 rounded-lg text-left text-[10px] border transition ${isIn ? 'bg-emerald-500/25 border-emerald-400 text-white' : !avail ? 'opacity-40 bg-rose-500/15 border-rose-500/35 cursor-not-allowed' : rushed ? 'bg-amber-500/15 border-amber-400/50 text-amber-100' : 'bg-white/5 hover:bg-white/12 border-white/5 text-slate-200'}">
                             <span class="font-bold text-sky-300 w-7 shrink-0">${p.pos}</span>
-                            <span class="flex-1 truncate font-bold">${playerName(p)}</span>
+                            <span class="flex-1 truncate font-bold">${!avail ? ((p.suspendedMatches || 0) > 0 ? '[停]' : '[伤]') : (rushed ? '🩹' : '')}${playerName(p)}</span>
+                            <span class="px-1 rounded border text-[7.5px] font-black shrink-0 ${fm.badgeCls}">${fm.arrow}</span>
                             <span class="px-1 rounded border text-[8px] font-black shrink-0 ${fat.badgeCls}">疲${fat.val}%</span>
                             <span class="font-black text-amber-300 shrink-0">${p.ovr}</span>
                           </button>`;
