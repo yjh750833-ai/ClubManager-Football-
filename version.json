@@ -1,25 +1,22 @@
 {
-  "version": "5.0.1",
-  "versionCode": 7,
+  "version": "6.0.0",
+  "versionCode": 8,
   "releasedAt": "2026-12-27",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "修复覆盖安装新版 APK 后仍可能被旧版 OTA 缓存/WebView 缓存顶掉的问题：MainActivity 自动比对版本号并清理过期旧包；GitHub 同步开启带版本号直链 APK 发布（无需解压 zip）",
-    "FM 广播级 3D 战术圆盘球员模型与真实足球战术 AI：彻底告别呆板小人与机械往复跑位，重构后场出球、边后卫套上、斜长传转移、下底倒三角、高速防反、区域防线压缩与防扎堆算法",
-    "零闪屏 3D 玻璃签缸抽签仪式重做：独立持久化 Canvas 杜绝闪屏，连续逐组自动抽签，右上角精简为「倍速切换 (1x/2x/4x)」+「结束抽签」（一键完整揭晓最终对阵表后再确认）",
-    "128 支 FIFA 真实国家队全生态系统：补齐 123+ 官方足协真队徽、各国氛围主色与世界杯夺冠动态加星（西班牙同步 2026 夺冠 2★）；完整对接 FIFA 国际赛历、欧国联/洲际杯/欧洲杯/世界杯、兼职期间界面自动切国家队氛围底色，及专属 23+10 大名单智能征召（支持重伤赛前递补与超巨轻伤优先策略）",
-    "全球俱乐部队徽 100% 补全（587 家真实官方队徽）并大幅扩充次级与南美联赛：新增中甲、J2、K2、荷乙、葡甲（均含真实升降级）以及巴甲、阿甲联赛",
-    "主帅合同最低任期锁（90 天或 10 场内禁止刚入职立即辞职/跳槽；满任期后赛季中辞职附带 45 天冷却与声望/忠诚度扣分）；彻底修复赛季中跨国跳槽（如切尔西→塞维利亚）导致国王杯显示未抽签的缺陷",
-    "日历与赛程表全面植入 29 项官方赛事标志底纹水印（欧冠/西甲/英超/德甲/意甲/国王杯/世界杯等）并彻底修复抽签日显示英文代码的问题",
-    "转会市场顶部标签与筛选栏永久固定不随滚动消失；启动/首次交互自动强制全屏横屏并全面移除所有多余“全屏”按钮；商业赞助升级为速卖通、比亚迪、红牛、华为、腾讯、安联、Spotify、阿联酋航空等 13 家现实海内外企业"
+    "全新豪华深蓝鎏金足球徽章应用图标：完整覆盖 Android 全 5 套 mipmap 分辨率（含圆形图标）及网页端 Favicon",
+    "全新实时合成 Web Audio 球场音效引擎：内置开场哨、犯规哨、越位双哨、终场三长哨、传球、射门、神扑、进球全场欢呼、红黄牌、抽签金球弹出/揭晓、签约及按钮反馈音效，支持设置中一键开关、音量滑块调节与即时试听",
+    "比赛动画新增 FIFA 第 11 条越位规则与广播级动画进化：精准判定向前传球瞬间的越位站位，触发边裁举旗 + 球场 VAR 红蓝虚线越位线 + 越位双哨 + 间接任意球（严格禁直接射门）及统计栏「越位」数据；优化跨队防重叠分离、丝滑朝向插值与避让足球的球员名牌",
+    "临场换人调阵面板全面升级并实时双向同步主阵容：支持比赛 0.15x 极慢动作下切换 12 种基础阵型、自由拖拽站位变阵、点选两名场上球员 0 换人名额互换位置，所有阵型与换位改动即时同步保存至外部球队主阵容",
+    "全新球员疲劳度系统（0%–100%）与清晰可视化标识：首发/加时/老将累积比赛疲劳（受运动科学中心等级缓解），替补与日常休息逐日恢复；过劳（≥60%）与透支（≥80%）将真实降低比赛表现、加快体能消耗并显著提高受伤风险；在首发球场头像、替补席列表、顶部均值警告栏、临场换人面板及球员详情中清晰标示",
+    "全库队徽深度严格核验（零误配/零凑数）：彻底清除所有串图、球衣图、国旗误植及重复通用图标，经 Wikipedia Infobox 官方徽标字段严格核验，保留 531 支俱乐部（171 支核心俱乐部 100% 实图）与 81 支国家队权威官方队徽，其余均优雅回退至俱乐部专属配色盾徽"
   ],
   "changelogEn": [
-    "FM Broadcast-Grade 3D Tactical Discs & Authentic Football AI: Replaced clunky avatars and repetitive motion with beveled 3D tactical discs, directional chevrons, buildup/progression/wing-cutback/counter-attack phases, zonal defensive compactness, and anti-clumping separation",
-    "Zero-Flicker 3D Glass Bowl Draw Ceremony: Persistent canvas architecture eliminates screen flicker; continuous one-by-one draw with top-right controls streamlined to Speed (1x/2x/4x) and Finish Draw (instant full bracket reveal)",
-    "128 FIFA National Teams Ecosystem: 123+ real official federation crests, national atmosphere themes (auto-applied to Career UI during active international windows), dynamic World Cup stars (Spain starts at 2★ after 2026), official FIFA calendar & tournaments, and dedicated 23+10 squad selection with smart minor/major injury handling and automatic standby replacement",
-    "100% Real Official Club Crests (587 clubs) + 7 Expansion Leagues: Added China League One, J2, K2, Eerste Divisie, Liga Portugal 2 (all with real promotion/relegation), Brasileirão Série A, and Liga Profesional Argentina",
-    "Minimum Tenure Resign Lock (90 days / 10 matches anti-hopping guard; 45-day mid-season breach penalty) and complete fix for mid-season cross-country domestic cup hydration (e.g. Copa del Rey)",
-    "29 Official Competition Logo Watermarks embedded into Monthly Calendar cells and Schedule cards, with fully localized draw titles (zero raw draw IDs)",
-    "Pinned Transfer Market filter bar, automatic fullscreen landscape on launch/first gesture with all redundant Fullscreen buttons removed, and 13 real-world global & Chinese corporate sponsors"
+    "Brand-New Luxury Navy & Gold Football Shield App Icon installed across all 5 Android mipmap densities (square + round) and embedded web favicon",
+    "Procedural Broadcast Web Audio SFX Engine: kickoff/foul/offside/full-time whistles, pass/shot/save/goal stadium roars, cards, draw pops & reveals, transfer signing chimes, and tactile UI clicks, with Settings toggle, volume slider, and audio test button",
+    "FIFA Law 11 Offside Rule & Match Animation Polish: accurate open-play forward-pass offside detection, raised assistant referee flag, broadcast VAR dashed offside lines, indirect free kick enforcement, Offsides stat row, cross-team anti-clumping separation, smooth angle interpolation, and ball-avoiding name pills",
+    "Upgraded Live Substitution & Tactics Overlay Synced to External Squad: switch preset formations, drag pitch tokens freely, and swap two on-pitch players (0 subs used) — every tactical change immediately syncs and persists to your main Squad outside the match",
+    "Player Fatigue System (0–100%) with Explicit Squad Indicators: accumulates from matches/ET/age (mitigated by Sports Science), recovers daily & on bench, impacts match OVR/stamina burn/injury risk, and displays clear color-coded fatigue badges on Squad pitch tokens, bench rows, toolbar alerts, Live Sub overlay, and Player Modal",
+    "Deep Strict Crest Audit & Verification (Zero Random/Fake Crests): purged all mismatched duplicates, kit icons, and flags; strictly verified 531 authentic club crests (100% of 171 core clubs) and 81 official FIFA federation badges from authoritative Wikipedia Infobox sources"
   ]
 }
