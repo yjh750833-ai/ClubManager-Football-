@@ -62,7 +62,7 @@ public class MainActivity extends AppCompatActivity {
         ws.setUseWideViewPort(true);
         ws.setLoadWithOverviewMode(true);
         ws.setMediaPlaybackRequiresUserGesture(false);
-        ws.setCacheMode(WebSettings.LOAD_DEFAULT);
+        ws.setCacheMode(WebSettings.LOAD_NO_CACHE);
 
         webView.addJavascriptInterface(new ClubManagerBridge(), "ClubManagerNative");
 
@@ -109,13 +109,63 @@ public class MainActivity extends AppCompatActivity {
         return new File(dir, "index.html");
     }
 
-    private void loadGameEntry() {
-        File ota = getOtaIndexFile();
-        if (ota.exists() && ota.length() > 100000) {
-            webView.loadUrl("file://" + ota.getAbsolutePath());
-        } else {
-            webView.loadUrl("file:///android_asset/index.html");
+    private long getInstalledVersionCode() {
+        try {
+            android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                return pi.getLongVersionCode();
+            }
+            return pi.versionCode;
+        } catch (Exception e) {
+            return 0;
         }
+    }
+
+    private long readOtaVersionCode(File ota) {
+        if (ota == null || !ota.exists()) return -1;
+        try (java.io.BufferedReader br = new java.io.BufferedReader(
+                new java.io.InputStreamReader(new java.io.FileInputStream(ota), StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                int idx = line.indexOf("APP_VERSION_CODE");
+                if (idx >= 0) {
+                    int eq = line.indexOf('=', idx);
+                    if (eq >= 0) {
+                        String tail = line.substring(eq + 1).replaceAll("[^0-9]", "");
+                        if (!tail.isEmpty()) return Long.parseLong(tail);
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return 0;
+    }
+
+    private void loadGameEntry() {
+        long apkVer = getInstalledVersionCode();
+        android.content.SharedPreferences prefs = getSharedPreferences("club_manager_meta", MODE_PRIVATE);
+        long lastApkVer = prefs.getLong("last_apk_version_code", -1);
+        File ota = getOtaIndexFile();
+
+        // Whenever a newer APK is installed over an old one, purge any stale OTA bundle & WebView cache!
+        if (apkVer > 0 && apkVer != lastApkVer) {
+            if (ota.exists()) ota.delete();
+            webView.clearCache(true);
+            prefs.edit().putLong("last_apk_version_code", apkVer).apply();
+        }
+
+        // Only load OTA bundle if its embedded APP_VERSION_CODE is STRICTLY newer than the installed APK!
+        if (ota.exists() && ota.length() > 100000) {
+            long otaVer = readOtaVersionCode(ota);
+            if (otaVer > apkVer) {
+                webView.loadUrl("file://" + ota.getAbsolutePath());
+                return;
+            } else {
+                ota.delete();
+                webView.clearCache(true);
+            }
+        }
+        webView.loadUrl("file:///android_asset/index.html");
     }
 
     @Override

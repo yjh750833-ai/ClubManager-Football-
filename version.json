@@ -1,9 +1,10 @@
 {
-  "version": "5.0.0",
-  "versionCode": 6,
+  "version": "5.0.1",
+  "versionCode": 7,
   "releasedAt": "2026-12-27",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
+    "修复覆盖安装新版 APK 后仍可能被旧版 OTA 缓存/WebView 缓存顶掉的问题：MainActivity 自动比对版本号并清理过期旧包；GitHub 同步开启带版本号直链 APK 发布（无需解压 zip）",
     "FM 广播级 3D 战术圆盘球员模型与真实足球战术 AI：彻底告别呆板小人与机械往复跑位，重构后场出球、边后卫套上、斜长传转移、下底倒三角、高速防反、区域防线压缩与防扎堆算法",
     "零闪屏 3D 玻璃签缸抽签仪式重做：独立持久化 Canvas 杜绝闪屏，连续逐组自动抽签，右上角精简为「倍速切换 (1x/2x/4x)」+「结束抽签」（一键完整揭晓最终对阵表后再确认）",
     "128 支 FIFA 真实国家队全生态系统：补齐 123+ 官方足协真队徽、各国氛围主色与世界杯夺冠动态加星（西班牙同步 2026 夺冠 2★）；完整对接 FIFA 国际赛历、欧国联/洲际杯/欧洲杯/世界杯、兼职期间界面自动切国家队氛围底色，及专属 23+10 大名单智能征召（支持重伤赛前递补与超巨轻伤优先策略）",
