@@ -1,0 +1,19 @@
+# Android / Gradle build outputs
+.gradle/
+build/
+app/build/
+dist/
+local.properties
+
+# iOS generated project & build outputs (generated cleanly from ios/project.yml)
+ios/ClubManagerIOS.xcodeproj/
+ios/ClubManagerIOS/WebAssets/index.html
+ios/build/
+ios/dist/
+
+# HarmonyOS build outputs & auto-synced rawfile
+harmonyos/.hvigor/
+harmonyos/oh_modules/
+harmonyos/entry/oh_modules/
+harmonyos/entry/build/
+harmonyos/entry/src/main/resources/rawfile/index.html

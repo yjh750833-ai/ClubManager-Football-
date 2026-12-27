@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "球队经理 · 全球足球执教模拟器"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "球队经理横屏沉浸式主入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "球队经理"
+    }
+  ]
+}

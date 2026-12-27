@@ -47,5 +47,6 @@ jobs:
           else
             gh release create "$TAG" "$APK_PATH" \
               --title "球队经理 ${TAG} (Build ${{ steps.ver.outputs.code }})" \
-              --notes "直接点击下方 \`${{ steps.ver.outputs.apk }}\` 即可一键下载安装最新 Android 横屏全屏版本（无需解压 zip）。"
+              --notes "直接点击下方 \`${{ steps.ver.outputs.apk }}\` 下载 Android 横屏全屏安装包，或下载 \`-unsigned.ipa\`（iOS 侧载）；iOS 与鸿蒙用户也可打开在线版一键「添加到主屏幕」离线全屏游玩。" \
+              || gh release upload "$TAG" "$APK_PATH" --clobber
           fi

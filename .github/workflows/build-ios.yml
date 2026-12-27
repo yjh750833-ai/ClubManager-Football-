@@ -1,0 +1,69 @@
+name: Build iOS Unsigned IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract Version & Sync Web Bundle
+        id: ver
+        run: |
+          VER_NAME=$(grep -E 'versionName' app/build.gradle | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+          VER_CODE=$(grep -E 'versionCode' app/build.gradle | head -n 1 | awk '{print $2}')
+          echo "name=${VER_NAME}" >> "$GITHUB_OUTPUT"
+          echo "code=${VER_CODE}" >> "$GITHUB_OUTPUT"
+          echo "ipa=ClubManager-v${VER_NAME}-build${VER_CODE}-unsigned.ipa" >> "$GITHUB_OUTPUT"
+          mkdir -p ios/ClubManagerIOS/WebAssets
+          cp app/src/main/assets/index.html ios/ClubManagerIOS/WebAssets/index.html
+          sed -i '' "s/MARKETING_VERSION: \".*\"/MARKETING_VERSION: \"${VER_NAME}\"/" ios/project.yml
+          sed -i '' "s/CURRENT_PROJECT_VERSION: \".*\"/CURRENT_PROJECT_VERSION: \"${VER_CODE}\"/" ios/project.yml
+
+      - name: Generate Xcode Project & Build Unsigned IPA
+        run: |
+          brew install xcodegen
+          cd ios
+          xcodegen generate
+          xcodebuild \
+            -project ClubManagerIOS.xcodeproj \
+            -scheme ClubManagerIOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/ClubManagerIOS.app dist/Payload/
+          cd dist
+          zip -qry "${{ steps.ver.outputs.ipa }}" Payload
+          ls -lh "${{ steps.ver.outputs.ipa }}"
+
+      - name: Upload iOS Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClubManager-v${{ steps.ver.outputs.name }}-build${{ steps.ver.outputs.code }}-iOS-IPA
+          path: ios/dist/${{ steps.ver.outputs.ipa }}
+
+      - name: Attach iOS IPA to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v${{ steps.ver.outputs.name }}"
+          IPA_PATH="ios/dist/${{ steps.ver.outputs.ipa }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$IPA_PATH" --clobber
+          else
+            gh release create "$TAG" "$IPA_PATH" \
+              --title "球队经理 ${TAG} (Build ${{ steps.ver.outputs.code }})" \
+              --notes "包含 Android APK 与 iOS 未签名 IPA（可用 AltStore / Sideloadly / 巨魔商店安装）；iOS 与鸿蒙也可直接通过在线版「添加到主屏幕」零门槛离线横屏畅玩。" \
+              || gh release upload "$TAG" "$IPA_PATH" --clobber
+          fi

@@ -1,0 +1,33 @@
+name: ClubManagerIOS
+options:
+  bundleIdPrefix: com.clubmanager
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: "NO"
+    MARKETING_VERSION: "6.3.0"
+    CURRENT_PROJECT_VERSION: "11"
+targets:
+  ClubManagerIOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: ClubManagerIOS/AppDelegate.swift
+      - path: ClubManagerIOS/ViewController.swift
+      - path: ClubManagerIOS/Assets.xcassets
+      - path: ClubManagerIOS/WebAssets/index.html
+        buildPhase: resources
+    settings:
+      base:
+        INFOPLIST_FILE: ClubManagerIOS/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.clubmanager.football.ios
+        PRODUCT_NAME: ClubManagerIOS
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""

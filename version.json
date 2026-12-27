@@ -1,16 +1,18 @@
 {
-  "version": "6.2.0",
-  "versionCode": 10,
-  "releasedAt": "2026-12-27",
+  "version": "6.3.0",
+  "versionCode": 11,
+  "releasedAt": "2026-12-29",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "全俱乐部完全对称化规则 + 动画逻辑再进化：所有 AI 球队与玩家共享同一套犯规、红黄牌停赛、体能/疲劳衰减恢复、14 人替补席与智能轮换机制；实况中对手重伤/换人同样拥有完整播报横幅、哨声、担架离场动画与换人名额限制（名额用尽同样少打一人）；新增无球高速冲刺过劳拉伤、铲抢倒地光环、裁判跑位亮牌、任意球泡沫人墙线与实况双边伤病/换人对比统计",
-    "三段式阵容结构（首发 11 人 / 比赛日替补席 ≤14 人 / 轮换席）+ 多维度智能轮换系统：支持「状态好」「低疲劳」「能力强」自由单选、双选或默认三选综合一键轮换（仅选能力时无视疲劳纯按战力）；一键轮换强制将所有伤停球员移出首发与替补席；新增「建议轮换」可视化换人对比预览弹窗，实时显示均能、均疲劳、均状态与伤病风险变化",
-    "伤停严格拦截 + 康复末期强制带伤出战：首发含停赛或伤病球员时开赛直接拦截警告并附一键替换；若核心球员处于康复末期（剩余 1–3 天伤缺）且未停赛，主帅可在关键战役选择「打封闭强行带伤出战」（战力 -6%，但比赛中有高概率旧伤复发加重导致更长伤缺）；同步新增赛前双边伤停/疲劳球探情报、联赛伤停/红黄牌/疲劳监控榜、4 黄停赛预警、伤愈复出提醒、密集赛程助教前瞻提示与整体 UI 美术质感升级"
+    "彻底根治比赛日与阵容页卡死 Bug + 全局防卡死护盾：修复欧战/强强对话前 1–4 天触发未定义函数导致无法开赛及阵容页无响应的底层崩溃；新增过期热身赛自动结算清理与全局异常恢复提示条，旧存档加载自动修复",
+    "胜负手算法深度升级 + 赛前更衣室动员（速算与 2D 观战同步）：9 大巨星特技、主帅风格克制博弈、定位球威慑与门神抑 xG 全面接入胜负计算，新增赛前「鼓励信任 / 铁血施压 / 轻松减压」实时撬动胜率，豪门对阵升班马胜率校准至 83%–87% 真实区间",
+    "跨机型 UI 统一 + 全量离线 Tailwind CSS + iOS / 鸿蒙适配：锁定 Android WebView 字体缩放与旧内核 vh 兜底、修复 KPI 预算裁切与挖孔屏安全区，内联编译全量离线 CSS（彻底告别外网 CDN 卡顿与机型差异）；新增 PWA 离线桌面安装、iOS 原生 WKWebView 工程（自动构建未签名 .ipa）与鸿蒙 HarmonyOS NEXT 原生 ArkWeb 工程",
+    "全 43 联赛 602 支球队队徽 100% 深度纠错补全 + 2D 单刀果断射门与门将主动出击 + 异步 1–3 天转会谈判与自由球员竞价 + U23 成长突破/外租练级/老将传帮带 + 第 2 赛季起欧战与杯赛资格级联硬化"
   ],
   "changelogEn": [
-    "100% Symmetric Club Rules & Evolved Live Animations: every AI club shares identical fouls, cards, suspensions, stamina/fatigue drain & recovery, 14-man matchday bench, and smart rotation; opponent live injuries & subs now display full broadcast banners, whistles, stretcher exit animation, and sub limits; added off-ball high-fatigue sprint pulls, foul knockdown halos, referee run-up carding, free-kick spray wall lines, and side-by-side live injury/sub stats",
-    "3-Zone Squad Architecture (Starting XI / Matchday Bench ≤14 / Reserves) & Multi-Criteria Smart Rotation: combine Form, Low Fatigue, and Pure Ability (single/dual/triple default one-click rotation; Ability-only ignores fatigue); one-click rotation moves all injured/suspended players outside both XI & Bench; added visual Suggested Rotation diff modal showing OVR, Fatigue, Form & Injury Risk deltas",
-    "Strict Kickoff Guard & Late-Recovery Force-Play: injured/suspended starters block kickoff with 1-click fix; players in final recovery (1–3 days left) can optionally be rushed back for key matches (-6% effectiveness with high aggravated-relapse risk); added symmetric pre-match opponent injury/fatigue scouting, League Injury & Discipline leaderboard, 4-yellow warnings, injury recovery alerts, congested-schedule advisor, and polished broadcast UI aesthetics"
+    "Critical Matchday & Squad Freeze Fix + Global Error Recovery Shield: fixed undefined compDisplayName crash 1–4 days before UCL/big fixtures that blocked kickoff & Squad tab across fresh saves; added stale preseason fixture auto-reconciliation and global crash recovery banner",
+    "Deepened Match-Deciding Engine & Pre-Match Team Talk (Synced in Quick-Sim & 2D Live): integrated 9 Signature PlayStyles, Head-to-Head Manager Style Duel, Set-Piece xG & Elite GK Wall suppression, plus Pre-Match Dressing-Room Team Talk (Encourage / Demand Win / No Pressure); calibrated 85-OVR vs 72-OVR win rate to 83%–87%",
+    "Cross-Device Android UI Unification, Offline Compiled CSS & iOS / HarmonyOS Support: locked Android WebView textZoom(100), added vh fallbacks for all dvh modals, fixed KPI budget clipping & notch safe areas, compiled full offline Tailwind CSS inline (zero CDN dependency); added installable PWA, native iOS WKWebView project with CI unsigned .ipa build, and native HarmonyOS NEXT ArkWeb project",
+    "100% Club Crest Audit (602/602), Decisive 1v1 Breakaways & Active GK Rush-Out, Async 1–3 Day Transfers & Free-Agent Bidding Wars, U23 Dynamic Growth / U22 Loan-Out / Veteran Mentorship, and Hardened Season 2+ Cup & UEFA Qualification"
   ]
 }

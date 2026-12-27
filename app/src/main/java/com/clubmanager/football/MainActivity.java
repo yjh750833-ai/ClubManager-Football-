@@ -51,6 +51,7 @@ public class MainActivity extends AppCompatActivity {
         applyImmersiveUi();
 
         webView = new WebView(this);
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
@@ -61,8 +62,17 @@ public class MainActivity extends AppCompatActivity {
         ws.setAllowUniversalAccessFromFileURLs(true);
         ws.setUseWideViewPort(true);
         ws.setLoadWithOverviewMode(true);
+        ws.setTextZoom(100);
+        ws.setDefaultFontSize(16);
+        ws.setMinimumFontSize(1);
+        ws.setSupportZoom(false);
+        ws.setBuiltInZoomControls(false);
+        ws.setDisplayZoomControls(false);
         ws.setMediaPlaybackRequiresUserGesture(false);
         ws.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            ws.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        }
 
         webView.addJavascriptInterface(new ClubManagerBridge(), "ClubManagerNative");
 

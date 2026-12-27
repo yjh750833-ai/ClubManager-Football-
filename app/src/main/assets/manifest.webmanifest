@@ -1,0 +1,27 @@
+{
+  "name": "球队经理 · Club Manager",
+  "short_name": "球队经理",
+  "description": "全球职业足球执教模拟器 — 横版宽屏沉浸式足球经理体验（支持 Android / iOS / 鸿蒙离线游玩）",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#050814",
+  "theme_color": "#050814",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
