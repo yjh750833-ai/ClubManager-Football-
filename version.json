@@ -1,18 +1,18 @@
 {
-  "version": "6.3.0",
-  "versionCode": 11,
+  "version": "6.4.0",
+  "versionCode": 12,
   "releasedAt": "2026-12-29",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "彻底根治比赛日与阵容页卡死 Bug + 全局防卡死护盾：修复欧战/强强对话前 1–4 天触发未定义函数导致无法开赛及阵容页无响应的底层崩溃；新增过期热身赛自动结算清理与全局异常恢复提示条，旧存档加载自动修复",
-    "胜负手算法深度升级 + 赛前更衣室动员（速算与 2D 观战同步）：9 大巨星特技、主帅风格克制博弈、定位球威慑与门神抑 xG 全面接入胜负计算，新增赛前「鼓励信任 / 铁血施压 / 轻松减压」实时撬动胜率，豪门对阵升班马胜率校准至 83%–87% 真实区间",
-    "跨机型 UI 统一 + 全量离线 Tailwind CSS + iOS / 鸿蒙适配：锁定 Android WebView 字体缩放与旧内核 vh 兜底、修复 KPI 预算裁切与挖孔屏安全区，内联编译全量离线 CSS（彻底告别外网 CDN 卡顿与机型差异）；新增 PWA 离线桌面安装、iOS 原生 WKWebView 工程（自动构建未签名 .ipa）与鸿蒙 HarmonyOS NEXT 原生 ArkWeb 工程",
-    "全 43 联赛 602 支球队队徽 100% 深度纠错补全 + 2D 单刀果断射门与门将主动出击 + 异步 1–3 天转会谈判与自由球员竞价 + U23 成长突破/外租练级/老将传帮带 + 第 2 赛季起欧战与杯赛资格级联硬化"
+    "🎨 10 大可视化小贴图主题 + 豪门双色基因渗透 + 防撞色花纹球衣：设置中心上线 5 套经典专业主题（午夜蓝调/伯纳乌鎏金/温布利翠绿/黑曜石极暗/极光冷白）与 5 套异型奇幻主题（赛博霓虹/复古98绿屏/荒野西部/蒸汽朋克/水墨鎏金），配备可视化小贴图预览与 4 档球队双色融合强度；精准区分巴萨红蓝/曼城天蓝/马竞红白/皇马白金/多特黄黑等 37 支豪门，2D 球衣实装竖条纹/斜纹/横环纹与感知防撞色算法",
+    "🔊 38+ 程序化全场景音效 + 实时球场环境声景：大幅扩充至 38+ 种差异化音效（含 5 套主题联动按键音、单刀心跳、大力重炮/圆月弯刀、门框金属闷响、门神神扑、红牌/点球/半场哨、第四官员换人提示音、夺冠烟花与签约快门声），新增 2D 观战球场人群底噪实时环境音与独立开关/音量滑块",
+    "⚡ 赛中独立「临时疲劳」体系 + 绿→黄→红进度条 + 右侧多选建议换人弹窗：独立拆分赛中临时疲劳值（综合近期出战、比赛间歇、FIFA 跨洲国脚疲惫、耐疲劳度、跑动贡献、强强对话与雨雪天气），2D 每名棋子下方展示平滑绿→黄→红进度条；球员疲劳时右侧自动弹出多选建议换人面板（自动 0.2x 缓速，含确定替换/取消/5分钟后再提醒与下拉换人），赛后临时疲劳与劳累度直接回灌至赛季总疲劳",
+    "🏟️ 2D 观战全面进化 + 战报/荣誉室/主帅图表：新增日夜灯光球场与雨雪粒子、TV 电视双色比分板、赛前「重点盯防敌方头号球星」、中场更衣室训话（拉伸回血/逆转强攻/铁血稳守）；新增赛后高光与疲劳结算战报弹窗、俱乐部荣誉室与队史纪录墙（奖杯柜/队史射手助攻出场榜/标王榜/队史最佳11人）、教练中心 SVG 六维雷达图与滚动胜率曲线"
   ],
   "changelogEn": [
-    "Critical Matchday & Squad Freeze Fix + Global Error Recovery Shield: fixed undefined compDisplayName crash 1–4 days before UCL/big fixtures that blocked kickoff & Squad tab across fresh saves; added stale preseason fixture auto-reconciliation and global crash recovery banner",
-    "Deepened Match-Deciding Engine & Pre-Match Team Talk (Synced in Quick-Sim & 2D Live): integrated 9 Signature PlayStyles, Head-to-Head Manager Style Duel, Set-Piece xG & Elite GK Wall suppression, plus Pre-Match Dressing-Room Team Talk (Encourage / Demand Win / No Pressure); calibrated 85-OVR vs 72-OVR win rate to 83%–87%",
-    "Cross-Device Android UI Unification, Offline Compiled CSS & iOS / HarmonyOS Support: locked Android WebView textZoom(100), added vh fallbacks for all dvh modals, fixed KPI budget clipping & notch safe areas, compiled full offline Tailwind CSS inline (zero CDN dependency); added installable PWA, native iOS WKWebView project with CI unsigned .ipa build, and native HarmonyOS NEXT ArkWeb project",
-    "100% Club Crest Audit (602/602), Decisive 1v1 Breakaways & Active GK Rush-Out, Async 1–3 Day Transfers & Free-Agent Bidding Wars, U23 Dynamic Growth / U22 Loan-Out / Veteran Mentorship, and Hardened Season 2+ Cup & UEFA Qualification"
+    "10 Visual-Thumbnail UI Themes, Authentic Club Dual-Color DNA & Patterned Anti-Clash 2D Kits: added 5 Classic Pro & 5 Stylized Wild themes (Cyberpunk, Retro 98 CRT, Wild West, Steampunk, Ink & Gold) in Settings with live mini-UI thumbnails & 4-tier Club Dual-Color Fusion; exact shade palettes for 37 iconic clubs + perceptual anti-clash striped/sash/hooped 2D kits",
+    "38+ Procedural Web Audio SFX & Continuous Stadium Ambient Soundscape: theme-linked UI clicks, 1v1 heartbeat, power/finesse shots, metallic woodwork clang, super saves, red/penalty/HT whistles, 4th-official sub board chime, fireworks & transfer camera shutters, plus live dynamic stadium crowd ambient audio with dedicated toggle & slider",
+    "Separate In-Match Temporary Fatigue, Green->Yellow->Red Under-Token Bars & Right-Side Multi-Select Suggested Subs Popup: driven by recent workload, match rest gap, FIFA international jet-lag, player durability, on-pitch effort, big-match tempo & weather; 0.2x slow-mo multi-select suggested subs popup (Confirm / Cancel / Remind in 5 min) feeding directly back into career total fatigue",
+    "2D Broadcast Evolution, Post-Match Report, Club Hall of Fame & Coach Charts: day/night floodlights & rain/snow particles, dual-color TV scoreboard, Pre-Match Star Man-Marking, Half-Time Team Talks, Post-Match Highlights & Fatigue Settlement Report, Club Hall of Fame & All-Time XI, plus Coach SVG 6-Axis Radar & Rolling Win-Rate Charts"
   ]
 }

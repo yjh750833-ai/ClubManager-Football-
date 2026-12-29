@@ -1,4 +1,4 @@
-const CACHE_NAME = 'club-manager-v6.3.0-b11';
+const CACHE_NAME = 'club-manager-v6.4.0-b12';
 const CORE_ASSETS = [
   './',
   './index.html',
