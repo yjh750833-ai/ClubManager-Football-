@@ -9,8 +9,8 @@ settings:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     SUPPORTS_MACCATALYST: "NO"
-    MARKETING_VERSION: "6.4.0"
-    CURRENT_PROJECT_VERSION: "12"
+    MARKETING_VERSION: "7.0.0"
+    CURRENT_PROJECT_VERSION: "13"
 targets:
   ClubManagerIOS:
     type: application

@@ -1,18 +1,18 @@
 {
-  "version": "6.4.0",
-  "versionCode": 12,
+  "version": "7.0.0",
+  "versionCode": 13,
   "releasedAt": "2026-12-29",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "🎨 10 大可视化小贴图主题 + 豪门双色基因渗透 + 防撞色花纹球衣：设置中心上线 5 套经典专业主题（午夜蓝调/伯纳乌鎏金/温布利翠绿/黑曜石极暗/极光冷白）与 5 套异型奇幻主题（赛博霓虹/复古98绿屏/荒野西部/蒸汽朋克/水墨鎏金），配备可视化小贴图预览与 4 档球队双色融合强度；精准区分巴萨红蓝/曼城天蓝/马竞红白/皇马白金/多特黄黑等 37 支豪门，2D 球衣实装竖条纹/斜纹/横环纹与感知防撞色算法",
-    "🔊 38+ 程序化全场景音效 + 实时球场环境声景：大幅扩充至 38+ 种差异化音效（含 5 套主题联动按键音、单刀心跳、大力重炮/圆月弯刀、门框金属闷响、门神神扑、红牌/点球/半场哨、第四官员换人提示音、夺冠烟花与签约快门声），新增 2D 观战球场人群底噪实时环境音与独立开关/音量滑块",
-    "⚡ 赛中独立「临时疲劳」体系 + 绿→黄→红进度条 + 右侧多选建议换人弹窗：独立拆分赛中临时疲劳值（综合近期出战、比赛间歇、FIFA 跨洲国脚疲惫、耐疲劳度、跑动贡献、强强对话与雨雪天气），2D 每名棋子下方展示平滑绿→黄→红进度条；球员疲劳时右侧自动弹出多选建议换人面板（自动 0.2x 缓速，含确定替换/取消/5分钟后再提醒与下拉换人），赛后临时疲劳与劳累度直接回灌至赛季总疲劳",
-    "🏟️ 2D 观战全面进化 + 战报/荣誉室/主帅图表：新增日夜灯光球场与雨雪粒子、TV 电视双色比分板、赛前「重点盯防敌方头号球星」、中场更衣室训话（拉伸回血/逆转强攻/铁血稳守）；新增赛后高光与疲劳结算战报弹窗、俱乐部荣誉室与队史纪录墙（奖杯柜/队史射手助攻出场榜/标王榜/队史最佳11人）、教练中心 SVG 六维雷达图与滚动胜率曲线"
+    "🌍 100% 全球 AI 同规则后台同步 + 61 枚官方联赛/杯赛标志 + 全局点击穿透详情页：600+ 支 AI 俱乐部全量运行与玩家完全对称的临时疲劳、FIFA 跨洲疲惫、强强对话/天气损耗、5 换人提前保护主力、U23 动态成长与老将传帮带、个人专项训练、队长袖标光环与队史纪录墙；全网检索并逐一校验全部 43 个全球联赛 + 18 大洲际/国内杯赛真实官方标志；重做每家球队 4 标签详情页与每名球员 6 维雷达详情页（支持任意处点击直达与「← 返回」导航栈）并上线顶栏 🔍 全局秒搜",
+    "🎨 10 大全局主题结构几何重构（彻底分离游戏主题与球队主色）：将「① 游戏全局主题」与「② 球队主副色融合」完全拆分为独立系统；「皇家伯纳乌」升级为真正明亮的象牙金日光模式，「欧冠星辉夜」配星辉水印与药丸按钮，5 大异型主题（赛博朋克 2099 / 复古经理 98 / 荒野西部 / 蒸汽朋克 / 水墨朱砂）实装 45° 八边形切角、Win98 3D 凹凸按钮、西部缺口木牌、四铆钉黄铜板与国风朱砂方印等独特外形与专属 SVG 徽记",
+    "🏟️ 重构人声共振峰看台呐喊声景（彻底告别白噪）+ 2D 物理、规则与交互全面进化：彻底移除旧版白噪循环，基于多声部人声元音共振峰合成实时 Olé! 助威合唱、维京战吼击掌、死忠低音大鼓与情绪欢呼/惊呼/嘘声（扩充至 45+ 赛场音效）；2D 观战新增球体 Z 轴抛物线高度、任意球 3-4 人人墙、定位球专项战术板、攻方有利规则、TV 电视 VAR 核查、动态伤停补时 (+1'~+7')、3 秒慢镜回放、实时 2D 触球热区/传球连线网络，以及可排前 5 主罚顺序并亲选射门/扑救方向的交互式 2D 点球大战",
+    "🏆 20 项豪门深度经营系统全面实装：更衣室情绪与核心诉求、正副队长袖标体系、动态赛季目标与董事会信任度条、赛前/赛后新闻发布会、26 场经典德比海报与 LED 标语、全球 3 席球探派驻寻妖、AI 豪门主动求购与死敌竞价拉扯、高级转会条款（二次分成/违约金/表现奖金/先租后买）、球员个人专项训练与位置重塑、伤病医疗风险决策（保守/标准/封闭针）、球场扩建/票价/周边运营、青训培养哲学与黄金一代（94-98 POT）、双色 6 维雷达球员对比实验室、全球编年史与金球历史殿堂，以及 CM7:... 跨设备存档分享码导出/导入"
   ],
   "changelogEn": [
-    "10 Visual-Thumbnail UI Themes, Authentic Club Dual-Color DNA & Patterned Anti-Clash 2D Kits: added 5 Classic Pro & 5 Stylized Wild themes (Cyberpunk, Retro 98 CRT, Wild West, Steampunk, Ink & Gold) in Settings with live mini-UI thumbnails & 4-tier Club Dual-Color Fusion; exact shade palettes for 37 iconic clubs + perceptual anti-clash striped/sash/hooped 2D kits",
-    "38+ Procedural Web Audio SFX & Continuous Stadium Ambient Soundscape: theme-linked UI clicks, 1v1 heartbeat, power/finesse shots, metallic woodwork clang, super saves, red/penalty/HT whistles, 4th-official sub board chime, fireworks & transfer camera shutters, plus live dynamic stadium crowd ambient audio with dedicated toggle & slider",
-    "Separate In-Match Temporary Fatigue, Green->Yellow->Red Under-Token Bars & Right-Side Multi-Select Suggested Subs Popup: driven by recent workload, match rest gap, FIFA international jet-lag, player durability, on-pitch effort, big-match tempo & weather; 0.2x slow-mo multi-select suggested subs popup (Confirm / Cancel / Remind in 5 min) feeding directly back into career total fatigue",
-    "2D Broadcast Evolution, Post-Match Report, Club Hall of Fame & Coach Charts: day/night floodlights & rain/snow particles, dual-color TV scoreboard, Pre-Match Star Man-Marking, Half-Time Team Talks, Post-Match Highlights & Fatigue Settlement Report, Club Hall of Fame & All-Time XI, plus Coach SVG 6-Axis Radar & Rolling Win-Rate Charts"
+    "100% Symmetric Global AI Background Parity, 61 Authentic League/Cup Logos & Universal Clickable Detail Pages: all 600+ AI clubs run identical temp-fatigue, FIFA jet-lag, big-match/weather drain, 5-sub star protection, U23 growth, mentorship, individual training, captaincy aura & club Hall of Fame records; visually verified official logos for all 43 global leagues + 18 cups; 4-tab Club Detail & 6-axis Radar Player Detail modals with Back history stack + Topbar Global Instant Search",
+    "Structural Redesign of 10 Global Themes & True Separation from Club Colors: Game Theme vs Club Dual-Color Fusion are now completely separated; Royal Bernabeu is now a crisp Daylight ivory-gold theme, UCL Starball Night features Starball watermarks & pill buttons, and the 5 Stylized themes reshape UI geometry with 45-deg Cyberpunk octagons, Win98 3D beveled pixel buttons, Wild West notched wooden tickets, Steampunk 4-rivet brass plates, and Ink & Crimson seal-stamp buttons",
+    "Vocal-Formant Stadium Chants Engine (Zero Static Hiss) & Deep 2D Match Physics/Rules: replaced pink-noise loop with harmonic multi-voice vocal-formant stadium chants (Ole!/Anthem/Viking Thunder-Clap), ultras bass drums & emotional cheers/gasps/boos (45+ SFX); added ball Z-height arc, 3-4 player FK wall, Set-Piece Tactical Board, Advantage Rule, Broadcast VAR check, dynamic Stoppage Time (+1'~+7'), 3s Slow-Mo Replay, live 2D Heatmap & Pass Network, and Interactive 2D Penalty Shootout",
+    "All 20 Deep Club-Management Expansions: Dressing Room Demands, Captain/VC Leadership, Dynamic Board Objectives & Confidence, Pre/Post-Match Press Conferences, 26 World Derby Posters & LED Banners, 3-Region Global Scouting Network, Incoming AI Giant Bids & Rival Bidding Wars, Advanced Transfer Clauses, Individual Training & Position Retraining, Medical Return-to-Play Risk (Conservative/Standard/Injection), Stadium Expansion/Tickets/Merch, Youth Philosophy & Golden Generation, Dual-Radar Player Comparison Lab, Global Chronicles & Ballon d'Or Hall, plus CM7: Cross-Device Save Share Code Export/Import"
   ]
 }
