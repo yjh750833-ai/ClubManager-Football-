@@ -1,18 +1,20 @@
 {
-  "version": "8.0.0",
-  "versionCode": 14,
+  "version": "9.0.0",
+  "versionCode": 15,
   "releasedAt": "2026-12-31",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "🌍 128/128 支 FIFA 国家队真实官方足协队徽 100% 彻底补齐 + 极简 3 分区顶部栏全面重构：逐一验证补全全部 128 支国家队官方足协徽章（零国旗替代、零破损，并加装磨砂托底徽章容器适配深浅主题）；全面重构手机横屏顶部栏为「左(日期/转会窗点/预算与工资帽/综合通知铃铛🔔) · 中右(一体化推进坞[+1日|开赛/模拟/抽签/截止日24H]) · 极右(🔍 🎨 ⚙️ 🏠)」，语言切换收纳进设置弹窗，全局空间更清爽不拥挤",
-    "🎨 18 套全局结构主题（始终以球队配色为核心）+ 5 维自由混搭工坊 + 俱乐部自定义战袍设计器：由 10 套扩充至 18 套（8 经典含 2 套日光 + 10 异型新增装饰艺术/热血日漫/战术蓝图/球场LED/古典羊皮纸），所有 18 套主题默认均以执教俱乐部主副色作为视觉与按钮核心（支持手动关闭体验纯主题色）；新增「形状/边框/水印/字体/音效」5 维自由混搭器与主场球衣自定义工坊",
-    "⚽ 2D 场边观战动画与核心战术引擎史诗进化：实装双脚奔跑步态、射门摆腿动作、门将鱼跃扑救拉伸+手套、队长金色袖标、多节点正弦波浪球网、门将脱手补射二点球混战、开赛看台巨幅 Tifo、破门相机闪光灯爆闪、鹰眼门线毫米级判定(GLT)、实时射门图(xG气泡)与防线高度/紧凑度覆盖层、3 档观赛模式(关键/精彩/全场)、6 种实时场边呐喊、A/B/C 阵型一键瞬切、门将3向发球、10 位性格裁判、4 种主场草皮、赛中实时评分与赛前对手球探简报/针对性盯防",
-    "🏆 41 项全新深度玩法（含 #41 名帅挖角与 AI 互挖违约金体系）+ 10 项既有系统多元化升级：名帅在任挖角(接受/逼宫涨预算/留队)、6 大超级经纪人、球员+现金互换、先买后租、回购条款、租借+买断、截止日24H大厅、1-99 球衣号与退役、12 种球员隐藏性格、更衣室层级与场上绿/金化学反应、主动续约与 1 对 1 私聊、百场百球里程碑、卫星合作队、FFP/PSR 三季财政审计、董事会特别拨款、俱乐部财团收购(玩家+AI)、球迷社媒热搜、国家队双国籍归化/集训营/热身赛、季前商业巡回赛、关注清单自动预警、52 项生涯成就、8 大经典救火挑战剧本、赛季内部颁奖礼，以及 3 连问新闻发布会、6 槽定位球、战术角色职责、6 球探精准迷雾筛选、8 类更衣室诉求、4 档医疗与 16 种伤病、5 模块球场扩建、春季青训试训赛与第 6 青训哲学全面实装"
+    "🌸 亚洲/美洲2026-27双历引擎 + 新增中乙联赛(CL2)16队官方队徽与中超↔中甲↔中乙三级升降级",
+    "🌍 全球真实外援名额硬核核验(中超6655/中甲4-3/中乙0外援/日韩5/沙特10-8) + 弱队引援声望门槛与3大真实例外",
+    "🎥 2D直播3机位变焦(全览/追球/禁区特写)、残影粒子、情绪气泡、中场吹风机训话 + 20项经理模式深度进化",
+    "⚽ 独立新游戏①【个人球员生涯·一球成名】：自建16岁妖星或扮演现役球星，2D关键回合QTE操盘、经纪人转会、商业豪车与金球奖",
+    "🟨 独立新游戏②【裁判人生·国际金哨】：6级FIFA晋升阶梯、实时2D吹哨倒计时与VAR毫米越位划线复核",
+    "🤡 独立新游戏③【黑哨狂想曲·裁判恶搞版】：庄家黑单、彩虹卡蹦迪、核弹红牌、裁判抢球破门、扭曲VAR线、外卖/野狗冲场与ICAC通缉！"
   ],
   "changelogEn": [
-    "128/128 Official National Team FA Crests & Minimalist 3-Zone Topbar Redesign: visually verified official FA crests for all 128 FIFA national teams with frosted badge backing; rebuilt topbar into Left (Date/Window Dot/Budget/Wage/Unified Notification Bell), Split Time Dock (+1d | Match/Draw/Deadline Day 24H), and Right utility icons (Search/Theme/Settings/Home)",
-    "18 Structural Themes Centered on Club Colors + 5-Axis Mix Studio + Custom Kit Designer: expanded to 8 Classic + 10 Wild themes (adding Art Deco, Manga, Blueprint, Stadium LED, Parchment), all driven by your Club's primary/secondary palette by default (with Pure-Theme toggle), plus 5-Axis customizer (Shape/Border/Watermark/Font/Sound) and interactive SVG Kit Designer",
-    "Best-Ever 2D Match Animation & Deep Tactical Pitch AI: articulated running boots & kicking swing, GK flying dive stretch + gloves, Captain gold armband, sinusoidal net ripple, GK spill rebounds, Pre-Match Tifo, Goal Camera Flash bursts, Hawk-Eye GLT millimeter overlay, Shot Map (xG) & Defensive Line overlays, 3 Watch Modes, 6 Live Touchline Shouts, A/B/C quick presets, 3-way GK Distribution, 10 Referee profiles, 4 Home Turf profiles, Live MOTM ratings & Pre-Match Scout Dossier/Opposition Instructions",
-    "41 Brand-New Systems (#41 Manager Poaching + 40 New Features) & 10 Diversified Upgrades: Manager Poaching (AI<->AI & AI->Player), 6 Super-Agents, Player+Cash Swaps, Buy & Loan-Back, Buy-Back Clauses, Loan-In + Buy Option, Deadline Day 24H, Shirt Numbers & Retirements, 12 Personalities, Dressing Room Hierarchy & Chemistry Links, Proactive Renewals, 1-on-1 Private Chat, Milestones, Affiliates, FFP/PSR 3-Season Audit, Board Funding Requests, Club Takeovers, Fan Social Feed, NT Naturalization & Base Camps, Commercial Tours, Shortlist Alerts, 52 Achievements, 8 Challenge Scenarios, Club Awards Gala, plus 3-Round Press Conferences, 6-Slot Set Pieces, Tactical Roles, 6-Scout Precision Filters, 16 Injuries & 4-Tier Medical, 5-Module Stadium, Spring Youth Trial Match & 6th Youth Philosophy"
+    "Dual-Calendar Asian/Americas 2026-27 engine + China League Two (CL2) with 16 verified club crests",
+    "Hard-enforced foreign quotas (CSL 6/5, CL1 4/3, CL2 0, J/K 5, SPL 10/8) + strict weak-club transfer allure gate",
+    "2D Broadcast Multi-Angle Camera, turf/feint VFX, emotion bubbles, half-time hairdryer + 20 deep Manager features",
+    "3 Completely Standalone Games with isolated saves: Personal Player Career (2D QTE), Realistic Referee (VAR lines), and Parody Referee Chaos!"
   ]
 }
