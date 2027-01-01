@@ -1,20 +1,20 @@
 {
-  "version": "9.0.0",
-  "versionCode": 15,
-  "releasedAt": "2026-12-31",
+  "version": "10.0.0",
+  "versionCode": 16,
+  "releasedAt": "2027-01-01",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "🌸 亚洲/美洲2026-27双历引擎 + 新增中乙联赛(CL2)16队官方队徽与中超↔中甲↔中乙三级升降级",
-    "🌍 全球真实外援名额硬核核验(中超6655/中甲4-3/中乙0外援/日韩5/沙特10-8) + 弱队引援声望门槛与3大真实例外",
-    "🎥 2D直播3机位变焦(全览/追球/禁区特写)、残影粒子、情绪气泡、中场吹风机训话 + 20项经理模式深度进化",
-    "⚽ 独立新游戏①【个人球员生涯·一球成名】：自建16岁妖星或扮演现役球星，2D关键回合QTE操盘、经纪人转会、商业豪车与金球奖",
-    "🟨 独立新游戏②【裁判人生·国际金哨】：6级FIFA晋升阶梯、实时2D吹哨倒计时与VAR毫米越位划线复核",
-    "🤡 独立新游戏③【黑哨狂想曲·裁判恶搞版】：庄家黑单、彩虹卡蹦迪、核弹红牌、裁判抢球破门、扭曲VAR线、外卖/野狗冲场与ICAC通缉！"
+    "✨ 三段式启动大厅（开始游戏/检查更新/设置）+ 四大模式自动直达上次存档 + 角落一键切档位 + 30套全局主题全深浅高对比自适应",
+    "🎥 100%离线60fps高精度3D鹰眼判罚与回放引擎：精细关节3D球员模型(条纹/号码/金属鞋钉)、SAOT蓝红越位激光幕、手球肩角量角器、鹰眼门线与动态3D球网、360°拖拽旋转与4机位0.15x逐帧",
+    "🔄 四大模式全实装45分钟(及加时105分钟)半场换边 + 三大独立模式全面接入经理级22人2D物理球场与44联赛生态",
+    "⚽ 个人球员生涯80项功能（8模块×10机制）：虚拟摇杆手操/战术QTE混合双切 + 3D破门高光影院 + 性格更衣室/经纪人/商业生活/国家队/金球宿敌",
+    "🟨 裁判人生·拟真金哨80项功能：8级FIFA阶梯、2D视野扇形与隐形喷雾、两段式眼力速判➔3D VAR鹰眼演播室、IFAB规则库与世界杯决赛执裁",
+    "🤡 黑哨狂想曲80项功能 + 顶部一键切换「🎭恶搞版 ↔ 🤯夸张版」：3D核弹红牌连坐飞天、交互式手掰3D贪吃蛇VAR、3D裁判倒挂金钩破门、3D外卖电驴/哈士奇冲场、3D彩虹迪斯科22人蹦迪！"
   ],
   "changelogEn": [
-    "Dual-Calendar Asian/Americas 2026-27 engine + China League Two (CL2) with 16 verified club crests",
-    "Hard-enforced foreign quotas (CSL 6/5, CL1 4/3, CL2 0, J/K 5, SPL 10/8) + strict weak-club transfer allure gate",
-    "2D Broadcast Multi-Angle Camera, turf/feint VFX, emotion bubbles, half-time hairdryer + 20 deep Manager features",
-    "3 Completely Standalone Games with isolated saves: Personal Player Career (2D QTE), Realistic Referee (VAR lines), and Parody Referee Chaos!"
+    "3-step launch flow (Title -> Mode Portal with smart auto-resume -> theme-adaptive Save Slots) + 30 global dark/light high-contrast themes across all 4 modes",
+    "100% offline 60fps 3D Broadcast VAR, Hawk-Eye & Chaos Replay Engine: articulated 3D players with kit stripes & boot studs, SAOT 3D offside curtains, 3D handball protractor, 3D Goal-Line Tech, 360° orbit & 4 cameras",
+    "Half-time side swap across ALL 4 modes + Manager-grade 22-player 2D physics kernel & living 44-league world",
+    "240 new interactive features (80 each for Personal Player Career with hybrid joystick/QTE, Realistic Referee with 3D VAR, and Parody Referee with 恶搞版/夸张版 topbar switch & 5 3D chaos spectacles)"
   ]
 }
