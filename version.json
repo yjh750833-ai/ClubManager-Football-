@@ -1,20 +1,20 @@
 {
-  "version": "12.0.0",
-  "versionCode": 19,
+  "version": "13.0.0",
+  "versionCode": 20,
   "releasedAt": "2027-01-02",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "✨ UI 全面减负与性能飞跃：经理总览重排为四大功能枢纽并新增「近5场胜平负胶囊」；阵容顶栏瘦身放大战术板；比赛实况左上角 7 枚叠层按钮折叠为「📊 叠层 ▾ + 机位/节奏」释放 25% 视野；存档自动 360ms 防抖节流 + 历史日志自动裁剪 + 设置新增「智能模拟 4 项暂停条件」",
-    "🧠 AI 理性进化与赛前备战：新增「🎯 赛前对手球探情报简报 + 5 种针对部署 + 焦点德比发布会心理战」；AI 俱乐部按短板位置理性补强并提前续约 82+ 核心，且在 68'/72' 后依比分临场自动变阵（领先 5-4-1 铁桶 / 落后 3-4-3 狂攻）",
-    "🎬 3D 球场光影与全新定位球影院：新增泛光灯长投影、球衣立体高光与衣领描边、3 层阶梯看台、闪光灯人海、双边滚动 LED 广告牌、3D 禁区弧顶，并实装全新「任意球人墙起跳香蕉弧线」与「十二码助跑假动作点球」3D 弹窗特写",
-    "⚽ 2D 观赛进化与 75' 搏命指令：新增实时攻势动量折线槽、TV 转播下字幕条（球速 km/h + xG + 助攻者）、门柱震动闪光、雨战溅水涟漪、75' 孤注一掷搏命指令（门将冲禁区 / 全线压上 / 专打吃牌后卫）",
-    "🏛️ 五大玩法系统齐装亮相：升级「⚖️ 双球员 6 维雷达对比实验室（自动对位本队主力 + 性价比结论）」，新增「📖 赛季年鉴杂志与队史纪录墙（支持 3D 复盘本季最佳瞬间）」与「🏛️ 跨模式传奇成就博物馆（12 枚全模式勋章 + 2 套博物馆典藏皮肤共 32 套主题 + 3 种 3D 进球庆祝特效，四大模式存档继续 100% 物理隔离）」"
+    "🎨 开始页 / 模式选择 / 存档页 UI 重塑与红点治理：彻底修复模式卡片遮挡，支持全局一键清红点与提示点开关，入职自动清空旧执教邀约红点",
+    "💼 780+ 真实原名赞助商与主动报价机制：改由企业依球队声望主动发函报价（弱队不再越级签顶奢），支持详情页洽谈/抬价与全名录检索",
+    "⚖️ 严格转会财政体系：收紧初始工资帽、默认关闭转会费换工资帽开关（可在设置开启）；实装西甲 LCPD / 欧足联 70% SCR / 跨赛季抗通胀、系统自动判定非卖品与解约金强砸、弱队「≤预算 / 可租U23 / 有解约金」筛选与更衣室薪资攀比",
+    "🏆 3D 欧足联典礼抽签动画重做：旋转水晶签筒、机械取球臂、3D 金球旋开羊皮纸卷轴展示与光束联动对阵墙",
+    "🎬 3D 越位/犯规/出牌清晰度与 2D 观赛进化：越位新增右上角俯视鸟瞰画中画，新增飞铲/拉球衣/绊倒及黄牌/两黄变一红/直红 3D 动作，2D 球场光影与弧线丝带升级并新增暂停临场战术画板"
   ],
   "changelogEn": [
-    "UI Declutter & Performance: 4-pillar Manager Hub with Recent 5 W/D/L pills, sleeker Squad bar, collapsed Live Match overlay drawer (+25% pitch space), 360ms debounced autosave, historical log pruning, and 4 Smart Sim-Stop toggles",
-    "AI & Pre-Match Depth: Opponent Scout Briefing + 5 counter-tactics + Derby Mind-Games Press Conference; rational position-need AI recruitment & 82+ core renewals; 68'/72' dynamic AI tactical countering (5-4-1 hold vs 3-4-3 all-out)",
-    "3D Cinema & Set-Piece Scenes: Elongated floodlight shadows, volumetric jersey sheen & collars, 3-tier stands, camera-flash crowd sea, scrolling LED boards, 3D penalty arc, plus brand-new 3D Free-Kick wall-jump curve & Penalty-Kick scenes",
-    "2D Live Upgrades & 75'+ Gambits: Live Attack Momentum sparkline, TV Broadcast lower-third Chyron (km/h + xG + assister), woodwork post-shake flash, wet-turf rain ripples, and 75'+ Late-Game Gambit commands (GK Surge / All-Out Press / Target Booked)",
-    "5 New Gameplay Pillars: Upgraded Dual-Player 6-Axis Radar Comparator, Season Annual Review Magazine & Club History Records Wall with 3D best-moment replay, and Cross-Mode Global Legend Museum (12 medals, 2 Prestige Themes -> 32 total themes, 3 custom 3D goal celebration FX, strict 4-mode save isolation)"
+    "UI & Red-Dot Overhaul: Redesigned Start, Mode Portal (zero clipping), and Save cards; added 1-tap Clear Red Dots, Settings badge toggle, and auto-purge of stale job offers",
+    "780+ Real Sponsors & Incoming Proposals: Reputation-gated commercial offers with Sponsor Detail modal, negotiation, and global directory",
+    "Strict Transfers & FFP Economy: Tight wage caps, Budget-to-Wage swap toggle (OFF by default), La Liga LCPD / UEFA 70% SCR / anti-inflation, Untouchables & Release Clauses, ≤Budget / Loanable U23 filters, and wage jealousy",
+    "3D UEFA Gala Draw Rebuild: 3D perspective rotating crystal drums, robotic extraction arm, 3D unscrewing golden capsule with parchment scroll, and laser beam reveal",
+    "3D Fouls/Offside Clarity & 2D Chalkboard: SAOT Top-Down Bird's-Eye PIP, slide/shirt-pull/trip + Yellow / 2nd-Yellow-to-Red / Red 3D scenes, upgraded 2D pitch optics, and Pause Tactical Chalkboard"
   ]
 }
