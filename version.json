@@ -1,20 +1,20 @@
 {
-  "version": "10.0.0",
-  "versionCode": 16,
-  "releasedAt": "2027-01-01",
+  "version": "11.0.0",
+  "versionCode": 17,
+  "releasedAt": "2027-01-02",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "✨ 三段式启动大厅（开始游戏/检查更新/设置）+ 四大模式自动直达上次存档 + 角落一键切档位 + 30套全局主题全深浅高对比自适应",
-    "🎥 100%离线60fps高精度3D鹰眼判罚与回放引擎：精细关节3D球员模型(条纹/号码/金属鞋钉)、SAOT蓝红越位激光幕、手球肩角量角器、鹰眼门线与动态3D球网、360°拖拽旋转与4机位0.15x逐帧",
-    "🔄 四大模式全实装45分钟(及加时105分钟)半场换边 + 三大独立模式全面接入经理级22人2D物理球场与44联赛生态",
-    "⚽ 个人球员生涯80项功能（8模块×10机制）：虚拟摇杆手操/战术QTE混合双切 + 3D破门高光影院 + 性格更衣室/经纪人/商业生活/国家队/金球宿敌",
-    "🟨 裁判人生·拟真金哨80项功能：8级FIFA阶梯、2D视野扇形与隐形喷雾、两段式眼力速判➔3D VAR鹰眼演播室、IFAB规则库与世界杯决赛执裁",
-    "🤡 黑哨狂想曲80项功能 + 顶部一键切换「🎭恶搞版 ↔ 🤯夸张版」：3D核弹红牌连坐飞天、交互式手掰3D贪吃蛇VAR、3D裁判倒挂金钩破门、3D外卖电驴/哈士奇冲场、3D彩虹迪斯科22人蹦迪！"
+    "🎨 主题 × 球队配色双核强融合：补齐全部 30 套全局主题的侧边栏/顶栏配色，彻底修复独立模式球队配色 CSS 变量映射，全 4 模式全面还原巴萨红蓝/多特黄黑/皇马白金/海港深红金等俱乐部真实主副双色",
+    "📱 三档响应式横屏壳体与零省略排版：桌面(176px)/手机横屏(138px)/超窄图标轨(56px)全适配，四大模式侧边栏统一 4 字无省略标签 + 单行滑动顶栏 + 全面屏刘海安全区 + 3D 弹窗零竖向滚动条",
+    "🎬 电影级 3D 争议判罚自动弹窗（全 4 模式覆盖 + 顶栏一键开关）：新增电视推轨镜头、3D 球场顶棚桁架与体积探照光束、3D 草皮/火花/彩带/核弹火球粒子与触球慢镜闪边",
+    "🟨🤡 裁判模式全面进化：拟真裁判所有争议自动弹出带即时裁决按钮的 3D VAR 弹窗；恶搞裁判「🎭恶搞版」与「🤯夸张版」双分支均在争议与出牌时自动弹出专属 3D 动画大片",
+    "⚽ 2D 球场物理进化 + 赛后 3D 复盘与分享战报卡：新增铲球草皮滑痕、门将扑球脱手补射、主裁冲刺亮牌与进球队友拥簇庆祝，四大模式赛后均支持争议镜头 3D 回看与一键生成分享战报卡片"
   ],
   "changelogEn": [
-    "3-step launch flow (Title -> Mode Portal with smart auto-resume -> theme-adaptive Save Slots) + 30 global dark/light high-contrast themes across all 4 modes",
-    "100% offline 60fps 3D Broadcast VAR, Hawk-Eye & Chaos Replay Engine: articulated 3D players with kit stripes & boot studs, SAOT 3D offside curtains, 3D handball protractor, 3D Goal-Line Tech, 360° orbit & 4 cameras",
-    "Half-time side swap across ALL 4 modes + Manager-grade 22-player 2D physics kernel & living 44-league world",
-    "240 new interactive features (80 each for Personal Player Career with hybrid joystick/QTE, Realistic Referee with 3D VAR, and Parody Referee with 恶搞版/夸张版 topbar switch & 5 3D chaos spectacles)"
+    "Strong Dual-Core Theme x Club Color Fusion across all 30 global themes and all 4 modes (fixing standalone CSS variable mapping and sidebar/header theme tokens)",
+    "3-tier responsive phone-landscape shell with crisp 4-char zero-truncation sidebar labels, single-row scrolling topbar, notch safe-area insets, and zero-scrollbar 3D popups at 915x412",
+    "Cinema-Grade Auto-Popup 3D Controversial Decision Modals across ALL 4 modes (TV camera sweep-in, 3D turf/spark/confetti/fireball particles, stadium roof trusses & floodlight beams, slow-mo impact flash, and 1-tap topbar toggle)",
+    "Both Parody Referee tiers (Satire & Absurd) plus Realistic Referee, Manager, and Player Career auto-trigger 3D decision popups on live controversies",
+    "2D pitch physics upgrades (slide-tackle grass skid marks, GK parry spill rebounds, ref sprint-over cards, goal celebration huddle) + Post-Match 3D Controversy Replay & Shareable Match Report Cards"
   ]
 }
