@@ -1,20 +1,19 @@
 {
-  "version": "11.0.0",
-  "versionCode": 17,
+  "version": "11.1.0",
+  "versionCode": 18,
   "releasedAt": "2027-01-02",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "🎨 主题 × 球队配色双核强融合：补齐全部 30 套全局主题的侧边栏/顶栏配色，彻底修复独立模式球队配色 CSS 变量映射，全 4 模式全面还原巴萨红蓝/多特黄黑/皇马白金/海港深红金等俱乐部真实主副双色",
-    "📱 三档响应式横屏壳体与零省略排版：桌面(176px)/手机横屏(138px)/超窄图标轨(56px)全适配，四大模式侧边栏统一 4 字无省略标签 + 单行滑动顶栏 + 全面屏刘海安全区 + 3D 弹窗零竖向滚动条",
-    "🎬 电影级 3D 争议判罚自动弹窗（全 4 模式覆盖 + 顶栏一键开关）：新增电视推轨镜头、3D 球场顶棚桁架与体积探照光束、3D 草皮/火花/彩带/核弹火球粒子与触球慢镜闪边",
-    "🟨🤡 裁判模式全面进化：拟真裁判所有争议自动弹出带即时裁决按钮的 3D VAR 弹窗；恶搞裁判「🎭恶搞版」与「🤯夸张版」双分支均在争议与出牌时自动弹出专属 3D 动画大片",
-    "⚽ 2D 球场物理进化 + 赛后 3D 复盘与分享战报卡：新增铲球草皮滑痕、门将扑球脱手补射、主裁冲刺亮牌与进球队友拥簇庆祝，四大模式赛后均支持争议镜头 3D 回看与一键生成分享战报卡片"
+    "🔭 球探网全面升级（回应玩家反馈）：支持每名球员「✕ 单条移除并屏蔽重复推荐」「⭐ 一键加入关注清单」，顶部新增「位置/成长空间/S级筛选」「成长空间↑排序」「🧹 一键清满潜(POT=OVR)」「🗑️ 一键全清空」「♻️ 恢复忽略名单」",
+    "🎯 球探算法与 6 球探面板优化：修复预算上限匹配逻辑、实装实时同步自动剔除已签/退役球员，并大幅加权仍有成长空间（POT>OVR）的高潜年轻妖人；6 名首席球探可在主界面直接设置位置/年龄/潜力/身价条件",
+    "👑 「传奇衣钵与名宿堂」重铸为可交互 3 标签殿堂（回应玩家反馈）：点击即可打开清晰玩法指南、全球 86+ 高龄超巨退役倒计时雷达（「⭐ 追踪衣钵」提高落户本队青训概率）、已现世衣钵新星与酝酿队列",
+    "🎓 首季即可游玩的名宿堂玩法：新增「👑 本队功勋名宿授勋（全队士气+3、信任+3）」与「🎓 聘请传奇客座青训导师（€2M/季，全季 U23/青训成长 XP +20% 与衣钵/黄金一代概率大增）」",
+    "🐛 缺陷修复与排版优化：彻底修复传奇衣钵新星姓名显示异常（undefined衣钵）问题；精简青训培养哲学 4 字按钮与青训地区/高级转会栏文字，手机横屏告别截断"
   ],
   "changelogEn": [
-    "Strong Dual-Core Theme x Club Color Fusion across all 30 global themes and all 4 modes (fixing standalone CSS variable mapping and sidebar/header theme tokens)",
-    "3-tier responsive phone-landscape shell with crisp 4-char zero-truncation sidebar labels, single-row scrolling topbar, notch safe-area insets, and zero-scrollbar 3D popups at 915x412",
-    "Cinema-Grade Auto-Popup 3D Controversial Decision Modals across ALL 4 modes (TV camera sweep-in, 3D turf/spark/confetti/fireball particles, stadium roof trusses & floodlight beams, slow-mo impact flash, and 1-tap topbar toggle)",
-    "Both Parody Referee tiers (Satire & Absurd) plus Realistic Referee, Manager, and Player Career auto-trigger 3D decision popups on live controversies",
-    "2D pitch physics upgrades (slide-tackle grass skid marks, GK parry spill rebounds, ref sprint-over cards, goal celebration huddle) + Post-Match 3D Controversy Replay & Shareable Match Report Cards"
+    "Scout Network Overhaul: Added per-player Dismiss & Block Repeat Recommendation (✕), 1-tap Watchlist (★), Position/Growth-Headroom/Grade filters & sorting, 1-click Prune Maxed (POT=OVR), Clear All, and Restore Ignored list",
+    "Live-synced scout reports auto-remove signed/retired players, unify maxPrice filters across all 6 chief scouts, and prioritize true POT>OVR wonderkids",
+    "Interactive 3-Tab Hall of Legends Modal: Clear 3-step guide, Global Aging 86+ Legend Countdown Radar with Legacy Watch tracking, Active Legacy Heirs & Incubating Queue, plus Day-1 Club Icon Induction & Legend Guest Youth Mentor (+20% U23 XP)",
+    "Fixed undefined legacy heir label bug and eliminated ellipsis truncation on Youth Philosophy buttons, Youth Regions, and Transfer sub-navigation bar"
   ]
 }
