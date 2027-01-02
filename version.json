@@ -1,19 +1,20 @@
 {
-  "version": "11.1.0",
-  "versionCode": 18,
+  "version": "12.0.0",
+  "versionCode": 19,
   "releasedAt": "2027-01-02",
   "bundleUrl": "https://raw.githubusercontent.com/yjh750833-ai/ClubManager-Football-/main/app/src/main/assets/index.html",
   "changelogZh": [
-    "🔭 球探网全面升级（回应玩家反馈）：支持每名球员「✕ 单条移除并屏蔽重复推荐」「⭐ 一键加入关注清单」，顶部新增「位置/成长空间/S级筛选」「成长空间↑排序」「🧹 一键清满潜(POT=OVR)」「🗑️ 一键全清空」「♻️ 恢复忽略名单」",
-    "🎯 球探算法与 6 球探面板优化：修复预算上限匹配逻辑、实装实时同步自动剔除已签/退役球员，并大幅加权仍有成长空间（POT>OVR）的高潜年轻妖人；6 名首席球探可在主界面直接设置位置/年龄/潜力/身价条件",
-    "👑 「传奇衣钵与名宿堂」重铸为可交互 3 标签殿堂（回应玩家反馈）：点击即可打开清晰玩法指南、全球 86+ 高龄超巨退役倒计时雷达（「⭐ 追踪衣钵」提高落户本队青训概率）、已现世衣钵新星与酝酿队列",
-    "🎓 首季即可游玩的名宿堂玩法：新增「👑 本队功勋名宿授勋（全队士气+3、信任+3）」与「🎓 聘请传奇客座青训导师（€2M/季，全季 U23/青训成长 XP +20% 与衣钵/黄金一代概率大增）」",
-    "🐛 缺陷修复与排版优化：彻底修复传奇衣钵新星姓名显示异常（undefined衣钵）问题；精简青训培养哲学 4 字按钮与青训地区/高级转会栏文字，手机横屏告别截断"
+    "✨ UI 全面减负与性能飞跃：经理总览重排为四大功能枢纽并新增「近5场胜平负胶囊」；阵容顶栏瘦身放大战术板；比赛实况左上角 7 枚叠层按钮折叠为「📊 叠层 ▾ + 机位/节奏」释放 25% 视野；存档自动 360ms 防抖节流 + 历史日志自动裁剪 + 设置新增「智能模拟 4 项暂停条件」",
+    "🧠 AI 理性进化与赛前备战：新增「🎯 赛前对手球探情报简报 + 5 种针对部署 + 焦点德比发布会心理战」；AI 俱乐部按短板位置理性补强并提前续约 82+ 核心，且在 68'/72' 后依比分临场自动变阵（领先 5-4-1 铁桶 / 落后 3-4-3 狂攻）",
+    "🎬 3D 球场光影与全新定位球影院：新增泛光灯长投影、球衣立体高光与衣领描边、3 层阶梯看台、闪光灯人海、双边滚动 LED 广告牌、3D 禁区弧顶，并实装全新「任意球人墙起跳香蕉弧线」与「十二码助跑假动作点球」3D 弹窗特写",
+    "⚽ 2D 观赛进化与 75' 搏命指令：新增实时攻势动量折线槽、TV 转播下字幕条（球速 km/h + xG + 助攻者）、门柱震动闪光、雨战溅水涟漪、75' 孤注一掷搏命指令（门将冲禁区 / 全线压上 / 专打吃牌后卫）",
+    "🏛️ 五大玩法系统齐装亮相：升级「⚖️ 双球员 6 维雷达对比实验室（自动对位本队主力 + 性价比结论）」，新增「📖 赛季年鉴杂志与队史纪录墙（支持 3D 复盘本季最佳瞬间）」与「🏛️ 跨模式传奇成就博物馆（12 枚全模式勋章 + 2 套博物馆典藏皮肤共 32 套主题 + 3 种 3D 进球庆祝特效，四大模式存档继续 100% 物理隔离）」"
   ],
   "changelogEn": [
-    "Scout Network Overhaul: Added per-player Dismiss & Block Repeat Recommendation (✕), 1-tap Watchlist (★), Position/Growth-Headroom/Grade filters & sorting, 1-click Prune Maxed (POT=OVR), Clear All, and Restore Ignored list",
-    "Live-synced scout reports auto-remove signed/retired players, unify maxPrice filters across all 6 chief scouts, and prioritize true POT>OVR wonderkids",
-    "Interactive 3-Tab Hall of Legends Modal: Clear 3-step guide, Global Aging 86+ Legend Countdown Radar with Legacy Watch tracking, Active Legacy Heirs & Incubating Queue, plus Day-1 Club Icon Induction & Legend Guest Youth Mentor (+20% U23 XP)",
-    "Fixed undefined legacy heir label bug and eliminated ellipsis truncation on Youth Philosophy buttons, Youth Regions, and Transfer sub-navigation bar"
+    "UI Declutter & Performance: 4-pillar Manager Hub with Recent 5 W/D/L pills, sleeker Squad bar, collapsed Live Match overlay drawer (+25% pitch space), 360ms debounced autosave, historical log pruning, and 4 Smart Sim-Stop toggles",
+    "AI & Pre-Match Depth: Opponent Scout Briefing + 5 counter-tactics + Derby Mind-Games Press Conference; rational position-need AI recruitment & 82+ core renewals; 68'/72' dynamic AI tactical countering (5-4-1 hold vs 3-4-3 all-out)",
+    "3D Cinema & Set-Piece Scenes: Elongated floodlight shadows, volumetric jersey sheen & collars, 3-tier stands, camera-flash crowd sea, scrolling LED boards, 3D penalty arc, plus brand-new 3D Free-Kick wall-jump curve & Penalty-Kick scenes",
+    "2D Live Upgrades & 75'+ Gambits: Live Attack Momentum sparkline, TV Broadcast lower-third Chyron (km/h + xG + assister), woodwork post-shake flash, wet-turf rain ripples, and 75'+ Late-Game Gambit commands (GK Surge / All-Out Press / Target Booked)",
+    "5 New Gameplay Pillars: Upgraded Dual-Player 6-Axis Radar Comparator, Season Annual Review Magazine & Club History Records Wall with 3D best-moment replay, and Cross-Mode Global Legend Museum (12 medals, 2 Prestige Themes -> 32 total themes, 3 custom 3D goal celebration FX, strict 4-mode save isolation)"
   ]
 }
